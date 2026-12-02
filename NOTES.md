@@ -56,6 +56,12 @@ Facts measured on this machine before Saturday. Not part of the final README.
   `stale_kb` entry → fail); escalation when the KB is incomplete (T29).
 - Time: about 2 extra hours. Cut the reranker first, keep the KB: it's what makes the demo realistic.
 
-## Still blocked (needs the owner at the PC)
-- Docker Desktop + WSL2 (admin/UAC, reboot).
-- `bash scripts/smoke-claude-p.sh` (nested Claude Code can't be launched by Claude Code here).
+## Smoke test `claude -p` (2026-12-02): passed
+- `--mcp-config` + `--strict-mcp-config` + `--json-schema` work together:
+  `structured_output = {"sum":42,"tool_used":true}`, `num_turns = 4`, 8.5 s wall, `is_error = false`.
+- List-price cost ~$0.26 per call, mostly ~30k tokens of system prompt written to cache.
+  Budget for the Claude baseline eval: ~38 tickets x ~$0.25 = ~$10 per run (list price).
+
+## Setup status
+- WSL2 (default version 2) and Docker Desktop 4.101.0 installed 2026-12-02. Pending: reboot,
+  first Docker Desktop start, `docker run hello-world`, `docker compose up -d`.
