@@ -60,7 +60,14 @@ Facts measured on this machine before Saturday. Not part of the final README.
 - `--mcp-config` + `--strict-mcp-config` + `--json-schema` work together:
   `structured_output = {"sum":42,"tool_used":true}`, `num_turns = 4`, 8.5 s wall, `is_error = false`.
 - List-price cost ~$0.26 per call, mostly ~30k tokens of system prompt written to cache.
-  Budget for the Claude baseline eval: ~38 tickets x ~$0.25 = ~$10 per run (list price).
+  Budget with the default setup: ~38 tickets x ~$0.25 = ~$10 per run (list price).
+- Lean variant (`scripts/smoke-claude-p-lean.sh`): `--system-prompt` (short, replaces Claude Code's),
+  `--tools ""`, `--disable-slash-commands`, `--model sonnet`, `--effort low`, `--strict-mcp-config`.
+  Same correct output, 3 turns, 4.7 s, 6.7k cache-creation tokens (vs 30k), $0.029 (vs $0.258): ~9x cheaper.
+  Most of the remaining 6.7k is the `everything` server's tool list; our two MCP servers expose fewer tools.
+  Real tickets carry retrieved context: estimate $0.05-0.10 each, ~$2-4 per full run.
+- Eval policy: iterate on local models only; Claude for the final baseline at frozen code (5-ticket dry run,
+  then one full run); cache results keyed by ticket + prompt + index version so reruns skip done calls.
 
 ## Setup status
 - WSL2 (default version 2) and Docker Desktop 4.101.0 installed 2026-12-02. Pending: reboot,
