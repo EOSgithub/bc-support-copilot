@@ -1,0 +1,1724 @@
+[
+  {
+    "path": "business-central/design-details-central-concepts-of-the-planning-system.md",
+    "title": "Design details - central concepts of the planning system",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-central-concepts-of-the-planning-system",
+    "approxTokens": 7193
+  },
+  {
+    "path": "business-central/design-details-inventory-adjustment-value-entry-allowed-posting-dates.md",
+    "title": "Error message \"Posting Date is not within your range of allowed posting dates\"",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-adjustment-value-entry-allowed-posting-dates",
+    "approxTokens": 644
+  },
+  {
+    "path": "business-central/design-details-inventory-adjustment-value-entry-posting-date.md",
+    "title": "Posting date on value entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-adjustment-value-entry-posting-date",
+    "approxTokens": 1814
+  },
+  {
+    "path": "business-central/design-details-inventory-adjustment-value-entry-source-entry.md",
+    "title": "Posting date on adjustment value entry compared to the source entry",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-adjustment-value-entry-source-entry",
+    "approxTokens": 4512
+  },
+  {
+    "path": "business-central/design-details-inventory-costing.md",
+    "title": "Design details - Inventory costing",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-costing",
+    "approxTokens": 488
+  },
+  {
+    "path": "business-central/design-details-inventory-periods.md",
+    "title": "Design details - Inventory periods",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-periods",
+    "approxTokens": 569
+  },
+  {
+    "path": "business-central/design-details-inventory-posting.md",
+    "title": "Design details - Inventory posting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-posting",
+    "approxTokens": 1603
+  },
+  {
+    "path": "business-central/design-details-inventory-valuation.md",
+    "title": "Design details - Inventory valuation",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-valuation",
+    "approxTokens": 1000
+  },
+  {
+    "path": "business-central/design-details-inventory-zero-level-open-item-ledger-entries.md",
+    "title": "Inventory zero open item ledger entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inventory-zero-level-open-item-ledger-entries",
+    "approxTokens": 2385
+  },
+  {
+    "path": "business-central/design-details-item-tracking-and-planning.md",
+    "title": "Design details - Item tracking and planning",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking-and-planning",
+    "approxTokens": 1372
+  },
+  {
+    "path": "business-central/design-details-item-tracking-and-reservations.md",
+    "title": "Design details - Item tracking and reservations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking-and-reservations",
+    "approxTokens": 2275
+  },
+  {
+    "path": "business-central/design-details-item-tracking-availability.md",
+    "title": "Design details - Item tracking availability",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking-availability",
+    "approxTokens": 764
+  },
+  {
+    "path": "business-central/design-details-item-tracking-design.md",
+    "title": "Design details - Item tracking design",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking-design",
+    "approxTokens": 818
+  },
+  {
+    "path": "business-central/design-details-item-tracking-in-the-warehouse.md",
+    "title": "Design details - Item tracking in the warehouse",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking-in-the-warehouse",
+    "approxTokens": 519
+  },
+  {
+    "path": "business-central/design-details-item-tracking-lines-window.md",
+    "title": "Design details - Item Tracking Lines page",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking-lines-window",
+    "approxTokens": 778
+  },
+  {
+    "path": "business-central/design-details-item-tracking-posting-structure.md",
+    "title": "Design details - Item tracking posting structure",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking-posting-structure",
+    "approxTokens": 1196
+  },
+  {
+    "path": "business-central/design-details-item-tracking.md",
+    "title": "Design details - Item tracking",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-item-tracking",
+    "approxTokens": 440
+  },
+  {
+    "path": "business-central/design-details-planning-assignment-table.md",
+    "title": "Design details - Planning assignment table",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-planning-assignment-table",
+    "approxTokens": 957
+  },
+  {
+    "path": "business-central/design-details-planning-parameters.md",
+    "title": "Design details - planning parameters",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-planning-parameters",
+    "approxTokens": 3514
+  },
+  {
+    "path": "business-central/design-details-reservation-order-tracking-and-action-messaging.md",
+    "title": "Design details - reservation, order tracking, and action messaging | Microsoft Docs",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-reservation-order-tracking-and-action-messaging",
+    "approxTokens": 6264
+  },
+  {
+    "path": "business-central/design-details-supply-planning.md",
+    "title": "Design Details - Supply Planning",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-supply-planning",
+    "approxTokens": 360
+  },
+  {
+    "path": "business-central/design-details-warehouse-entries.md",
+    "title": "Design details - Creating warehouse entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-entries",
+    "approxTokens": 677
+  },
+  {
+    "path": "business-central/design-details-warehouse-management.md",
+    "title": "Manage warehouse activities",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management",
+    "approxTokens": 4518
+  },
+  {
+    "path": "business-central/design-details-warehouse-setup.md",
+    "title": "Design Details - Warehouse Setup",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-setup",
+    "approxTokens": 3494
+  },
+  {
+    "path": "business-central/finance-about-calculating-standard-cost.md",
+    "title": "About calculating standard cost",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-calculating-standard-cost",
+    "approxTokens": 7414
+  },
+  {
+    "path": "business-central/finance-about-calculating-unit-cost.md",
+    "title": "About unit cost calculation",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-calculating-unit-cost",
+    "approxTokens": 1545
+  },
+  {
+    "path": "business-central/finance-about-cost-accounting.md",
+    "title": "About cost accounting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-cost-accounting",
+    "approxTokens": 2060
+  },
+  {
+    "path": "business-central/finance-about-finished-production-order-costs.md",
+    "title": "About finished production order costs",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs",
+    "approxTokens": 397
+  },
+  {
+    "path": "business-central/finance-accounting-periods-and-fiscal-years.md",
+    "title": "Working with accounting periods and fiscal years",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-accounting-periods-and-fiscal-years",
+    "approxTokens": 1534
+  },
+  {
+    "path": "business-central/finance-accounting.md",
+    "title": "Accountant experiences in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-accounting",
+    "approxTokens": 2240
+  },
+  {
+    "path": "business-central/finance-adjust-reconcile-inventory-cost-job-queue.md",
+    "title": "Schedule jobs for adjusting & reconciling inventory cost",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-adjust-reconcile-inventory-cost-job-queue",
+    "approxTokens": 817
+  },
+  {
+    "path": "business-central/finance-allocate-revenue-costs.md",
+    "title": "Allocate revenue and costs to multiple general ledger accounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-allocate-revenue-costs",
+    "approxTokens": 1846
+  },
+  {
+    "path": "business-central/finance-analyze-cash-flow.md",
+    "title": "Analyze cash flows",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-cash-flow",
+    "approxTokens": 688
+  },
+  {
+    "path": "business-central/finance-analyze-excel.md",
+    "title": "Analyzing Financial Statements in Microsoft Excel (legacy)",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-excel",
+    "approxTokens": 1197
+  },
+  {
+    "path": "business-central/finance-automate-reminders.md",
+    "title": "Automate reminders in collections",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-automate-reminders",
+    "approxTokens": 1415
+  },
+  {
+    "path": "business-central/finance-cash-flow-overview.md",
+    "title": "Cash flow overview",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cash-flow-overview",
+    "approxTokens": 999
+  },
+  {
+    "path": "business-central/finance-chart-of-accounts.md",
+    "title": "Understanding the Chart of Accounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-chart-of-accounts",
+    "approxTokens": 2483
+  },
+  {
+    "path": "business-central/finance-collect-payments-with-sepa-direct-debit.md",
+    "title": "SEPA Direct Debit in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-collect-payments-with-sepa-direct-debit",
+    "approxTokens": 3630
+  },
+  {
+    "path": "business-central/finance-connect-edocuments-microsoft365.md",
+    "title": "Connect e-documents to Microsoft 365 applications",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-connect-edocuments-microsoft365",
+    "approxTokens": 1029
+  },
+  {
+    "path": "business-central/finance-cost-accounting-reports.md",
+    "title": "Built-in Cost Accounting Reports in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cost-accounting-reports",
+    "approxTokens": 1044
+  },
+  {
+    "path": "business-central/finance-create-cost-budgets.md",
+    "title": "Creating cost budgets",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-create-cost-budgets",
+    "approxTokens": 466
+  },
+  {
+    "path": "business-central/finance-currencies.md",
+    "title": "Currencies in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-currencies",
+    "approxTokens": 1759
+  },
+  {
+    "path": "business-central/finance-define-and-allocate-costs.md",
+    "title": "Defining and allocating costs",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-define-and-allocate-costs",
+    "approxTokens": 2709
+  },
+  {
+    "path": "business-central/finance-dimensions.md",
+    "title": "Work with dimensions to track and analyze data",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
+    "approxTokens": 5102
+  },
+  {
+    "path": "business-central/finance-edocuments-connectors.md",
+    "title": "Connect E-Documents to external access points",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-edocuments-connectors",
+    "approxTokens": 1695
+  },
+  {
+    "path": "business-central/finance-edocuments-overview.md",
+    "title": "E-documents overview",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-edocuments-overview",
+    "approxTokens": 1173
+  },
+  {
+    "path": "business-central/finance-financial-reporting-auditing.md",
+    "title": "Auditing and financial reporting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-auditing",
+    "approxTokens": 1271
+  },
+  {
+    "path": "business-central/finance-financial-reporting-capabilities.md",
+    "title": "Primary capabilities of financial reporting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-capabilities",
+    "approxTokens": 736
+  },
+  {
+    "path": "business-central/finance-financial-reporting-faq.md",
+    "title": "Financial Reporting FAQ",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-faq",
+    "approxTokens": 836
+  },
+  {
+    "path": "business-central/finance-financial-reporting-integrate-financial-reports-with-excel.md",
+    "title": "Integrate financial reports with Excel",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-integrate-financial-reports-with-excel",
+    "approxTokens": 2283
+  },
+  {
+    "path": "business-central/finance-financial-reporting-report-selection.md",
+    "title": "Report Selection for Finance Reports in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-report-selection",
+    "approxTokens": 449
+  },
+  {
+    "path": "business-central/finance-financial-reporting-view-a-report.md",
+    "title": "View a financial report",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-view-a-report",
+    "approxTokens": 2514
+  },
+  {
+    "path": "business-central/finance-general-ledger.md",
+    "title": "Understand the general ledger and Chart of Accounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-general-ledger",
+    "approxTokens": 1947
+  },
+  {
+    "path": "business-central/finance-how-create-budgets.md",
+    "title": "Create G/L budgets",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets",
+    "approxTokens": 1752
+  },
+  {
+    "path": "business-central/finance-how-defer-revenue-expenses.md",
+    "title": "Defer revenues and expenses",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-defer-revenue-expenses",
+    "approxTokens": 2524
+  },
+  {
+    "path": "business-central/finance-how-define-check-layouts.md",
+    "title": "Select a Check Layout in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-define-check-layouts",
+    "approxTokens": 1492
+  },
+  {
+    "path": "business-central/finance-how-enable-application-ledger-entries-different-currencies.md",
+    "title": "Apply Entries in Different Currencies",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-enable-application-ledger-entries-different-currencies",
+    "approxTokens": 663
+  },
+  {
+    "path": "business-central/finance-how-import-payroll-transactions.md",
+    "title": "Import payroll transactions",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-import-payroll-transactions",
+    "approxTokens": 596
+  },
+  {
+    "path": "business-central/finance-how-positive-pay.md",
+    "title": "Export positive pay files",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-positive-pay",
+    "approxTokens": 841
+  },
+  {
+    "path": "business-central/finance-how-post-transactions-directly.md",
+    "title": "Record expenses or income directly in G/L",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-post-transactions-directly",
+    "approxTokens": 889
+  },
+  {
+    "path": "business-central/finance-how-record-reimburse-employee-expenses.md",
+    "title": "Record and reimburse employees' expenses",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-record-reimburse-employee-expenses",
+    "approxTokens": 1119
+  },
+  {
+    "path": "business-central/finance-how-report-intrastat.md",
+    "title": "Work with Intrastat reporting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-report-intrastat",
+    "approxTokens": 3047
+  },
+  {
+    "path": "business-central/finance-how-report-vat.md",
+    "title": "Submit VAT reports to tax authorities",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-report-vat",
+    "approxTokens": 3932
+  },
+  {
+    "path": "business-central/finance-how-reverse-journal-posting.md",
+    "title": "Undo a posting using a reversing entry",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-reverse-journal-posting",
+    "approxTokens": 1845
+  },
+  {
+    "path": "business-central/finance-how-setup-additional-currencies.md",
+    "title": "Set up additional currencies",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-additional-currencies",
+    "approxTokens": 3093
+  },
+  {
+    "path": "business-central/finance-how-setup-edocuments-external.md",
+    "title": "Set up the E-Documents connector with external endpoints",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-edocuments-external",
+    "approxTokens": 1271
+  },
+  {
+    "path": "business-central/finance-how-setup-edocuments.md",
+    "title": "Set Up E-documents",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-edocuments",
+    "approxTokens": 5670
+  },
+  {
+    "path": "business-central/finance-how-setup-report-intrastat-v20.md",
+    "title": "Set up and report Intrastat",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-report-intrastat-v20",
+    "approxTokens": 4267
+  },
+  {
+    "path": "business-central/finance-how-setup-report-intrastat.md",
+    "title": "Set up Intrastat reporting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-report-intrastat",
+    "approxTokens": 8648
+  },
+  {
+    "path": "business-central/finance-how-setup-use-service-declaration.md",
+    "title": "Set Up and Use the Service Declaration Extension",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-use-service-declaration",
+    "approxTokens": 3111
+  },
+  {
+    "path": "business-central/finance-how-setup-vat-statement.md",
+    "title": "Set Up VAT Statement Templates and Names",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-vat-statement",
+    "approxTokens": 961
+  },
+  {
+    "path": "business-central/finance-how-specify-posting-periods.md",
+    "title": "Specify posting periods",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-specify-posting-periods",
+    "approxTokens": 1103
+  },
+  {
+    "path": "business-central/finance-how-to-analyze-gl-entries.md",
+    "title": "Analyze G/L entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-analyze-gl-entries",
+    "approxTokens": 807
+  },
+  {
+    "path": "business-central/finance-how-to-close-open-item-ledger-entries-resulting-from-fixed-application-in-the-item-journal.md",
+    "title": "Close item ledger entries that came from using fixed application",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-close-open-item-ledger-entries-resulting-from-fixed-application-in-the-item-journal",
+    "approxTokens": 651
+  },
+  {
+    "path": "business-central/finance-how-to-correct-prepayments.md",
+    "title": "Correct prepayments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-correct-prepayments",
+    "approxTokens": 601
+  },
+  {
+    "path": "business-central/finance-how-to-create-prepayment-invoices.md",
+    "title": "Create prepayment invoices",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices",
+    "approxTokens": 1694
+  },
+  {
+    "path": "business-central/finance-how-to-delete-cost-budget-entries.md",
+    "title": "Delete cost budget entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-delete-cost-budget-entries",
+    "approxTokens": 353
+  },
+  {
+    "path": "business-central/finance-how-to-eu3party-trade-purchase.md",
+    "title": "Use EU Third-Party Purchase Transactions",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-eu3party-trade-purchase",
+    "approxTokens": 766
+  },
+  {
+    "path": "business-central/finance-how-to-export-audit-files.md",
+    "title": "Export data for auditing",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-export-audit-files",
+    "approxTokens": 2259
+  },
+  {
+    "path": "business-central/finance-how-to-post-inventory-costs-to-the-general-ledger.md",
+    "title": "Reconcile inventory costs with the general ledger",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-post-inventory-costs-to-the-general-ledger",
+    "approxTokens": 2388
+  },
+  {
+    "path": "business-central/finance-how-to-remove-and-reapply-item-entries.md",
+    "title": "Remove and reapply item entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-remove-and-reapply-item-entries",
+    "approxTokens": 2036
+  },
+  {
+    "path": "business-central/finance-how-to-set-up-cash-customers.md",
+    "title": "Set up cash customers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-set-up-cash-customers",
+    "approxTokens": 405
+  },
+  {
+    "path": "business-central/finance-how-to-set-up-multiple-interest-rates.md",
+    "title": "Set Up Multiple Interest Rates for Delayed Payment",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-set-up-multiple-interest-rates",
+    "approxTokens": 746
+  },
+  {
+    "path": "business-central/finance-how-to-settle-purchase-invoices-promptly.md",
+    "title": "Settle purchase invoices promptly",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-settle-purchase-invoices-promptly",
+    "approxTokens": 426
+  },
+  {
+    "path": "business-central/finance-how-to-work-with-inventory-periods.md",
+    "title": "Work with inventory periods",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-work-with-inventory-periods",
+    "approxTokens": 1046
+  },
+  {
+    "path": "business-central/finance-how-update-currencies.md",
+    "title": "Update currency exchange rates",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-update-currencies",
+    "approxTokens": 3678
+  },
+  {
+    "path": "business-central/finance-how-use-edocuments-purchase.md",
+    "title": "Use E-Documents in the purchase process",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-edocuments-purchase",
+    "approxTokens": 8464
+  },
+  {
+    "path": "business-central/finance-how-use-edocuments.md",
+    "title": "Use e-documents in sales",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-edocuments",
+    "approxTokens": 2052
+  },
+  {
+    "path": "business-central/finance-how-use-multiple-vat-registrations.md",
+    "title": "Use Multiple Customer VAT Registration Numbers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-multiple-vat-registrations",
+    "approxTokens": 1334
+  },
+  {
+    "path": "business-central/finance-how-use-non-deductible-vat.md",
+    "title": "Use Nondeductible VAT in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-non-deductible-vat",
+    "approxTokens": 1082
+  },
+  {
+    "path": "business-central/finance-how-use-vat-rate-change-tool.md",
+    "title": "Manage VAT Rate Changes in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-vat-rate-change-tool",
+    "approxTokens": 2000
+  },
+  {
+    "path": "business-central/finance-how-validate-vat-registration-number.md",
+    "title": "Validate VAT Registration Numbers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-validate-vat-registration-number",
+    "approxTokens": 1221
+  },
+  {
+    "path": "business-central/finance-invoice-prepayments.md",
+    "title": "Invoice prepayments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-invoice-prepayments",
+    "approxTokens": 606
+  },
+  {
+    "path": "business-central/finance-make-payments-with-bank-data-conversion-service-or-sepa-credit-transfer.md",
+    "title": "Make payments with AMC banking (US) or SEPA credit transfer (EU)",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-make-payments-with-bank-data-conversion-service-or-sepa-credit-transfer",
+    "approxTokens": 3716
+  },
+  {
+    "path": "business-central/finance-manage-cost-accounting.md",
+    "title": "Accounting for costs overview",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-manage-cost-accounting",
+    "approxTokens": 355
+  },
+  {
+    "path": "business-central/finance-manage-inventory-costs.md",
+    "title": "Managing inventory costs",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-manage-inventory-costs",
+    "approxTokens": 2045
+  },
+  {
+    "path": "business-central/finance-manage-sustainability.md",
+    "title": "Sustainability management overview",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-manage-sustainability",
+    "approxTokens": 1516
+  },
+  {
+    "path": "business-central/finance-manage-vat.md",
+    "title": "VAT Management Overview in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-manage-vat",
+    "approxTokens": 874
+  },
+  {
+    "path": "business-central/finance-multi-site-organizations.md",
+    "title": "Business Central for multi-site and international organizations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-multi-site-organizations",
+    "approxTokens": 2604
+  },
+  {
+    "path": "business-central/finance-payment-methods.md",
+    "title": "Set up payment methods",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-payment-methods",
+    "approxTokens": 843
+  },
+  {
+    "path": "business-central/finance-payment-terms.md",
+    "title": "Set up payment terms",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-payment-terms",
+    "approxTokens": 941
+  },
+  {
+    "path": "business-central/finance-payment-tolerance-and-payment-discount-tolerance.md",
+    "title": "Payment tolerance and payment discount tolerance",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-payment-tolerance-and-payment-discount-tolerance",
+    "approxTokens": 5840
+  },
+  {
+    "path": "business-central/finance-posting-groups.md",
+    "title": "Set Up Posting Groups in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
+    "approxTokens": 3420
+  },
+  {
+    "path": "business-central/finance-prepare-audit-pbc-checklist.md",
+    "title": "Gather information for an audit",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-prepare-audit-pbc-checklist",
+    "approxTokens": 7848
+  },
+  {
+    "path": "business-central/finance-recurring-invoicing.md",
+    "title": "Work with recurring revenue",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-recurring-invoicing",
+    "approxTokens": 2188
+  },
+  {
+    "path": "business-central/finance-register-excise-tax.md",
+    "title": "Register excise tax",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-register-excise-tax",
+    "approxTokens": 694
+  },
+  {
+    "path": "business-central/finance-reports.md",
+    "title": "Built-in finance reports in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-reports",
+    "approxTokens": 5429
+  },
+  {
+    "path": "business-central/finance-restrict-backdated-cost-postings.md",
+    "title": "Restrict backdated cost postings",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-restrict-backdated-cost-postings",
+    "approxTokens": 1866
+  },
+  {
+    "path": "business-central/finance-revalue-account-balances.md",
+    "title": "Revalue general ledger account balances",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-revalue-account-balances",
+    "approxTokens": 3480
+  },
+  {
+    "path": "business-central/finance-review-accounts.md",
+    "title": "Review general ledger accounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-review-accounts",
+    "approxTokens": 1067
+  },
+  {
+    "path": "business-central/finance-set-up-cost-accounting.md",
+    "title": "Set up cost accounting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-cost-accounting",
+    "approxTokens": 3704
+  },
+  {
+    "path": "business-central/finance-set-up-currencies.md",
+    "title": "Set up currencies",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-currencies",
+    "approxTokens": 4401
+  },
+  {
+    "path": "business-central/finance-set-up-excise-tax.md",
+    "title": "Set up excise tax",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-excise-tax",
+    "approxTokens": 1447
+  },
+  {
+    "path": "business-central/finance-set-up-invoice-rounding.md",
+    "title": "Set up invoice rounding",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-invoice-rounding",
+    "approxTokens": 1051
+  },
+  {
+    "path": "business-central/finance-set-up-prepayments.md",
+    "title": "Set up prepayments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-prepayments",
+    "approxTokens": 2435
+  },
+  {
+    "path": "business-central/finance-set-up-withholding-tax.md",
+    "title": "Set up withholding tax",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-withholding-tax",
+    "approxTokens": 2820
+  },
+  {
+    "path": "business-central/finance-setup-cash-flow-analyses.md",
+    "title": "Setting up cash flow analysis",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-cash-flow-analyses",
+    "approxTokens": 2145
+  },
+  {
+    "path": "business-central/finance-setup-chart-accounts.md",
+    "title": "Set up or change the chart of accounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts",
+    "approxTokens": 1154
+  },
+  {
+    "path": "business-central/finance-setup-finance-charges.md",
+    "title": "Finance Charge Terms Setup in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance-charges",
+    "approxTokens": 1443
+  },
+  {
+    "path": "business-central/finance-setup-finance.md",
+    "title": "Set up financial processes",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance",
+    "approxTokens": 1743
+  },
+  {
+    "path": "business-central/finance-setup-nondeductible-vat.md",
+    "title": "Set Up Nondeductible VAT in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-nondeductible-vat",
+    "approxTokens": 1297
+  },
+  {
+    "path": "business-central/finance-setup-reminders.md",
+    "title": "Set Up Reminder Terms and Levels",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-reminders",
+    "approxTokens": 2478
+  },
+  {
+    "path": "business-central/finance-setup-trail-codes.md",
+    "title": "Set Up Codes for Audit Trails",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-trail-codes",
+    "approxTokens": 1348
+  },
+  {
+    "path": "business-central/finance-setup-unrealized-vat.md",
+    "title": "Set Up Unrealized VAT for Cash-Based Accounting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-unrealized-vat",
+    "approxTokens": 839
+  },
+  {
+    "path": "business-central/finance-setup-vat.md",
+    "title": "Set up value-added tax",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat",
+    "approxTokens": 7347
+  },
+  {
+    "path": "business-central/finance-sustainability-accounts-ledger.md",
+    "title": "Chart of sustainability accounts and ledger",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-sustainability-accounts-ledger",
+    "approxTokens": 4462
+  },
+  {
+    "path": "business-central/finance-sustainability-journal.md",
+    "title": "Record sustainability entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-sustainability-journal",
+    "approxTokens": 3945
+  },
+  {
+    "path": "business-central/finance-sustainability-setup.md",
+    "title": "Set up sustainability features",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-sustainability-setup",
+    "approxTokens": 3703
+  },
+  {
+    "path": "business-central/finance-terminology-in-cost-accounting.md",
+    "title": "Terminology in cost accounting",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-terminology-in-cost-accounting",
+    "approxTokens": 1861
+  },
+  {
+    "path": "business-central/finance-track-inventory-costs.md",
+    "title": "Track item cost adjustments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-track-inventory-costs",
+    "approxTokens": 2988
+  },
+  {
+    "path": "business-central/finance-transfer-and-post-cost-entries.md",
+    "title": "Transferring and posting cost entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-transfer-and-post-cost-entries",
+    "approxTokens": 1865
+  },
+  {
+    "path": "business-central/finance-troubleshooting-correcting-dimensions.md",
+    "title": "Troubleshoot and correct dimensions",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions",
+    "approxTokens": 2882
+  },
+  {
+    "path": "business-central/finance-vat-reports.md",
+    "title": "Built-In VAT Reports in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-vat-reports",
+    "approxTokens": 1219
+  },
+  {
+    "path": "business-central/finance-withholding-tax-employees.md",
+    "title": "Set up and post employee withholding tax",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-withholding-tax-employees",
+    "approxTokens": 1535
+  },
+  {
+    "path": "business-central/finance-withholding-tax-entries.md",
+    "title": "View withholding tax entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-withholding-tax-entries",
+    "approxTokens": 285
+  },
+  {
+    "path": "business-central/finance-withholding-tax.md",
+    "title": "Calculate withholding tax for vendors",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-withholding-tax",
+    "approxTokens": 418
+  },
+  {
+    "path": "business-central/finance-work-with-vat.md",
+    "title": "Work with VAT on Sales and Purchases",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-work-with-vat",
+    "approxTokens": 5147
+  },
+  {
+    "path": "business-central/inventory-WMS-reports.md",
+    "title": "Inventory and Warehouse Reports and Analytics",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-WMS-reports",
+    "approxTokens": 3256
+  },
+  {
+    "path": "business-central/inventory-about-item-types.md",
+    "title": "Understand item types",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types",
+    "approxTokens": 1155
+  },
+  {
+    "path": "business-central/inventory-analytics-overview.md",
+    "title": "Inventory analytics",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-analytics-overview",
+    "approxTokens": 4119
+  },
+  {
+    "path": "business-central/inventory-how-adjust-item-costs.md",
+    "title": "Manually adjust the costs of items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-adjust-item-costs",
+    "approxTokens": 1071
+  },
+  {
+    "path": "business-central/inventory-how-availability-overview.md",
+    "title": "Get an availability overview",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-availability-overview",
+    "approxTokens": 3597
+  },
+  {
+    "path": "business-central/inventory-how-block-items.md",
+    "title": "How to block items or item variants from sales, purchasing, and production",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-block-items",
+    "approxTokens": 906
+  },
+  {
+    "path": "business-central/inventory-how-categorize-items.md",
+    "title": "Organize items in categories",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-categorize-items",
+    "approxTokens": 851
+  },
+  {
+    "path": "business-central/inventory-how-copy-items.md",
+    "title": "How to Copy Existing Items to New Items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-copy-items",
+    "approxTokens": 349
+  },
+  {
+    "path": "business-central/inventory-how-count-adjust-reclassify.md",
+    "title": "Count, adjust, and reclassify inventory",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify",
+    "approxTokens": 4747
+  },
+  {
+    "path": "business-central/inventory-how-count-inventory-with-documents.md",
+    "title": "Count and adjust inventory",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents",
+    "approxTokens": 4908
+  },
+  {
+    "path": "business-central/inventory-how-import-item-pictures.md",
+    "title": "Import Multiple Item Pictures",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-import-item-pictures",
+    "approxTokens": 693
+  },
+  {
+    "path": "business-central/inventory-how-register-new-items.md",
+    "title": "Create item cards for goods or services",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items",
+    "approxTokens": 2910
+  },
+  {
+    "path": "business-central/inventory-how-revalue-inventory.md",
+    "title": "Create new value entries for items in the inventory| Microsoft Docs",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-revalue-inventory",
+    "approxTokens": 428
+  },
+  {
+    "path": "business-central/inventory-how-setup-general.md",
+    "title": "Set up general inventory information",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general",
+    "approxTokens": 2020
+  },
+  {
+    "path": "business-central/inventory-how-setup-item-tracking.md",
+    "title": "Set up item tracking with serial, lot, and package numbers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-item-tracking",
+    "approxTokens": 1736
+  },
+  {
+    "path": "business-central/inventory-how-setup-locations.md",
+    "title": "Set up locations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-locations",
+    "approxTokens": 2243
+  },
+  {
+    "path": "business-central/inventory-how-setup-units-of-measure.md",
+    "title": "Set up item units of measure",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-units-of-measure",
+    "approxTokens": 2226
+  },
+  {
+    "path": "business-central/inventory-how-to-reserve-items.md",
+    "title": "How to reserve items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-reserve-items",
+    "approxTokens": 2464
+  },
+  {
+    "path": "business-central/inventory-how-to-set-up-stockkeeping-units.md",
+    "title": "How to set up stockkeeping units",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-set-up-stockkeeping-units",
+    "approxTokens": 1106
+  },
+  {
+    "path": "business-central/inventory-how-to-trace-item-tracked-items.md",
+    "title": "Trace Item-Tracked Items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items",
+    "approxTokens": 1223
+  },
+  {
+    "path": "business-central/inventory-how-transfer-between-locations.md",
+    "title": "Transfer items between locations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations",
+    "approxTokens": 3475
+  },
+  {
+    "path": "business-central/inventory-how-use-item-cross-refs.md",
+    "title": "Use item references",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs",
+    "approxTokens": 778
+  },
+  {
+    "path": "business-central/inventory-how-work-BOMs.md",
+    "title": "Work with bills of material",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-BOMs",
+    "approxTokens": 879
+  },
+  {
+    "path": "business-central/inventory-how-work-item-attributes.md",
+    "title": "Set up item attributes and assign them to items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-attributes",
+    "approxTokens": 1626
+  },
+  {
+    "path": "business-central/inventory-how-work-item-tracking.md",
+    "title": "Track items with serial, lot, and package numbers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking",
+    "approxTokens": 6398
+  },
+  {
+    "path": "business-central/inventory-how-work-nonstock-items.md",
+    "title": "Create and manage catalog items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-nonstock-items",
+    "approxTokens": 1206
+  },
+  {
+    "path": "business-central/inventory-item-variants.md",
+    "title": "Manage product variants",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-item-variants",
+    "approxTokens": 2376
+  },
+  {
+    "path": "business-central/inventory-manage-inventory.md",
+    "title": "Managing inventory",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-manage-inventory",
+    "approxTokens": 1704
+  },
+  {
+    "path": "business-central/inventory-responsibility-centers.md",
+    "title": "How to work with responsibility centers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-responsibility-centers",
+    "approxTokens": 1178
+  },
+  {
+    "path": "business-central/inventory-setup-inventory.md",
+    "title": "Setting up inventory",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-setup-inventory",
+    "approxTokens": 760
+  },
+  {
+    "path": "business-central/payables-agent-known-senders.md",
+    "title": "Manage known senders for Payables Agent",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-agent-known-senders",
+    "approxTokens": 1666
+  },
+  {
+    "path": "business-central/payables-agent-setup.md",
+    "title": "Set Up Payables Agent in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-agent-setup",
+    "approxTokens": 6023
+  },
+  {
+    "path": "business-central/payables-agent.md",
+    "title": "Payables Agent Overview in Business Central",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-agent",
+    "approxTokens": 4837
+  },
+  {
+    "path": "business-central/payables-how-apply-purchase-transactions-manually.md",
+    "title": "Reconcile vendor payment receipts or refunds in the payment journal",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-apply-purchase-transactions-manually",
+    "approxTokens": 2421
+  },
+  {
+    "path": "business-central/payables-how-assign-item-charges.md",
+    "title": "Use item charges to account for extra trade costs",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-assign-item-charges",
+    "approxTokens": 3560
+  },
+  {
+    "path": "business-central/payables-how-block-vendors.md",
+    "title": "Block vendors",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-block-vendors",
+    "approxTokens": 362
+  },
+  {
+    "path": "business-central/payables-how-handling-payment-disputes.md",
+    "title": "Handle Vendor Payment Disputes",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-handling-payment-disputes",
+    "approxTokens": 581
+  },
+  {
+    "path": "business-central/payables-how-post-payments-refunds.md",
+    "title": "Record payments and refunds in payment journals",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-post-payments-refunds",
+    "approxTokens": 1491
+  },
+  {
+    "path": "business-central/payables-how-suggest-vendor-payments.md",
+    "title": "Suggest vendor payments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-suggest-vendor-payments",
+    "approxTokens": 900
+  },
+  {
+    "path": "business-central/payables-how-work-checks.md",
+    "title": "Issue, print, cancel, and void checks",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-work-checks",
+    "approxTokens": 1372
+  },
+  {
+    "path": "business-central/payables-make-payments.md",
+    "title": "Overview of tasks to manage payments to vendors",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-make-payments",
+    "approxTokens": 924
+  },
+  {
+    "path": "business-central/payables-manage-payables.md",
+    "title": "Overview of tasks to manage accounts payable",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-manage-payables",
+    "approxTokens": 820
+  },
+  {
+    "path": "business-central/payables-reports.md",
+    "title": "Accounts payables analytics",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-reports",
+    "approxTokens": 3140
+  },
+  {
+    "path": "business-central/production-about-planning-functionality.md",
+    "title": "About planning functionality",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-about-planning-functionality",
+    "approxTokens": 4993
+  },
+  {
+    "path": "business-central/production-planning-with-without-locations.md",
+    "title": "Planning With or Without Locations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning-with-without-locations",
+    "approxTokens": 1770
+  },
+  {
+    "path": "business-central/production-planning.md",
+    "title": "Supply Planning",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning",
+    "approxTokens": 1272
+  },
+  {
+    "path": "business-central/purchasing-analytics-overview.md",
+    "title": "Analytics in purchasing",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-analytics-overview",
+    "approxTokens": 3801
+  },
+  {
+    "path": "business-central/purchasing-date-calculation-for-purchases.md",
+    "title": "Calculate dates for purchases",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-date-calculation-for-purchases",
+    "approxTokens": 865
+  },
+  {
+    "path": "business-central/purchasing-ext-doc-no.md",
+    "title": "External Document Numbers on Purchase Documents",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-ext-doc-no",
+    "approxTokens": 616
+  },
+  {
+    "path": "business-central/purchasing-how-correct-cancel-unpaid-purchase-invoices.md",
+    "title": "Amend or cancel unpaid purchase invoices",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-correct-cancel-unpaid-purchase-invoices",
+    "approxTokens": 989
+  },
+  {
+    "path": "business-central/purchasing-how-prioritize-vendors.md",
+    "title": "Assign a priority level to a vendor",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-prioritize-vendors",
+    "approxTokens": 388
+  },
+  {
+    "path": "business-central/purchasing-how-process-purchase-returns-cancellations.md",
+    "title": "Process returns or cancellations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations",
+    "approxTokens": 4521
+  },
+  {
+    "path": "business-central/purchasing-how-purchase-products-sale.md",
+    "title": "Purchase items for a sale",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-purchase-products-sale",
+    "approxTokens": 1135
+  },
+  {
+    "path": "business-central/purchasing-how-record-purchase-price-discount-payment-agreements.md",
+    "title": "Record special purchase prices and discounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchase-price-discount-payment-agreements",
+    "approxTokens": 2826
+  },
+  {
+    "path": "business-central/purchasing-how-record-purchases.md",
+    "title": "Record purchases with purchase invoices",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases",
+    "approxTokens": 4700
+  },
+  {
+    "path": "business-central/purchasing-how-register-new-vendors.md",
+    "title": "Register a new vendor",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors",
+    "approxTokens": 2328
+  },
+  {
+    "path": "business-central/purchasing-how-request-quotes.md",
+    "title": "Create a purchase quote to request an offer",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-request-quotes",
+    "approxTokens": 741
+  },
+  {
+    "path": "business-central/purchasing-how-set-up-vendors-bank-accounts.md",
+    "title": "Set up vendor bank accounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-set-up-vendors-bank-accounts",
+    "approxTokens": 840
+  },
+  {
+    "path": "business-central/purchasing-how-setup-purchasers.md",
+    "title": "Set up purchasers and assign purchasers to vendors",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-setup-purchasers",
+    "approxTokens": 394
+  },
+  {
+    "path": "business-central/purchasing-how-to-combine-receipts.md",
+    "title": "Combine Receipts or PO Lines on a Single Invoice",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-to-combine-receipts",
+    "approxTokens": 1618
+  },
+  {
+    "path": "business-central/purchasing-how-to-receive-and-convert-electronic-documents.md",
+    "title": "Receive and Convert Electronic Documents",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-to-receive-and-convert-electronic-documents",
+    "approxTokens": 1402
+  },
+  {
+    "path": "business-central/purchasing-how-work-recurring-purchase-lines.md",
+    "title": "Standard recurring purchase lines",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-work-recurring-purchase-lines",
+    "approxTokens": 1091
+  },
+  {
+    "path": "business-central/purchasing-manage-purchasing.md",
+    "title": "Overview of tasks to manage to purchase",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
+    "approxTokens": 2042
+  },
+  {
+    "path": "business-central/purchasing-setup-purchasing.md",
+    "title": "Overview of tasks to set up purchasing",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-setup-purchasing",
+    "approxTokens": 2139
+  },
+  {
+    "path": "business-central/receivables-apply-payments-auto-reconcile-bank-accounts.md",
+    "title": "Reconcile bank accounts and apply payments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts",
+    "approxTokens": 1053
+  },
+  {
+    "path": "business-central/receivables-collect-outstanding-balances.md",
+    "title": "Collect outstanding balances",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-collect-outstanding-balances",
+    "approxTokens": 4640
+  },
+  {
+    "path": "business-central/receivables-how-apply-sales-transactions-manually.md",
+    "title": "Reconcile customer payments with the cash receipt journal or from customer ledger entries",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually",
+    "approxTokens": 3686
+  },
+  {
+    "path": "business-central/receivables-how-block-customers.md",
+    "title": "How to block sales to customers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-block-customers",
+    "approxTokens": 445
+  },
+  {
+    "path": "business-central/receivables-how-map-text-recurring-payments-accounts-auto-reconcilliation.md",
+    "title": "Setting up Text-to-Account mapping for recurring payments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-map-text-recurring-payments-accounts-auto-reconcilliation",
+    "approxTokens": 1295
+  },
+  {
+    "path": "business-central/receivables-how-reconcile-customer-payments-list-unpaid-sales-documents.md",
+    "title": "Apply payments to unpaid sales documents",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-reconcile-customer-payments-list-unpaid-sales-documents",
+    "approxTokens": 4174
+  },
+  {
+    "path": "business-central/receivables-how-reconcile-payments-auto-application.md",
+    "title": "Reconcile payments using automatic application",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-reconcile-payments-auto-application",
+    "approxTokens": 3360
+  },
+  {
+    "path": "business-central/receivables-how-reconcile-payments-cannot-apply-auto.md",
+    "title": "Using the transfer difference to account feature to reconcile payments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-reconcile-payments-cannot-apply-auto",
+    "approxTokens": 1158
+  },
+  {
+    "path": "business-central/receivables-how-review-apply-payments-auto-application.md",
+    "title": "Review and apply payments manually after automatic application",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-review-apply-payments-auto-application",
+    "approxTokens": 1665
+  },
+  {
+    "path": "business-central/receivables-how-set-up-payment-application-rules.md",
+    "title": "Rules for automatic application of payments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-set-up-payment-application-rules",
+    "approxTokens": 2109
+  },
+  {
+    "path": "business-central/receivables-manage-receivables.md",
+    "title": "Overview of tasks to manage receivables",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-manage-receivables",
+    "approxTokens": 1360
+  },
+  {
+    "path": "business-central/receivables-reports.md",
+    "title": "Accounts receivable analytics",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-reports",
+    "approxTokens": 2220
+  },
+  {
+    "path": "business-central/receivables-send-reminders.md",
+    "title": "Send Reminders of Outstanding Balances",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-send-reminders",
+    "approxTokens": 1976
+  },
+  {
+    "path": "business-central/sales-analytics-overview.md",
+    "title": "Sales analytics",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-analytics-overview",
+    "approxTokens": 4263
+  },
+  {
+    "path": "business-central/sales-date-calculation-for-sales.md",
+    "title": "Delivery date calculation for sales",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-date-calculation-for-sales",
+    "approxTokens": 616
+  },
+  {
+    "path": "business-central/sales-how-correct-cancel-sales-invoice.md",
+    "title": "Correct or cancel a posted sales invoice",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice",
+    "approxTokens": 1412
+  },
+  {
+    "path": "business-central/sales-how-drop-shipment.md",
+    "title": "Make drop shipments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-drop-shipment",
+    "approxTokens": 1630
+  },
+  {
+    "path": "business-central/sales-how-enable-payment-service-extensions.md",
+    "title": "Enable customer payments with payment services",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-enable-payment-service-extensions",
+    "approxTokens": 615
+  },
+  {
+    "path": "business-central/sales-how-invoice-sales.md",
+    "title": "Invoice sales",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales",
+    "approxTokens": 3783
+  },
+  {
+    "path": "business-central/sales-how-make-offers.md",
+    "title": "Make sales quotes",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers",
+    "approxTokens": 2470
+  },
+  {
+    "path": "business-central/sales-how-merge-duplicate-records.md",
+    "title": "Merge Duplicate Customers, Vendors, or Contacts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-merge-duplicate-records",
+    "approxTokens": 1285
+  },
+  {
+    "path": "business-central/sales-how-print-picking-list.md",
+    "title": "Print inventory picking list from sales order",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-print-picking-list",
+    "approxTokens": 770
+  },
+  {
+    "path": "business-central/sales-how-process-sales-returns-cancellations.md",
+    "title": "Process sales returns or cancellations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations",
+    "approxTokens": 3133
+  },
+  {
+    "path": "business-central/sales-how-process-sales-returns-orders.md",
+    "title": "Process sales return orders",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders",
+    "approxTokens": 2389
+  },
+  {
+    "path": "business-central/sales-how-record-sales-price-discount-payment-agreements.md",
+    "title": "Record special sales prices and discounts",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-record-sales-price-discount-payment-agreements",
+    "approxTokens": 7127
+  },
+  {
+    "path": "business-central/sales-how-register-new-customers.md",
+    "title": "Register new customers by creating a Customer Card",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers",
+    "approxTokens": 2046
+  },
+  {
+    "path": "business-central/sales-how-sell-products.md",
+    "title": "Create a customer sales order and sell products",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-sell-products",
+    "approxTokens": 3493
+  },
+  {
+    "path": "business-central/sales-how-send-partial-shipments.md",
+    "title": "Process partial shipments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments",
+    "approxTokens": 556
+  },
+  {
+    "path": "business-central/sales-how-set-up-shipment-methods.md",
+    "title": "Set Up Shipment Methods",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-set-up-shipment-methods",
+    "approxTokens": 500
+  },
+  {
+    "path": "business-central/sales-how-setup-document-send-profiles.md",
+    "title": "Set Up Preferred Methods of Sending Sales Documents | Microsoft Docs",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-setup-document-send-profiles",
+    "approxTokens": 563
+  },
+  {
+    "path": "business-central/sales-how-setup-salespeople.md",
+    "title": "Set up salespeople and purchasers",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-setup-salespeople",
+    "approxTokens": 971
+  },
+  {
+    "path": "business-central/sales-how-to-calculate-order-promising-dates.md",
+    "title": "Calculate order promising dates",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-calculate-order-promising-dates",
+    "approxTokens": 2676
+  },
+  {
+    "path": "business-central/sales-how-to-combine-shipments-on-a-single-invoice.md",
+    "title": "How to combine shipments on a single invoice",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-combine-shipments-on-a-single-invoice",
+    "approxTokens": 1005
+  },
+  {
+    "path": "business-central/sales-how-to-create-blanket-sales-orders.md",
+    "title": "Work with blanket sales orders or purchase orders",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-blanket-sales-orders",
+    "approxTokens": 1964
+  },
+  {
+    "path": "business-central/sales-how-to-create-special-orders.md",
+    "title": "How to Create special orders",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-special-orders",
+    "approxTokens": 789
+  },
+  {
+    "path": "business-central/sales-how-to-send-electronic-documents.md",
+    "title": "Send Electronic Documents",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-send-electronic-documents",
+    "approxTokens": 995
+  },
+  {
+    "path": "business-central/sales-how-to-set-up-customer-discount-groups.md",
+    "title": "Set up customer discount groups",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-set-up-customer-discount-groups",
+    "approxTokens": 623
+  },
+  {
+    "path": "business-central/sales-how-to-set-up-customer-price-groups.md",
+    "title": "Set Up Customer Price Groups",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-set-up-customer-price-groups",
+    "approxTokens": 789
+  },
+  {
+    "path": "business-central/sales-how-to-set-up-shipping-agents.md",
+    "title": "How to Set Up Shipping Agents",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-set-up-shipping-agents",
+    "approxTokens": 535
+  },
+  {
+    "path": "business-central/sales-how-track-packages.md",
+    "title": "Track packages",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-track-packages",
+    "approxTokens": 520
+  },
+  {
+    "path": "business-central/sales-how-work-standard-lines.md",
+    "title": "Standard recurring sales lines",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-work-standard-lines",
+    "approxTokens": 1542
+  },
+  {
+    "path": "business-central/sales-manage-sales.md",
+    "title": "Overview of tasks to manage sales",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
+    "approxTokens": 2139
+  },
+  {
+    "path": "business-central/sales-order-agent-item-availability.md",
+    "title": "Item availability in Sales Order Agent (preview)",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-order-agent-item-availability",
+    "approxTokens": 2209
+  },
+  {
+    "path": "business-central/sales-order-agent-process.md",
+    "title": "Process sales quotes and orders with Sales Order Agent",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-order-agent-process",
+    "approxTokens": 3742
+  },
+  {
+    "path": "business-central/sales-order-agent-setup.md",
+    "title": "Set up Sales Order Agent",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-order-agent-setup",
+    "approxTokens": 8963
+  },
+  {
+    "path": "business-central/sales-order-agent.md",
+    "title": "Sales Order Agent overview",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-order-agent",
+    "approxTokens": 5057
+  },
+  {
+    "path": "business-central/sales-reports.md",
+    "title": "Sales report overview",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-reports",
+    "approxTokens": 3183
+  },
+  {
+    "path": "business-central/sales-setup-sales.md",
+    "title": "Overview of tasks to configure sales processes",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-setup-sales",
+    "approxTokens": 779
+  },
+  {
+    "path": "business-central/sales-setup-show-stockout-warning.md",
+    "title": "Display a stockout warning",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-setup-show-stockout-warning",
+    "approxTokens": 272
+  },
+  {
+    "path": "business-central/sales-suggest-sales-lines-with-copilot.md",
+    "title": "Sales line suggestions with Copilot",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-suggest-sales-lines-with-copilot",
+    "approxTokens": 1638
+  },
+  {
+    "path": "business-central/sales-tax-concept.md",
+    "title": "Sales tax in the default version",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-tax-concept",
+    "approxTokens": 369
+  },
+  {
+    "path": "business-central/setup-best-practices-global-planning-setup.md",
+    "title": "Best practices for global planning setup",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-global-planning-setup",
+    "approxTokens": 500
+  },
+  {
+    "path": "business-central/setup-best-practices-planning-parameters.md",
+    "title": "Setup best practices - Planning parameters",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters",
+    "approxTokens": 1431
+  },
+  {
+    "path": "business-central/setup-best-practices-supply-planning.md",
+    "title": "Setup Best Practices - Supply Planning",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-supply-planning",
+    "approxTokens": 540
+  },
+  {
+    "path": "business-central/walkthrough-planning-supplies-automatically.md",
+    "title": "Walkthrough - Planning supplies automatically",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically",
+    "approxTokens": 5325
+  },
+  {
+    "path": "business-central/walkthrough-planning-supplies-manually.md",
+    "title": "Walkthrough - Planning Supplies Manually",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-manually",
+    "approxTokens": 3735
+  },
+  {
+    "path": "business-central/warehouse-enable-automatic-breaking-bulk-with-directed-put-away-and-pick.md",
+    "title": "Breaking Bulk with Directed Put-away and Pick",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-enable-automatic-breaking-bulk-with-directed-put-away-and-pick",
+    "approxTokens": 809
+  },
+  {
+    "path": "business-central/warehouse-how-receive-items.md",
+    "title": "Receive items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items",
+    "approxTokens": 1985
+  },
+  {
+    "path": "business-central/warehouse-how-ship-items.md",
+    "title": "Ship items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-ship-items",
+    "approxTokens": 2507
+  },
+  {
+    "path": "business-central/warehouse-how-to-assign-default-bins-to-items.md",
+    "title": "Assign Default Bins to Items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-assign-default-bins-to-items",
+    "approxTokens": 584
+  },
+  {
+    "path": "business-central/warehouse-how-to-convert-existing-locations-to-warehouse-locations.md",
+    "title": "Convert Existing Locations to Warehouse Locations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-convert-existing-locations-to-warehouse-locations",
+    "approxTokens": 885
+  },
+  {
+    "path": "business-central/warehouse-how-to-create-individual-bins.md",
+    "title": "Create bins",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-create-individual-bins",
+    "approxTokens": 1523
+  },
+  {
+    "path": "business-central/warehouse-how-to-cross-dock-items.md",
+    "title": "Cross-Dock Items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-cross-dock-items",
+    "approxTokens": 2850
+  },
+  {
+    "path": "business-central/warehouse-how-to-find-your-warehouse-assignments.md",
+    "title": "Find Your Warehouse Assignments",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-find-your-warehouse-assignments",
+    "approxTokens": 492
+  },
+  {
+    "path": "business-central/warehouse-how-to-move-items-ad-hoc-in-basic-warehousing.md",
+    "title": "Move Items Unplanned in Basic Warehouse Configurations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-ad-hoc-in-basic-warehousing",
+    "approxTokens": 1577
+  },
+  {
+    "path": "business-central/warehouse-how-to-move-items-in-advanced-warehousing.md",
+    "title": "Move items in warehouses that use directed put-away and pick",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-in-advanced-warehousing",
+    "approxTokens": 2737
+  },
+  {
+    "path": "business-central/warehouse-how-to-pick-for-internal-operations-in-advanced-warehousing.md",
+    "title": "Pick for internal operations in advanced warehouse configurations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-for-internal-operations-in-advanced-warehousing",
+    "approxTokens": 6870
+  },
+  {
+    "path": "business-central/warehouse-how-to-pick-for-production.md",
+    "title": "Pick or move items for production, assembly, or projects in basic warehouse configurations",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-for-production",
+    "approxTokens": 4176
+  },
+  {
+    "path": "business-central/warehouse-how-to-pick-items-for-warehouse-shipment.md",
+    "title": "Pick items for warehouse shipment",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment",
+    "approxTokens": 4321
+  },
+  {
+    "path": "business-central/warehouse-how-to-pick-items-with-inventory-picks.md",
+    "title": "How to pick items with inventory picks",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-with-inventory-picks",
+    "approxTokens": 2571
+  },
+  {
+    "path": "business-central/warehouse-how-to-put-away-production-output.md",
+    "title": "Put away production output",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-away-production-output",
+    "approxTokens": 1677
+  },
+  {
+    "path": "business-central/warehouse-how-to-put-items-away-with-inventory-put-aways.md",
+    "title": "How to Put Items Away with Inventory Put-aways",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-inventory-put-aways",
+    "approxTokens": 1560
+  },
+  {
+    "path": "business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways.md",
+    "title": "How to put items away with warehouse put-aways",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways",
+    "approxTokens": 2511
+  },
+  {
+    "path": "business-central/warehouse-how-to-restructure-warehouses.md",
+    "title": "Restructure Warehouses",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-restructure-warehouses",
+    "approxTokens": 1682
+  },
+  {
+    "path": "business-central/warehouse-how-to-set-up-basic-warehouses-with-operations-areas.md",
+    "title": "Set up basic warehouses with operations areas",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-set-up-basic-warehouses-with-operations-areas",
+    "approxTokens": 3883
+  },
+  {
+    "path": "business-central/warehouse-how-to-set-up-bin-contents.md",
+    "title": "Create bin contents",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-set-up-bin-contents",
+    "approxTokens": 1157
+  },
+  {
+    "path": "business-central/warehouse-how-to-set-up-bin-types.md",
+    "title": "Set Up Bin Types",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-set-up-bin-types",
+    "approxTokens": 952
+  },
+  {
+    "path": "business-central/warehouse-how-to-set-up-items-for-directed-put-away-and-pick.md",
+    "title": "Set Up Directed Put-away and Pick",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-set-up-items-for-directed-put-away-and-pick",
+    "approxTokens": 1273
+  },
+  {
+    "path": "business-central/warehouse-how-to-set-up-locations-to-use-bins.md",
+    "title": "How to Set Up Locations to Use Bins",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-set-up-locations-to-use-bins",
+    "approxTokens": 1286
+  },
+  {
+    "path": "business-central/warehouse-how-to-set-up-put-away-templates.md",
+    "title": "Set Up Put-away Templates",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-set-up-put-away-templates",
+    "approxTokens": 631
+  },
+  {
+    "path": "business-central/warehouse-how-to-set-up-warehouse-employees.md",
+    "title": "Set Up Warehouse Employees",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-set-up-warehouse-employees",
+    "approxTokens": 497
+  },
+  {
+    "path": "business-central/warehouse-how-to-split-warehouse-activity-lines.md",
+    "title": "How to Split Warehouse Activity Lines",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-split-warehouse-activity-lines",
+    "approxTokens": 531
+  },
+  {
+    "path": "business-central/warehouse-move-items.md",
+    "title": "Move Items",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-move-items",
+    "approxTokens": 598
+  },
+  {
+    "path": "business-central/warehouse-picking-by-fefo.md",
+    "title": "How to enable picking by FEFO",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-picking-by-fefo",
+    "approxTokens": 645
+  },
+  {
+    "path": "business-central/warehouse-setup-warehouse.md",
+    "title": "Configure warehouse processes",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-setup-warehouse",
+    "approxTokens": 934
+  },
+  {
+    "path": "business-central/warehouse-use-automated-data-capture-systems-adcs.md",
+    "title": "Use Automated Data Capture Systems (ADCS) foundation",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-use-automated-data-capture-systems-adcs",
+    "approxTokens": 1894
+  }
+]
