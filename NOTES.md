@@ -24,7 +24,7 @@ Facts measured on this machine before Saturday. Not part of the final README.
 - `bge-m3`: 1024-dim vectors; ~1.5 s per batch of 32 chunks → full ingestion embeddings in **under a minute**.
 
 ## Eval tickets (`evals/tickets.jsonl`, draft to review)
-- 30 tickets: 20 EN, 10 IT; split 20 dev / 10 test (test: 6 EN, 4 IT, 4 with DB checks).
+- Originally 30 tickets (20 EN, 10 IT); now 38, see the KB section below.
 - Every `gold_docs` entry exists in the subset; key facts were taken from the doc text.
 - `needs_db` tickets carry a `db_fixture`: **the Sunday `seed.sql` must create exactly that state**
   (items 1925-W, 1896-S, 1964-W, 1908-S, 1906-S; customers 10000-50000; vendors 30000, 40000;
@@ -32,6 +32,29 @@ Facts measured on this machine before Saturday. Not part of the final README.
 - Two tickets test honesty rather than recall:
   - T21: custom extension not in the docs → must escalate (`expect_escalation`).
   - T29: the vendor block options don't fit the request → the right answer says so.
+
+## Second source: synthetic company KB (added 2026-12-02)
+- `kb/articles/KB-*.md` (25, front matter: id, created, updated, bc_version, tags, status, lang, superseded_by)
+  and `kb/helpdesk-export.jsonl` (20 terse closure notes, typos and EN/IT mix on purpose).
+- Answer key in `evals/kb-truth.json` (never indexed): unlabeled stale entries KB-0012 and KB-0015,
+  obsolete KB-0007, incomplete KB-0041 (draft) and KB-0047, duplicates KB-0003/KB-0004.
+- Tickets now 38 (25 EN, 13 IT; 25 dev, 13 test). New fields: `gold_kb`, `stale_kb`.
+  Many old tickets changed their expected answer: the company rule beats the generic doc
+  (e.g. T02 "don't clear Blocked yourself, ask Credit management").
+
+### Proposed implementation
+- Same `chunks` table, plus `source` (docs | kb | helpdesk), `status`, `updated_at`, `superseded_by`, `lang`.
+  KB articles and helpdesk notes are short: one chunk each, no splitting.
+- One search tool with an optional `sources` filter, not one tool per source (fewer tools = fewer
+  tool-call errors for the local model). Each hit returns its metadata (source, status, updated_at).
+- Deterministic rule in code: an entry with `superseded_by` is replaced by its successor in the results.
+  Unlabeled stale entries are the agent's job: when KB and docs disagree, prefer the newer and
+  report it in a `conflicts` field of the output schema.
+- Retrieval experiment for the README table: merged RRF over all sources vs. per-source quota
+  (e.g. top 4 docs + top 3 KB). Short KB chunks may crowd out docs, or the opposite: measure it.
+- New eval checks (code, not judge): `gold_kb` hit@5; **stale_followed** (answer cites or follows a
+  `stale_kb` entry → fail); escalation when the KB is incomplete (T29).
+- Time: about 2 extra hours. Cut the reranker first, keep the KB: it's what makes the demo realistic.
 
 ## Still blocked (needs the owner at the PC)
 - Docker Desktop + WSL2 (admin/UAC, reboot).

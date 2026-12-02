@@ -1,0 +1,18 @@
+{
+  "note": "Answer key for the KB. Not indexed. Stale entries are NOT marked as such in the KB itself (except KB-0007), as in real life.",
+  "stale": {
+    "KB-0012": "replaced by price lists in May 2023 (KB-0014), still marked published",
+    "KB-0015": "replaced by job queue EXCHRATE in Jan 2024 (KB-0029), still marked published",
+    "KB-0007": "labeled obsolete, superseded by KB-0031; HD-21187 shows the old practice"
+  },
+  "incomplete": {
+    "KB-0041": "status draft, TODO left",
+    "KB-0047": "text cut off, author asked to complete"
+  },
+  "duplicates": [
+    [
+      "KB-0003",
+      "KB-0004"
+    ]
+  ]
+}

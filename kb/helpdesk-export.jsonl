@@ -1,0 +1,20 @@
+{"ticket_no": "HD-21044", "closed_at": "2021-03-02", "category": "sales", "resolution_note": "cliente non riesce a spedire, avviso sped. completa -> messo parziale ok commerciale"}
+{"ticket_no": "HD-21187", "closed_at": "2021-06-14", "category": "finance", "resolution_note": "posting date error. cleared GL setup dates per KB-0007, re-set at 18:00"}
+{"ticket_no": "HD-21390", "closed_at": "2021-11-29", "category": "warehouse", "resolution_note": "user tried post ship from SO at WHITE, explained whse shipment flow (KB-0018)"}
+{"ticket_no": "HD-22015", "closed_at": "2022-01-12", "category": "pricing", "resolution_note": "prezzo speciale non applicato: data inizio nel futuro su Sales Prices, corretta"}
+{"ticket_no": "HD-22233", "closed_at": "2022-04-04", "category": "payments", "resolution_note": "customer paid 2.40 less, invoice closed. tolerance, expected, closed"}
+{"ticket_no": "HD-22410", "closed_at": "2022-08-30", "category": "items", "resolution_note": "item blocked sales: quality comment says lot 22-118 defective, no action"}
+{"ticket_no": "HD-22598", "closed_at": "2022-12-19", "category": "transfers", "resolution_note": "truck left without ship posting on TO, posted ship then receipt at STORE1"}
+{"ticket_no": "HD-23077", "closed_at": "2023-02-27", "category": "finance", "resolution_note": "EUR/USD vecchio su fattura: finance non aveva aggiornato il lunedi, aggiornato"}
+{"ticket_no": "HD-23301", "closed_at": "2023-06-06", "category": "pricing", "resolution_note": "price list PL-20000 not applied -> was Draft, activated by sales admin"}
+{"ticket_no": "HD-23452", "closed_at": "2023-09-25", "category": "deferrals", "resolution_note": "risconto mancante su contratto, riga senza SUP12M. stornata e rifatta"}
+{"ticket_no": "HD-23690", "closed_at": "2023-12-28", "category": "inventory", "resolution_note": "inventario MAIN: recording non finita, ordine non registrabile. Finish e ok"}
+{"ticket_no": "HD-24012", "closed_at": "2024-01-30", "category": "finance", "resolution_note": "rates not updated: EXCHRATE in Error (service timeout), set ready, ok"}
+{"ticket_no": "HD-24155", "closed_at": "2024-03-05", "category": "finance", "resolution_note": "COSTADJ failed after close, finance extended SVC-JOBQUEUE, set ready"}
+{"ticket_no": "HD-24380", "closed_at": "2024-05-21", "category": "warehouse", "resolution_note": "FEFO non rispettato a WHITE: lotto ricevuto senza data scadenza, corretto con riclassifica"}
+{"ticket_no": "HD-24502", "closed_at": "2024-08-12", "category": "purchasing", "resolution_note": "freight posted to 6130 instead of item charge, credit memo + FREIGHT-IN"}
+{"ticket_no": "HD-24733", "closed_at": "2024-11-04", "category": "planning", "resolution_note": "no planning proposals item 1908-S: reordering policy blank (see draft KB-0041). set Fixed Reorder Qty"}
+{"ticket_no": "HD-25041", "closed_at": "2025-01-13", "category": "dimensions", "resolution_note": "AREA 30 blocked on 14 orders, changed to 40 + customer default dims"}
+{"ticket_no": "HD-25220", "closed_at": "2025-04-08", "category": "credit", "resolution_note": "sales asked to unblock 30000 (Ship). sent to credit mgmt queue, released thursday"}
+{"ticket_no": "HD-25519", "closed_at": "2025-09-15", "category": "vendors", "resolution_note": "fornitore 30000 procedura concorsuale: on hold LEG, richiesta a legale"}
+{"ticket_no": "HD-25804", "closed_at": "2025-12-02", "category": "item tracking", "resolution_note": "lot no. required on 1906-S since item moved to FOOD (LOTALL). user trained"}
