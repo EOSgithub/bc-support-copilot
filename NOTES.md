@@ -117,7 +117,9 @@ Facts measured on this machine before Saturday. Not part of the final README.
     (measured, Ollama 0.40.21), hence the final-tool pattern. `think: "medium"`, temperature 0, max 12 turns,
     tool results capped at 8k chars, GPU check via `/api/ps`.
   - `claude-code`: `claude -p` lean flags + `--json-schema` + `--output-format stream-json --verbose` (tool trace)
-    + `--max-budget-usd 0.50` per ticket. Not run yet (Claude quota: see eval policy).
+    + `--max-budget-usd 0.50` per ticket. zod's `$schema` (draft 2020-12) must be dropped: the CLI rejects it.
+    First run, T02: 8.6 s, 4 turns, ~11k input tokens, **$0.04**; followed KB-0011 (no unblocking, queue CREDIT),
+    checked the DB first. Same ticket where the local model broke the company rule.
 - `npm run ask -- T02 [--no-tools] [--backend claude-code]`; `npm run serve` -> `POST /tickets`, `GET /health`
   on 127.0.0.1:8787, one ticket at a time, MCP connections kept open.
 - First run, T02 local: 17.5 s, 5 turns, ~15k input tokens, DB check right (`blocked = Ship`), diagnosis right,

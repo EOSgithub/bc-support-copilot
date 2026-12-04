@@ -28,4 +28,6 @@ export const AnswerSchema = z.object({
 
 export type Answer = z.infer<typeof AnswerSchema>;
 
-export const answerJsonSchema = z.toJSONSchema(AnswerSchema) as Record<string, unknown>;
+// Without "$schema": zod sets draft 2020-12, which the claude CLI's validator rejects ("no schema with key or ref").
+const { $schema: _drop, ...jsonSchema } = z.toJSONSchema(AnswerSchema) as Record<string, unknown>;
+export const answerJsonSchema: Record<string, unknown> = jsonSchema;

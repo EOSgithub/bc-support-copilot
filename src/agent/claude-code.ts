@@ -61,11 +61,13 @@ export async function runClaudeCode(ticket: string, opts: RunOptions = {}): Prom
   });
 
   // Tool calls (assistant tool_use) and their results (user tool_result), paired by id.
+  // ms stays 0: stream-json has no per-tool timing.
   const trace: ToolCallTrace[] = [];
   const byId = new Map<string, ToolCallTrace>();
   for (const e of events) {
     for (const c of e.message?.content ?? []) {
-      if (e.type === "assistant" && c.type === "tool_use" && c.name) {
+      // StructuredOutput is Claude Code's internal tool for --json-schema, not an MCP call.
+      if (e.type === "assistant" && c.type === "tool_use" && c.name && c.name !== "StructuredOutput") {
         const entry: ToolCallTrace = { tool: c.name.replace(/^mcp__[^_]+(?:-[^_]+)*__/, ""), args: c.input ?? {}, ms: 0 };
         trace.push(entry);
         if (c.id) byId.set(c.id, entry);

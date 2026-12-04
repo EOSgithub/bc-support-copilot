@@ -6,6 +6,7 @@ import { systemPrompt } from "../src/agent/prompt.js";
 describe("answer schema", () => {
   it("exports a JSON Schema with the required fields for claude -p and submit_answer", () => {
     expect(answerJsonSchema.type).toBe("object");
+    expect(answerJsonSchema).not.toHaveProperty("$schema");
     expect(answerJsonSchema.required).toEqual(
       expect.arrayContaining(["language", "summary", "solution", "sources", "db_checks", "conflicts", "confidence", "escalate"]),
     );
