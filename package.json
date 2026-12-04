@@ -15,7 +15,9 @@
     "eval:retrieval": "tsx evals/retrieval.ts",
     "db:seed": "tsx scripts/seed.ts",
     "mcp:docs": "node --import tsx src/mcp/docs-server.ts",
-    "mcp:db": "node --import tsx src/mcp/db-server.ts"
+    "mcp:db": "node --import tsx src/mcp/db-server.ts",
+    "ask": "tsx scripts/ask.ts",
+    "serve": "tsx src/server.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

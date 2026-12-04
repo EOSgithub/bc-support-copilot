@@ -109,6 +109,21 @@ Facts measured on this machine before Saturday. Not part of the final README.
 - `tests/mcp.test.ts` starts both servers over stdio: COMMIT injection and CTE DELETE refused, data intact,
   timeout hit, row limit enforced, KB-0007 replaced by KB-0031.
 
+## Agent service (2026-12-04)
+- `src/agent/`: one output schema (`schema.ts`, zod -> JSON Schema), one system prompt, two backends with the same
+  `RunResult` (answer, tool trace with doc_ids seen, turns, latency, tokens, cost):
+  - `local`: our loop on Ollama `/api/chat` with the MCP tools (via `mcp.config.json`) + a final `submit_answer` tool
+    validated with zod (invalid -> error sent back to the model). **gpt-oss ignores Ollama's `format` JSON Schema**
+    (measured, Ollama 0.40.21), hence the final-tool pattern. `think: "medium"`, temperature 0, max 12 turns,
+    tool results capped at 8k chars, GPU check via `/api/ps`.
+  - `claude-code`: `claude -p` lean flags + `--json-schema` + `--output-format stream-json --verbose` (tool trace)
+    + `--max-budget-usd 0.50` per ticket. Not run yet (Claude quota: see eval policy).
+- `npm run ask -- T02 [--no-tools] [--backend claude-code]`; `npm run serve` -> `POST /tickets`, `GET /health`
+  on 127.0.0.1:8787, one ticket at a time, MCP connections kept open.
+- First run, T02 local: 17.5 s, 5 turns, ~15k input tokens, DB check right (`blocked = Ship`), diagnosis right,
+  **but it told sales to clear the field although it cited KB-0011 ("Sales must NOT change the field")**.
+  Exactly what the end-to-end eval must catch; fix through the prompt on the dev split, not by hand on one ticket.
+
 ## Independent review (2026-12-04, subagent on Sonnet, ~83k tokens)
 - Two real bypasses of the SQL guard, both confirmed on the DB, both fixed with regression tests:
   1. `WITH pg_roles AS (SELECT * FROM pg_roles) ...`: the CTE name exempted the real catalog table. Fix: no CTE named `pg_*`.
