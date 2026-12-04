@@ -13,7 +13,7 @@ services:
       interval: 5s
       retries: 10
   n8n:
-    image: n8nio/n8n:3.4.2  
+    image: n8nio/n8n:3.4.2 # n8n/workflow.json was built and tested on this version
     ports: ["127.0.0.1:5678:5678"]
     environment:
       N8N_SECURE_COOKIE: "false"

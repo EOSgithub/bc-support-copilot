@@ -24,13 +24,15 @@ agent loop were tuned only on the dev split (25 tickets). Same tickets and same 
 | Queried the DB when the ticket needed it (n=6) | 50% | 0% | 100% | 0% |
 | Followed an outdated KB article (n=4) | 0 | 0 | 0 | 0 |
 | Median latency | 18 s | 26 s | 12 s | 8.5 s |
-| Agent cost for 13 tickets | $0 (local GPU) | $0 | $0.50 | $0.20 |
+| Agent cost for 13 tickets (marginal) | $0 (local GPU) | $0 | $0.50 | $0.20 |
 
-What the numbers say:
-- Tools matter most for company knowledge. Without them both models miss or contradict company rules (Claude without
-  tools advises paying a vendor that is under insolvency proceedings, against the company procedure).
-- Claude knows standard Business Central procedures well on its own; most of the gap between its two columns is
-  company rules and database checks.
+13 tickets is a small set: differences of one or two tickets (and rows with n=1 to 6) are not significant.
+What the numbers say on these tickets:
+- The gap with and without tools comes mostly from company knowledge. Without tools both models miss or contradict
+  company rules (Claude without tools advises paying a vendor that is under insolvency proceedings, against the
+  company procedure).
+- Claude scored 0.73 without tools, mostly on standard Business Central procedures; most of the gap to its column
+  with tools is company rules and database checks.
 - The local 20B model gains a lot from tools (0.13 → 0.76) but queries the database in only half the tickets that
   need it.
 
@@ -41,8 +43,8 @@ Full table and method: [`evals/final/RESULTS.md`](evals/final/RESULTS.md). Itera
   actually returned by a tool, `query_db` used when the ticket needs it, every reported DB check backed by a real
   query, outdated KB article followed, escalation when expected.
 - **LLM judge** (`evals/judge.ts`, `claude -p` with Sonnet, no tools): grades each key fact of a ticket as present,
-  partial, missing or contradicted. I checked 10 dev tickets (29 verdicts) by hand and agreed with all of them;
-  that check was done after seeing the judge's verdict.
+  partial, missing or contradicted. I checked 10 dev tickets (29 verdicts) by hand and agreed with all of them.
+  The check was post-hoc, not blind: I saw the judge's verdict before deciding.
 - **Baseline**: the same model with no tools, answering from its own knowledge.
 
 ### Limits
@@ -79,30 +81,37 @@ ticket ──► n8n webhook ──► agent service (POST /tickets) ──► n
     anywhere in the tree, tables from an allowlist, functions from an allowlist;
   - it runs in a `READ ONLY` transaction with a 3 s statement timeout and a row limit;
   - each MCP server has its own database role: db-mcp can read only the `bc` schema, docs-mcp only the index.
-  An independent review found two bypasses of an earlier version (a CTE named like a system catalog, and
-  functions that read other tables); both are fixed and covered by tests.
+  A review by a separate Claude session, with no context from the build, found two bypasses of an earlier version
+  (a CTE named like a system catalog, and functions that read other tables); both are fixed and covered by tests
+  in `tests/sql-guard.test.ts` and `tests/mcp.test.ts`.
 - **Agent** (`src/agent/`): one system prompt and one answer schema (zod) for all backends.
   - `local`: my own loop against Ollama. The answer comes through a final `submit_answer` tool because gpt-oss
     ignores Ollama's structured output; the loop also handles malformed tool calls, repeated calls and a turn limit.
   - `claude-code`: `claude -p` with the same MCP servers and the answer schema. Here the agent loop is Claude
     Code's, not mine: what is mine are the tools, the retrieval and the evals.
+- **Agent service** (`src/server.ts`): `POST /tickets` with `{"text": "..."}` returns the answer, the tool trace,
+  latency and token usage; `GET /health` lists the MCP tools. It listens on 127.0.0.1 only and runs one ticket at a time.
 - **n8n** (`n8n/workflow.json`): webhook → agent service → a Code node decides whether a human must take over (no
   valid answer, escalation, or low confidence) → one JSONL line per ticket. n8n can write only to `n8n/results/`.
 
+Everything is meant to run on one machine: all ports bind to 127.0.0.1, and the database passwords in
+`.env.example` and `docker-compose.yml` are local development defaults, not secrets.
+
 ## Run it
 
-Requirements: Docker, Node 22, [Ollama](https://ollama.com) with `bge-m3` and `gpt-oss:20b` (about 12 GB of VRAM at
-32k context). For the `claude-code` backend you need your own Claude Code installation; this repository does
-not provide any login.
+Requirements: Docker, Node 22, and [Ollama](https://ollama.com) running on the host (embeddings need it for every
+backend). The local agent needs `gpt-oss:20b`, about 12 GB of VRAM at 32k context; without such a GPU, use the
+`claude-code` backend, which needs your own Claude Code installation (this repository does not provide any login).
 
 ```bash
+ollama pull bge-m3 && ollama pull gpt-oss:20b
 cp .env.example .env
 npm install
 docker compose up -d            # Postgres + pgvector, n8n (both on 127.0.0.1 only)
 bash scripts/fetch-docs.sh      # sparse clone of the Business Central docs into data/
-npm run ingest                  # chunk + embed docs, KB and helpdesk notes
+npm run ingest                  # chunk + embed docs, KB and helpdesk notes (about a minute on a GPU)
 npm run db:seed                 # synthetic BC schema and read-only roles
-npm test                        # 56 tests
+npm test                        # needs the database from the steps above
 
 npm run ask -- T02              # one ticket from evals/tickets.jsonl, local model
 npm run ask -- T02 --backend claude-code

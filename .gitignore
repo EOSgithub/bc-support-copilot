@@ -9,3 +9,5 @@ evals/results/*.json
 evals/results/cache/
 evals/results/judge-cache/
 n8n/results/
+evals/results/*.review.md
+!evals/results/2026-12-04-dev-local-gpt-oss_20b-tools.review.md
