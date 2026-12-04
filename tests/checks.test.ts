@@ -31,6 +31,13 @@ describe("check", () => {
     expect(c).toMatchObject({ grounded: false, stale_followed: true, used_db: false, gold_doc_cited: false, tool_errors: 1 });
   });
 
+  it("flags db_checks claimed without any successful query_db", () => {
+    const a = answer({ db_checks: [{ check: "SELECT blocked FROM customer WHERE no = '30000'", finding: "Ship" }] });
+    expect(check(ticket, run(a, [{ tool: "describe_table", args: {}, ms: 1 }])).db_checks_grounded).toBe(false);
+    expect(check(ticket, run(a, [{ tool: "query_db", args: {}, ms: 1 }])).db_checks_grounded).toBe(true);
+    expect(check(ticket, run(answer())).db_checks_grounded).toBe(null);
+  });
+
   it("marks checks that don't apply as null, and a missing answer as failed", () => {
     const plain: Ticket = { ...ticket, gold_kb: [], stale_kb: undefined, needs_db: false };
     expect(check(plain, run(answer()))).toMatchObject({ gold_kb_cited: null, stale_followed: null, used_db: null, escalated_when_expected: null });

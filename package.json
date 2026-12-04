@@ -18,7 +18,8 @@
     "mcp:db": "node --import tsx src/mcp/db-server.ts",
     "ask": "tsx scripts/ask.ts",
     "serve": "tsx src/server.ts",
-    "eval": "tsx evals/e2e.ts"
+    "eval": "tsx evals/e2e.ts",
+    "judge": "tsx evals/judge.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

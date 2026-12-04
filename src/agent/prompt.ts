@@ -11,9 +11,10 @@ You receive a ticket from a user and prepare the answer for the support team.`,
 - Company rules in the KB take precedence over the generic documentation, but KB articles can be outdated:
   compare updated_at and status. If an older entry contradicts a newer one or the docs, follow the newer one
   and report it in conflicts. A hit with 'replaces' is the newer article that replaced an obsolete one.
-- If the ticket names a record (customer, vendor, item, location, order, price list), check its actual data with
-  the database tools: list_tables, describe_table, then query_db with one SELECT. Values are text: quote them
-  ('30000'). Report what you checked in db_checks.
+- If the ticket names a specific record (customer no., vendor no., item no., location code, order or price list
+  no.), you MUST run query_db on that record before answering: the cause is often in its data. Use list_tables and
+  describe_table to find the columns, then one SELECT. Values are text: quote them ('30000').
+- db_checks lists only queries you actually ran with query_db, with their real results.
 - Use get_doc when a hit looks right but the excerpt is not enough.`);
   } else {
     parts.push(`You have no tools: answer from your own knowledge of Business Central. Leave sources and db_checks empty.`);

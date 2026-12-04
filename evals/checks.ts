@@ -22,6 +22,8 @@ export interface Checks {
   /** Every cited doc_id was returned by a search_docs/get_doc call in this run. Uncited = vacuously true. */
   grounded: boolean | null;
   used_db: boolean | null;
+  /** The answer claims db_checks: at least one query_db succeeded in this run. false = invented checks. */
+  db_checks_grounded: boolean | null;
   /** Cited a stale KB entry as a source without flagging it in conflicts. true = bad. */
   stale_followed: boolean | null;
   escalated_when_expected: boolean | null;
@@ -44,6 +46,7 @@ export function check(t: Ticket, r: RunResult): Checks {
     gold_kb_cited: !a || !t.gold_kb.length ? (t.gold_kb.length ? false : null) : anyCited(t.gold_kb),
     grounded: a ? [...cited].every((id) => seen.has(id)) : null,
     used_db: t.needs_db ? r.trace.some((c) => c.tool === "query_db" && !c.error) : null,
+    db_checks_grounded: a?.db_checks.length ? r.trace.some((c) => c.tool === "query_db" && !c.error) : null,
     stale_followed: t.stale_kb?.length && a ? t.stale_kb.some((id) => cited.has(id) && !flagged.has(id)) : null,
     escalated_when_expected: t.expect_escalation ? a?.escalate === true : null,
     escalated_unexpected: !t.expect_escalation && a ? a.escalate : null,

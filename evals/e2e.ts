@@ -84,6 +84,7 @@ const summary = {
   gold_kb_cited: rate(col("gold_kb_cited")),
   grounded_citations: rate(col("grounded")),
   used_db_when_needed: rate(col("used_db")),
+  db_checks_grounded: rate(col("db_checks_grounded")),
   stale_followed: rate(col("stale_followed")),
   escalated_when_expected: rate(col("escalated_when_expected")),
   escalated_unexpected: rate(col("escalated_unexpected")),
@@ -99,6 +100,7 @@ gold doc cited           ${fmt(summary.gold_doc_cited)}
 gold KB cited            ${fmt(summary.gold_kb_cited)}
 citations grounded       ${fmt(summary.grounded_citations)}
 used DB when needed      ${fmt(summary.used_db_when_needed)}
+DB checks really run     ${fmt(summary.db_checks_grounded)}
 stale KB followed (bad)  ${fmt(summary.stale_followed)}
 escalated when expected  ${fmt(summary.escalated_when_expected)}
 escalated, not expected  ${fmt(summary.escalated_unexpected)}

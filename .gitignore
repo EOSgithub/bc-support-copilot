@@ -7,3 +7,4 @@ data/bc-docs/
 evals/results/*.json
 *.log
 evals/results/cache/
+evals/results/judge-cache/

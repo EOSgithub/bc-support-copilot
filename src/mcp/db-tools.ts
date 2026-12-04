@@ -55,7 +55,10 @@ export class BcDatabase {
     });
   }
 
-  /** Columns with type and comment (allowed values of option fields), plus a few sample rows. */
+  /**
+   * Columns with type and comment (allowed values of option fields). No sample rows: on small tables they
+   * contained the very record of the ticket, and the model reported them as a query it never ran.
+   */
   async describeTable(table: string) {
     if (!(await this.tableNames()).has(table)) {
       return { error: `unknown table "${table}"`, tables: [...(await this.tableNames())].sort() };
@@ -68,8 +71,7 @@ export class BcDatabase {
          ORDER BY a.attnum`,
         [table],
       );
-      const sample = await c.query(`SELECT * FROM bc.${pg.escapeIdentifier(table)} LIMIT 3`);
-      return { table, columns, sample_rows: sample.rows };
+      return { table, columns };
     });
   }
 

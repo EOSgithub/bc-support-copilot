@@ -36,7 +36,7 @@ describe.skipIf(!dbUp)("db-mcp", () => {
     expect(tables.find((t: { name: string }) => t.name === "customer").rows).toBe(5);
     const desc = await call(c, "describe_table", { table: "customer" });
     expect(desc.columns.find((col: { name: string }) => col.name === "blocked").description).toMatch(/Ship \| Invoice \| All/);
-    expect(desc.sample_rows).toHaveLength(3);
+    expect(desc).not.toHaveProperty("sample_rows");
   });
 
   it("answers a ticket-style query", async () => {

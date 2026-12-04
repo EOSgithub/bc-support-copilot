@@ -23,7 +23,7 @@ server.registerTool(
   "describe_table",
   {
     title: "Describe table",
-    description: "Columns of one table (type, allowed values of option fields) and 3 sample rows. Call it before writing a query on that table.",
+    description: "Columns of one table (type, allowed values of option fields). Call it before writing a query on that table.",
     inputSchema: { table: z.string().describe("Table name from list_tables, e.g. customer") },
     annotations: readOnly,
   },
