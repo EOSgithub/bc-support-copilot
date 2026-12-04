@@ -41,7 +41,7 @@ const promptHash = createHash("sha256").update(systemPrompt({ tools, finalTool: 
 const runKey = `${backend}-${model.replace(/[^\w.-]/g, "_")}-${tools ? "tools" : "notools"}`;
 const CACHE = "evals/results/cache";
 mkdirSync(CACHE, { recursive: true });
-const cacheFile = (t: Ticket) => `${CACHE}/${t.id}-${createHash("sha256").update([t.text, promptHash, indexVersion, runKey, backend === "local" ? LOOP_VERSION : ""].join("|")).digest("hex").slice(0, 12)}.json`;
+const cacheFile = (t: Ticket) => `${CACHE}/${t.id}-${createHash("sha256").update([t.text, promptHash, indexVersion, runKey, LOOP_VERSION].join("|")).digest("hex").slice(0, 12)}.json`;
 
 console.log(`split=${split} backend=${backend} model=${model} tools=${tools} tickets=${tickets.length} index=${indexVersion} prompt=${promptHash}\n`);
 const mcp = backend === "local" && tools ? await McpTools.connect() : undefined;

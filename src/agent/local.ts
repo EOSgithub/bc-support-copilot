@@ -7,8 +7,11 @@ import type { McpTools } from "./mcp-client.js";
 import { docIdsOf, type RunOptions, type RunResult, type ToolCallTrace } from "./types.js";
 
 const OLLAMA_URL = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
-/** Bump when the loop's behaviour changes: it is part of the eval cache key. */
-export const LOOP_VERSION = "2";
+/**
+ * Bump when the agent loop or the MCP tools' output changes: it is part of the eval cache key, for every backend.
+ * 3: dates from query_db as "YYYY-MM-DD" (were shifted by the time zone); describe_table without sample rows.
+ */
+export const LOOP_VERSION = "3";
 const MAX_TURNS = 12;
 const FINAL_TURNS = 2; // in the last turns only submit_answer is offered, so the model can't search forever
 const MAX_PREDICT = 4096; // tokens per turn: stops runaway generation (seen without tools)

@@ -5,6 +5,10 @@ import { checkSelect } from "./sql-guard.js";
 
 export const DATABASE_URL_DB = process.env.DATABASE_URL_DB ?? "postgres://copilot_db:copilot-db-dev@127.0.0.1:5432/copilot";
 const MAX_ROWS = 200;
+
+// Postgres `date` (OID 1082) stays a "YYYY-MM-DD" string. pg's default turns it into a local-midnight Date,
+// which JSON prints in UTC: in Europe/Rome 2026-03-10 became "2026-03-09T23:00:00.000Z" (found in review).
+pg.types.setTypeParser(1082, (v: string) => v);
 const DEFAULT_ROWS = 50;
 
 export interface TableInfo {

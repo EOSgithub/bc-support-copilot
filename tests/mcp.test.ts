@@ -44,6 +44,11 @@ describe.skipIf(!dbUp)("db-mcp", () => {
     expect(r.rows).toEqual([{ no: "30000", blocked: "Ship" }]);
   });
 
+  it("returns dates as written, without a time zone shift", async () => {
+    const r = await call(c, "query_db", { sql: "SELECT last_date_modified FROM item WHERE no = '1896-S'" });
+    expect(r.rows).toEqual([{ last_date_modified: "2026-03-10" }]);
+  });
+
   it("enforces the row limit", async () => {
     const r = await call(c, "query_db", { sql: "SELECT * FROM generate_series(1, 1000) g", max_rows: 10 });
     expect(r).toMatchObject({ row_count: 10, truncated: true });
