@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "ingest": "tsx scripts/ingest.ts",
-    "eval:retrieval": "tsx evals/retrieval.ts"
+    "eval:retrieval": "tsx evals/retrieval.ts",
+    "db:seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

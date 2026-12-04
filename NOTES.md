@@ -82,6 +82,18 @@ Facts measured on this machine before Saturday. Not part of the final README.
 - `superseded_by` rule works (KB-0007 → KB-0031, `replaces` on the hit). HD-21187 (old practice) still shows up:
   that one is the agent's job.
 
+## Synthetic BC database (2026-12-04)
+- `npm run db:seed` loads `db/seed.sql`: schema `bc`, 15 small tables named after BC fields (item, customer,
+  vendor, location, item_inventory, sales_header/line, sales_shipment_header, price_list_header/line,
+  vendor_ledger_entry, default_dimension, dimension_value, comment_line, item_tracking_code), plus non-fixture
+  records so answers can't be found by elimination. `tests/seed.test.ts` checks every `db_fixture`.
+- Role `copilot_ro` for the MCP servers: SELECT only, `default_transaction_read_only`, `statement_timeout` 3 s.
+  The test proves it can't write even after `SET default_transaction_read_only = off`.
+- Design choice from research: no generic `execute_sql` tool. The reference `@modelcontextprotocol/server-postgres`
+  is deprecated and its read-only wrapper was bypassed with an injected `COMMIT` (Datadog Security Labs);
+  MCP guidance (Microsoft, AWS) favours a few typed, task-shaped tools. Fewer tools also help the local model.
+- n8n removed from docker-compose (not part of the demo).
+
 ## Smoke test `claude -p` (2026-12-02): passed
 - `--mcp-config` + `--strict-mcp-config` + `--json-schema` work together:
   `structured_output = {"sum":42,"tool_used":true}`, `num_turns = 4`, 8.5 s wall, `is_error = false`.

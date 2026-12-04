@@ -34,3 +34,11 @@ CREATE TABLE IF NOT EXISTS index_meta (
   key   text PRIMARY KEY,
   value text NOT NULL
 );
+
+-- Read access for the MCP servers' role (created by db/seed.sql).
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'copilot_ro') THEN
+    GRANT SELECT ON chunks, index_meta TO copilot_ro;
+  END IF;
+END $$;

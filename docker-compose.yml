@@ -1,4 +1,4 @@
-# Postgres 16 + pgvector and self-hosted n8n. Ollama runs natively on Windows (AMD GPU), not here.
+# Postgres 16 + pgvector. Ollama runs natively on Windows (AMD GPU), not here.
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -12,14 +12,5 @@ services:
       test: ["CMD-SHELL", "pg_isready -U copilot"]
       interval: 5s
       retries: 10
-  n8n:
-    image: n8nio/n8n:latest
-    ports: ["127.0.0.1:5678:5678"]
-    environment:
-      N8N_SECURE_COOKIE: "false"
-      GENERIC_TIMEZONE: Europe/Rome
-    volumes: [n8ndata:/home/node/.n8n]
-    extra_hosts: ["host.docker.internal:host-gateway"]
 volumes:
   pgdata:
-  n8ndata:
