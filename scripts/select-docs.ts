@@ -1,8 +1,9 @@
 // Picks the documentation subset to index (sales, purchasing, inventory, warehouse, finance, planning)
 // and writes data/subset.json with path, title, url and a rough token estimate.
-import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import matter from "gray-matter";
+import { expandIncludes } from "../src/ingest/markdown.js";
 
 const ROOT = "data/bc-docs/business-central";
 const BASE_URL = "https://learn.microsoft.com/en-us/dynamics365/business-central/";
@@ -19,18 +20,6 @@ const EXTRA = [
 ];
 // Power BI report pages describe dashboards, not support procedures: they only add noise to retrieval.
 const EXCLUDE = [/-powerbi-/, /^(inventory|purchases|sales)-powerbi/, /^finance-(consolidat|business-intelligence)/];
-
-const INCLUDE_RE = /\[!INCLUDE\s*\[[^\]]*\]\(([^)]+)\)\s*\]/gi;
-
-function expandIncludes(text: string, fromDir: string, depth = 0): string {
-  if (depth > 3) return text;
-  return text.replace(INCLUDE_RE, (_m, rel: string) => {
-    const p = join(fromDir, rel);
-    if (!existsSync(p)) return "";
-    const inc = matter(readFileSync(p, "utf8")).content;
-    return expandIncludes(inc, dirname(p), depth + 1);
-  });
-}
 
 const files = readdirSync(ROOT)
   .filter((f) => f.endsWith(".md"))
