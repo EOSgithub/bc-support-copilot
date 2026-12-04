@@ -126,6 +126,21 @@ Facts measured on this machine before Saturday. Not part of the final README.
   **but it told sales to clear the field although it cited KB-0011 ("Sales must NOT change the field")**.
   Exactly what the end-to-end eval must catch; fix through the prompt on the dev split, not by hand on one ticket.
 
+## Prompt iteration on dev (2026-12-04, local gpt-oss:20b, tools)
+Error analysis on the judge output: 30 partial/missing facts, mostly company KB not found (T08, T19, T20), a company
+rule offered as an alternative (T02), dropped exceptions (Correct *and* Cancel, paid invoice).
+
+| version | change | recall | all facts | contradicted | gold doc | gold KB | valid | in tokens |
+|---|---|---|---|---|---|---|---|---|
+| 3 | baseline (date fix) | 0.74 | 7 | 1 | 71% | 72% | 100% | 17k |
+| 4 | KB prefetch (top 3 kb/helpdesk for the ticket text, in code) + 2 prompt rules | 0.76 | 10 | 0 | 38% | 100% | 96% | 14k |
+| 5 | + "still search the docs" + repeated identical calls get an error | 0.75 | 10 | 0 | 54% | 94% | 96% | 13k |
+
+- v4 fixed the contradiction and the missing KB, but the model stopped searching the docs; T18 looped on one query.
+- v5: docs citations partly back, T18 answers. T33 failed instead: 12 turns of submit_answer with missing fields
+  (`why`, `escalate`). Recall differences (0.74-0.76) are within run-to-run noise on 25 tickets; the robust gains
+  are contradictions 1 -> 0, tickets with all facts 7 -> 10, KB cited 72% -> 94-100%.
+
 ## n8n workflow (2026-12-04, n8n 3.4.2)
 - `n8n/workflow.json` (versioned, mounted read-only in the container): Webhook `POST /webhook/ticket` {text} ->
   HTTP Request to the agent service (`host.docker.internal:8787`, 5 min timeout, errors continue) -> Code

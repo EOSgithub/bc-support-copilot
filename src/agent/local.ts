@@ -10,8 +10,10 @@ const OLLAMA_URL = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
 /**
  * Bump when the agent loop or the MCP tools' output changes: it is part of the eval cache key, for every backend.
  * 3: dates from query_db as "YYYY-MM-DD" (were shifted by the time zone); describe_table without sample rows.
+ * 4: company KB prefetched into the ticket message (run.ts).
+ * 5: identical repeated tool calls get an error instead of running again.
  */
-export const LOOP_VERSION = "3";
+export const LOOP_VERSION = "5";
 const MAX_TURNS = 12;
 const FINAL_TURNS = 2; // in the last turns only submit_answer is offered, so the model can't search forever
 const MAX_PREDICT = 4096; // tokens per turn: stops runaway generation (seen without tools)
@@ -59,6 +61,7 @@ export async function runLocal(ticket: string, mcp: McpTools | null, opts: RunOp
   let turns = 0;
   let malformed = 0;
   const submitOnly = tools.filter((t) => t.function.name === SUBMIT);
+  const seen = new Set<string>(); // identical calls already made: gpt-oss can repeat one search until max turns (T18)
   while (turns < MAX_TURNS && !answer) {
     turns++;
     const final = turns > MAX_TURNS - FINAL_TURNS;
@@ -116,7 +119,14 @@ export async function runLocal(ticket: string, mcp: McpTools | null, opts: RunOp
         continue;
       }
       const t1 = Date.now();
-      const text = useTools ? await mcp!.call(name, args ?? {}) : JSON.stringify({ error: "no tools available" });
+      const key = `${name}:${JSON.stringify(args ?? {})}`;
+      const repeated = seen.has(key);
+      seen.add(key);
+      const text = !useTools
+        ? JSON.stringify({ error: "no tools available" })
+        : repeated
+          ? JSON.stringify({ error: `You already made this exact call. Use different terms, or call ${SUBMIT} with what you have.` })
+          : await mcp!.call(name, args ?? {});
       const entry: ToolCallTrace = { tool: name, args: args ?? {}, ms: Date.now() - t1 };
       if (name === "search_docs" || name === "get_doc") entry.docIds = docIdsOf(text);
       if (text.startsWith('{"error"') || text.startsWith('{\n "error"')) entry.error = text.slice(0, 300);
