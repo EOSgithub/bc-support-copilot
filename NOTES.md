@@ -58,6 +58,30 @@ Facts measured on this machine before Saturday. Not part of the final README.
   `stale_kb` entry → fail); escalation when the KB is incomplete (T29).
 - Time: about 2 extra hours. Cut the reranker first, keep the KB: it's what makes the demo realistic.
 
+## Index and retrieval (2026-12-04)
+- `npm run ingest`: 1078 chunks (1033 docs, 25 kb, 20 helpdesk), embeddings 37 s, `index_version` = hash of
+  embedded text + model. Docs chunks: median ~500 tokens, max 900. Related-information sections and footer dropped.
+- `npm run eval:retrieval -- --split dev` (raw ticket text as query, no LLM, 1 chunk per doc):
+
+  | mode | docs@5 | docs@7 | kb@5 | kb@7 |
+  |---|---|---|---|---|
+  | vector | 75% | 75% | 89% | 89% |
+  | fts (Postgres, OR-ed terms) | 29% | 33% | 17% | 17% |
+  | hybrid RRF, equal weights | 50% | 50% | 50% | 56% |
+  | **quota 4 docs + 3 kb/helpdesk, vector only (default)** | 67% | 75% | 100% | 100% |
+
+- Full-text hurts: long natural-language tickets, 13/38 in Italian against English docs. FTS weight sweep
+  (0.5 / 0.3 / 0.15) only converges to vector. Decision: default = quota, vector only; FTS kept behind
+  `ftsWeight` and **to re-measure on the agent's own keyword queries** (log them in the agent eval).
+- Checked and ruled out: HNSW vs exact search (same ranking), batch vs single embeddings (cos 1.000).
+- Remaining docs misses are vocabulary gaps, e.g. T19 "revenue recognized monthly" vs doc "deferral":
+  the company KB (KB-0035) ranks first and bridges it. An agent that searches again with the KB's terms
+  should recover these; measure it.
+- 10 pairs of identical chunks across pages (shared includes), e.g. T25: `receivables-collect-outstanding-balances`
+  holds the same reminders text as the gold `receivables-send-reminders`. Single-shot docs@k understates it.
+- `superseded_by` rule works (KB-0007 → KB-0031, `replaces` on the hit). HD-21187 (old practice) still shows up:
+  that one is the agent's job.
+
 ## Smoke test `claude -p` (2026-12-02): passed
 - `--mcp-config` + `--strict-mcp-config` + `--json-schema` work together:
   `structured_output = {"sum":42,"tool_used":true}`, `num_turns = 4`, 8.5 s wall, `is_error = false`.
@@ -72,5 +96,5 @@ Facts measured on this machine before Saturday. Not part of the final README.
   then one full run); cache results keyed by ticket + prompt + index version so reruns skip done calls.
 
 ## Setup status
-- WSL2 (default version 2) and Docker Desktop 4.101.0 installed 2026-12-02. Pending: reboot,
-  first Docker Desktop start, `docker run hello-world`, `docker compose up -d`.
+- WSL2 (default version 2) and Docker Desktop 4.101.0 installed 2026-12-02; `docker compose up -d` OK 2026-12-04,
+  pgvector 0.8.7.
