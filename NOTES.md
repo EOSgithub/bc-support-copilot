@@ -163,7 +163,7 @@ Facts measured on this machine before Saturday. Not part of the final README.
 - Known limit: system catalogs (`pg_roles`, `pg_settings`) are readable by every Postgres
   role, so for them the guard is the only barrier. They describe the database, not the company data.
 - Open findings, not fixed yet (user chose to fix only the two bypasses and the roles):
-  - `date` columns come back shifted by the time zone (`2026-03-10` -> `2026-03-09T23:00Z`): set a pg type parser for 1082.
+  - ~~`date` columns shifted by the time zone~~ fixed 2026-12-04 (pg type parser 1082). Dev results above predate the fix.
   - duplicate column names collapse in `query_db` rows (`c.name, v.name`).
   - non-ASCII before a trailing `;` makes the guard's byte offsets cut wrong (false rejection, not a bypass).
   - `search_docs` ignores `k` in quota mode; the quota merge sorts by rank, not relevance (fix the comment).
