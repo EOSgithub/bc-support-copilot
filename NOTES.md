@@ -126,6 +126,33 @@ Facts measured on this machine before Saturday. Not part of the final README.
   **but it told sales to clear the field although it cited KB-0011 ("Sales must NOT change the field")**.
   Exactly what the end-to-end eval must catch; fix through the prompt on the dev split, not by hand on one ticket.
 
+## End-to-end eval, dev split, local gpt-oss:20b (2026-12-04)
+- Loop fixes first (3/25 failed -> 0/25): last 2 turns offer only submit_answer (T21 searched "FR-0042" 12 times
+  instead of escalating), malformed tool call -> feedback instead of abort, 4096 tokens / 4 min per turn.
+- Found: T02 reported a DB check it never ran (data came from describe_table sample rows). Sample rows removed,
+  new check `db_checks_grounded`, prompt makes query_db on named records mandatory.
+- Results (prompt e049853c21, index d5d3b6dc918c):
+
+  | | tools | no tools |
+  |---|---|---|
+  | valid answer | 100% | 100% |
+  | gold doc cited (n=24) | 71% | 0% |
+  | gold KB cited (n=18) | 72% | 0% |
+  | used DB when needed (n=5) | 100% (was 40%) | 0% |
+  | DB checks really run | 100% (n=7) | - |
+  | stale KB followed (n=2, lower is better) | 1 (T33) | 0 |
+  | **key fact recall (judge)** | **0.74** | 0.26 |
+  | tickets with all key facts | 7/25 | 1/25 |
+  | **tickets contradicting a key fact** | **1 (T02)** | 6 |
+  | median latency / input tokens | 21.9 s / 17k | 16.2 s / 1.3k |
+
+- Judge: `claude -p` Sonnet, no tools, $0.45 for 50 answers. **Pending: human agreement check** on
+  `evals/results/2026-12-04-dev-local-gpt-oss_20b-tools.review.md` (10 tickets).
+- Run-to-run noise with temperature 0: single tickets flip between identical runs (T02 doc cited, T33 stale).
+  Don't read 1-ticket differences as effects.
+- Still open: T02 ignores KB-0011's "Sales must NOT change the field" (only contradiction left); T19 vocabulary gap
+  (deferral) scores 0.
+
 ## Independent review (2026-12-04, subagent on Sonnet, ~83k tokens)
 - Two real bypasses of the SQL guard, both confirmed on the DB, both fixed with regression tests:
   1. `WITH pg_roles AS (SELECT * FROM pg_roles) ...`: the CTE name exempted the real catalog table. Fix: no CTE named `pg_*`.
