@@ -8,6 +8,10 @@ sources, and whether a human should take over.
 It is a portfolio project, built in a few days. All data is synthetic: no real tickets, customer data or company
 documents are used.
 
+![Demo: two tickets sent to the n8n webhook. The first is answered with a database check and the company rule; the second (a custom extension) goes to a human.](docs/demo.gif)
+
+*`bash scripts/demo.sh`, local model, recorded on 2026-12-05. The agent's waiting time (30-50 s per ticket) is cut.*
+
 ## Results
 
 Final run on the held-out test split (13 tickets), run once with the code frozen beforehand. The prompt and the
