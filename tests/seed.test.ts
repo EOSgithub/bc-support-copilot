@@ -4,7 +4,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import pg from "pg";
 
-const RO_URL = process.env.DATABASE_URL_RO ?? "postgres://copilot_ro:copilot-ro-dev@127.0.0.1:5432/copilot";
+import { DATABASE_URL_DB as RO_URL } from "../src/mcp/db-tools.js";
+import { DATABASE_URL_DOCS } from "../src/mcp/docs-mcp.js";
 const db = new pg.Client({ connectionString: RO_URL });
 const up = await db.connect().then(() => true, () => false);
 
@@ -70,7 +71,7 @@ describe.skipIf(!up)("seed matches ticket fixtures", () => {
   });
 });
 
-describe.skipIf(!up)("read-only role", () => {
+describe.skipIf(!up)("read-only roles", () => {
   const ro = new pg.Client({ connectionString: RO_URL });
   beforeAll(() => ro.connect());
   afterAll(() => ro.end());
@@ -79,5 +80,21 @@ describe.skipIf(!up)("read-only role", () => {
     await ro.query("SET default_transaction_read_only = off");
     await expect(ro.query("DELETE FROM bc.item")).rejects.toThrow(/permission denied/);
     await expect(ro.query("DROP TABLE bc.item")).rejects.toThrow(/must be owner|permission denied/);
+  });
+
+  it("db-mcp's role cannot read the search index", async () => {
+    await expect(ro.query("SELECT 1 FROM public.chunks LIMIT 1")).rejects.toThrow(/permission denied/);
+    await expect(ro.query("SELECT table_to_xml('public.index_meta', false, false, '')")).rejects.toThrow(/permission denied/);
+  });
+
+  it("docs-mcp's role reads the index but not the company data", async () => {
+    const docs = new pg.Client({ connectionString: DATABASE_URL_DOCS });
+    await docs.connect();
+    try {
+      expect((await docs.query("SELECT count(*)::int AS n FROM public.chunks")).rows[0].n).toBeGreaterThan(0);
+      await expect(docs.query("SELECT 1 FROM bc.customer LIMIT 1")).rejects.toThrow(/permission denied/);
+    } finally {
+      await docs.end();
+    }
   });
 });

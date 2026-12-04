@@ -87,7 +87,8 @@ Facts measured on this machine before Saturday. Not part of the final README.
   vendor, location, item_inventory, sales_header/line, sales_shipment_header, price_list_header/line,
   vendor_ledger_entry, default_dimension, dimension_value, comment_line, item_tracking_code), plus non-fixture
   records so answers can't be found by elimination. `tests/seed.test.ts` checks every `db_fixture`.
-- Role `copilot_ro` for the MCP servers: SELECT only, `default_transaction_read_only`, `statement_timeout` 3 s.
+- One role per MCP server (split 2026-12-04 after review): `copilot_db` (db-mcp) SELECT on schema `bc` only,
+  `copilot_docs` (docs-mcp) SELECT on `chunks`/`index_meta` only. Both `default_transaction_read_only`, timeout 3 s.
   The test proves it can't write even after `SET default_transaction_read_only = off`.
 - DB tools (decision 2026-12-04): `list_tables`, `describe_table`, `query_db` as in PLAN.md, model-written SQL
   behind layered defences: the role above, one SELECT statement only, enforced LIMIT, timeout. Research context:
@@ -98,15 +99,31 @@ Facts measured on this machine before Saturday. Not part of the final README.
 
 ## MCP servers (2026-12-04)
 - `docs-mcp` (`search_docs`, `get_doc`) and `db-mcp` (`list_tables`, `describe_table`, `query_db`), stdio,
-  all tools `readOnlyHint`. Config for `claude -p --mcp-config`: `mcp.config.json`. Both connect as `copilot_ro`.
+  all tools `readOnlyHint`. Config for `claude -p --mcp-config`: `mcp.config.json`.
 - `query_db` layers: SQL parsed by the real Postgres parser (`libpg-query`): one SelectStmt only; no
   INSERT/UPDATE/DELETE/MERGE anywhere in the tree (CTEs included), no SELECT INTO, no FOR UPDATE; tables only
-  from the `bc` allowlist (no catalogs, no `chunks`); no `pg_*`/`set_config`/`dblink`... functions. Then
+  from the `bc` allowlist (no catalogs, no `chunks`); functions from an **allowlist** only; no CTE named `pg_*`. Then
   `BEGIN READ ONLY`, `statement_timeout` 3 s, LIMIT (default 50, max 200). Errors go back to the model.
 - Column comments give the model the allowed option values (`'Ship'`, `'Draft'`). Comments must not explain
   behaviour: that would leak ticket answers (removed: "only Active lists are used", "Suggest Vendor Payments skips...").
 - `tests/mcp.test.ts` starts both servers over stdio: COMMIT injection and CTE DELETE refused, data intact,
   timeout hit, row limit enforced, KB-0007 replaced by KB-0031.
+
+## Independent review (2026-12-04, subagent on Sonnet, ~83k tokens)
+- Two real bypasses of the SQL guard, both confirmed on the DB, both fixed with regression tests:
+  1. `WITH pg_roles AS (SELECT * FROM pg_roles) ...`: the CTE name exempted the real catalog table. Fix: no CTE named `pg_*`.
+  2. `ts_stat('SELECT ... FROM public.chunks')`, `table_to_xml('public.index_meta', ...)`: functions that read tables
+     by name, missing from the blocklist. Fix: function allowlist + separate roles (db role can't read the index).
+- Known limit: system catalogs (`pg_roles`, `pg_settings`) are readable by every Postgres
+  role, so for them the guard is the only barrier. They describe the database, not the company data.
+- Open findings, not fixed yet (user chose to fix only the two bypasses and the roles):
+  - `date` columns come back shifted by the time zone (`2026-03-10` -> `2026-03-09T23:00Z`): set a pg type parser for 1082.
+  - duplicate column names collapse in `query_db` rows (`c.name, v.name`).
+  - non-ASCII before a trailing `;` makes the guard's byte offsets cut wrong (false rejection, not a bypass).
+  - `search_docs` ignores `k` in quota mode; the quota merge sorts by rank, not relevance (fix the comment).
+  - `eval:retrieval` without `--split` picks the first argument as split; metrics on different lists; no n printed.
+  - code fences: `# comment` inside a fenced block is taken as a heading.
+  - stale comments (search.ts header says hybrid); `index_version` ignores status/superseded_by; no timeout on Ollama.
 
 ## Smoke test `claude -p` (2026-12-02): passed
 - `--mcp-config` + `--strict-mcp-config` + `--json-schema` work together:

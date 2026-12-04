@@ -1,6 +1,8 @@
 // Validates model-written SQL before it reaches Postgres, using the real Postgres parser (libpg-query).
-// This is one layer of several: the copilot_ro role (SELECT grants only), a READ ONLY transaction,
+// This is one layer of several: the copilot_db role (SELECT on schema bc only), a READ ONLY transaction,
 // statement_timeout and an enforced LIMIT stay in place even if this check is wrong.
+// Limit to know: the system catalogs (pg_roles, pg_settings...) are readable by any Postgres role, so for
+// those this check is the only barrier. They describe the database, not the company data.
 import { parse, type ParseResult } from "libpg-query";
 
 export type GuardResult = { ok: true; sql: string } | { ok: false; reason: string };
@@ -15,8 +17,22 @@ const FORBIDDEN_NODES: Record<string, string> = {
   lockingClause: "FOR UPDATE/SHARE",
 };
 
-// Functions that can sleep, read server files, change settings or reach other servers.
-const FORBIDDEN_FUNCTIONS = /^(pg_|lo_|dblink|set_config|current_setting|query_to_xml|txid_|nextval|setval)/i;
+// Allowlist, not a blocklist: Postgres has functions that run SQL passed as text or read a table by name
+// (ts_stat, table_to_xml, cursor_to_xml...), and a blocklist misses the next one. Anything else is refused.
+const ALLOWED_FUNCTIONS = new Set([
+  // aggregates and window functions
+  "count", "sum", "avg", "min", "max", "string_agg", "array_agg", "bool_and", "bool_or",
+  "row_number", "rank", "dense_rank", "lag", "lead", "first_value", "last_value",
+  // text
+  "lower", "upper", "initcap", "trim", "btrim", "ltrim", "rtrim", "length", "char_length", "substring", "substr",
+  "replace", "concat", "concat_ws", "left", "right", "position", "strpos", "split_part", "starts_with",
+  // numbers
+  "abs", "round", "ceil", "ceiling", "floor", "trunc", "mod", "sign",
+  // dates
+  "now", "date_trunc", "date_part", "extract", "age", "to_char", "to_date", "make_date", "justify_days",
+  // rows
+  "generate_series",
+]);
 
 interface Found {
   tables: { schema?: string; name: string }[];
@@ -36,13 +52,19 @@ function walk(node: unknown, f: Found): void {
       const rv = value as { schemaname?: string; relname: string };
       f.tables.push({ schema: rv.schemaname, name: rv.relname });
     }
-    if (key === "CommonTableExpr") f.ctes.add((value as { ctename: string }).ctename);
+    if (key === "CommonTableExpr") {
+      const name = (value as { ctename: string }).ctename;
+      // A CTE named like a catalog table would shadow it in the check, while Postgres may still resolve the
+      // name to the real table (e.g. inside the CTE's own body). Every pg_catalog relation starts with pg_.
+      if (/^pg_/i.test(name)) f.problems.push(`CTE name ${name} is not allowed`);
+      f.ctes.add(name);
+    }
     if (key === "FuncCall") {
       const names = ((value as { funcname?: { String?: { sval: string } }[] }).funcname ?? []).map((n) => n.String?.sval ?? "");
-      const fn = names[names.length - 1] ?? "";
-      if (FORBIDDEN_FUNCTIONS.test(fn)) {
-        f.problems.push(`function ${names.join(".")} is not allowed`);
-      }
+      const fn = (names[names.length - 1] ?? "").toLowerCase();
+      // EXTRACT(...) parses as pg_catalog.extract: a pg_catalog prefix is fine, any other schema is not.
+      const schemaOk = names.length === 1 || (names.length === 2 && names[0] === "pg_catalog");
+      if (!schemaOk || !ALLOWED_FUNCTIONS.has(fn)) f.problems.push(`function ${names.join(".")} is not allowed`);
     }
     walk(value, f);
   }

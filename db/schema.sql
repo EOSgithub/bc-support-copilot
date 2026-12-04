@@ -35,10 +35,10 @@ CREATE TABLE IF NOT EXISTS index_meta (
   value text NOT NULL
 );
 
--- Read access for the MCP servers' role (created by db/seed.sql).
+-- Read access for docs-mcp's role (created by db/seed.sql). db-mcp's role gets nothing here.
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'copilot_ro') THEN
-    GRANT SELECT ON chunks, index_meta TO copilot_ro;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'copilot_docs') THEN
+    GRANT SELECT ON chunks, index_meta TO copilot_docs;
   END IF;
 END $$;

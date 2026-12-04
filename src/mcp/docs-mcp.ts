@@ -2,12 +2,13 @@
 import pg from "pg";
 import { search, type Hit } from "../search/search.js";
 import type { Source } from "../ingest/sources.js";
-import { DATABASE_URL_RO } from "./db-tools.js";
 
 const MAX_DOC_CHARS = 24_000;
+// Own role: SELECT on the search index only, no access to the company data in schema bc.
+export const DATABASE_URL_DOCS = process.env.DATABASE_URL_DOCS ?? "postgres://copilot_docs:copilot-docs-dev@127.0.0.1:5432/copilot";
 
 export class Knowledge {
-  private pool = new pg.Pool({ connectionString: DATABASE_URL_RO, max: 4 });
+  private pool = new pg.Pool({ connectionString: DATABASE_URL_DOCS, max: 4 });
 
   async close() {
     await this.pool.end();

@@ -1,9 +1,9 @@
 // Read-only access to the synthetic BC database for the db-mcp server.
-// Layers: copilot_ro role (SELECT only) -> READ ONLY transaction -> statement_timeout -> SQL guard -> enforced LIMIT.
+// Layers: copilot_db role (SELECT on schema bc only) -> READ ONLY transaction -> statement_timeout -> SQL guard -> enforced LIMIT.
 import pg from "pg";
 import { checkSelect } from "./sql-guard.js";
 
-export const DATABASE_URL_RO = process.env.DATABASE_URL_RO ?? "postgres://copilot_ro:copilot-ro-dev@127.0.0.1:5432/copilot";
+export const DATABASE_URL_DB = process.env.DATABASE_URL_DB ?? "postgres://copilot_db:copilot-db-dev@127.0.0.1:5432/copilot";
 const MAX_ROWS = 200;
 const DEFAULT_ROWS = 50;
 
@@ -17,7 +17,7 @@ export class BcDatabase {
   private pool: pg.Pool;
   private tables: Set<string> | null = null;
 
-  constructor(connectionString = DATABASE_URL_RO) {
+  constructor(connectionString = DATABASE_URL_DB) {
     this.pool = new pg.Pool({ connectionString, max: 4 });
   }
 

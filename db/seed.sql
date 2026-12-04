@@ -298,24 +298,35 @@ COMMENT ON COLUMN vendor_ledger_entry.on_hold IS 'On Hold code; '''' = not on ho
 COMMENT ON COLUMN comment_line.table_name     IS 'Options: Item | Customer | Vendor';
 COMMENT ON COLUMN default_dimension.table_name IS 'Options: Customer | Vendor | Item';
 
--- Read-only role for the MCP servers ----------------------------------------------
--- Defense in depth: SELECT grants only, read-only transactions by default, short timeout.
--- The MCP tools are typed and parameterized; this role is the backstop.
+-- Read-only roles, one per MCP server ---------------------------------------------
+-- Least privilege: each server sees only its own data, so a bypass of the SQL guard in db-mcp
+-- cannot reach the search index, and docs-mcp cannot read the company data.
+--   copilot_db   (db-mcp, runs model-written SQL): SELECT on schema bc only
+--   copilot_docs (docs-mcp, fixed parameterized queries): SELECT on public.chunks and index_meta only
+-- Both: read-only transactions by default and a 3 s statement timeout.
 DO $$
+DECLARE r text;
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'copilot_ro') THEN
-    CREATE ROLE copilot_ro LOGIN PASSWORD 'copilot-ro-dev';
+  -- Older single role, replaced by the two below.
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'copilot_ro') THEN
+    EXECUTE 'DROP OWNED BY copilot_ro';
+    EXECUTE 'DROP ROLE copilot_ro';
   END IF;
+  FOREACH r IN ARRAY ARRAY['copilot_db', 'copilot_docs'] LOOP
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
+      EXECUTE format('CREATE ROLE %I LOGIN PASSWORD %L', r, replace(r, '_', '-') || '-dev');
+    END IF;
+    EXECUTE format('ALTER ROLE %I SET default_transaction_read_only = on', r);
+    EXECUTE format('ALTER ROLE %I SET statement_timeout = %L', r, '3s');
+  END LOOP;
 END $$;
-ALTER ROLE copilot_ro SET default_transaction_read_only = on;
-ALTER ROLE copilot_ro SET statement_timeout = '3s';
-GRANT USAGE ON SCHEMA bc TO copilot_ro;
-GRANT SELECT ON ALL TABLES IN SCHEMA bc TO copilot_ro;
+GRANT USAGE ON SCHEMA bc TO copilot_db;
+GRANT SELECT ON ALL TABLES IN SCHEMA bc TO copilot_db;
 -- The search index may not exist yet; db/schema.sql grants it again on every ingest.
 DO $$
 BEGIN
   IF to_regclass('public.chunks') IS NOT NULL THEN
-    GRANT SELECT ON public.chunks, public.index_meta TO copilot_ro;
+    GRANT SELECT ON public.chunks, public.index_meta TO copilot_docs;
   END IF;
 END $$;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;

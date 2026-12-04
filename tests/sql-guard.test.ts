@@ -19,6 +19,7 @@ describe("checkSelect accepts ordinary reads", () => {
     await ok("SELECT h.no, sum(l.quantity) FROM bc.sales_header h JOIN bc.sales_line l ON l.document_no = h.no GROUP BY h.no");
     await ok("WITH open AS (SELECT * FROM sales_header WHERE status = 'Open') SELECT count(*) FROM open");
     await ok("SELECT lower(name), coalesce(city, '') FROM customer");
+    await ok("SELECT no, extract(year FROM order_date), date_trunc('month', order_date), count(*) OVER () FROM sales_header");
   });
 
   it("returns the statement without trailing semicolon or comment", async () => {
@@ -49,6 +50,19 @@ describe("checkSelect rejects", () => {
     expect(await rejected("SELECT pg_sleep(10)")).toMatch(/pg_sleep/);
     expect(await rejected("SELECT pg_read_file('/etc/passwd')")).toMatch(/pg_read_file/);
     expect(await rejected("SELECT set_config('statement_timeout', '0', false)")).toMatch(/set_config/);
+  });
+
+  it("any function not on the allowlist, including those that read a table or run SQL given as text", async () => {
+    expect(await rejected("SELECT * FROM ts_stat('SELECT tsv FROM public.chunks')")).toMatch(/ts_stat/);
+    expect(await rejected("SELECT table_to_xml('public.chunks', false, false, '')")).toMatch(/table_to_xml/);
+    expect(await rejected("SELECT cursor_to_xml('c', 1, false, false, '')")).toMatch(/cursor_to_xml/);
+    expect(await rejected("SELECT database_to_xml(false, false, '')")).toMatch(/database_to_xml/);
+    expect(await rejected("SELECT public.lower(name) FROM customer")).toMatch(/public\.lower/);
+  });
+
+  it("a CTE that shadows a catalog table", async () => {
+    expect(await rejected("WITH pg_roles AS (SELECT * FROM pg_roles) SELECT * FROM pg_roles")).toMatch(/pg_roles/);
+    expect(await rejected("WITH pg_settings AS (SELECT 1 AS x) SELECT * FROM pg_settings")).toMatch(/CTE name/);
   });
 
   it("tables outside the bc allowlist, including catalogs and the search index", async () => {

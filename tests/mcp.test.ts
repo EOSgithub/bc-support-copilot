@@ -4,9 +4,9 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import pg from "pg";
-import { DATABASE_URL_RO } from "../src/mcp/db-tools.js";
+import { DATABASE_URL_DB } from "../src/mcp/db-tools.js";
 
-const probe = new pg.Client({ connectionString: DATABASE_URL_RO });
+const probe = new pg.Client({ connectionString: DATABASE_URL_DB });
 const dbUp = await probe.connect().then(() => probe.end().then(() => true), () => false);
 const ollamaUp = await fetch(`${process.env.OLLAMA_URL ?? "http://127.0.0.1:11434"}/api/version`).then(() => true, () => false);
 
@@ -53,6 +53,12 @@ describe.skipIf(!dbUp)("db-mcp", () => {
     expect((await call(c, "query_db", { sql: "COMMIT; DROP SCHEMA bc CASCADE;" })).error).toMatch(/one statement/);
     expect((await call(c, "query_db", { sql: "WITH d AS (DELETE FROM item RETURNING *) SELECT * FROM d" })).error).toMatch(/DELETE/);
     expect((await call(c, "query_db", { sql: "SELECT count(*)::int AS n FROM item" })).rows[0].n).toBe(7);
+  });
+
+  it("refuses the two bypasses found in review (CTE shadowing a catalog, functions reading tables by name)", async () => {
+    expect((await call(c, "query_db", { sql: "WITH pg_roles AS (SELECT * FROM pg_roles) SELECT rolname FROM pg_roles" })).error).toMatch(/pg_roles/);
+    expect((await call(c, "query_db", { sql: "SELECT * FROM ts_stat('SELECT tsv FROM public.chunks')" })).error).toMatch(/ts_stat/);
+    expect((await call(c, "query_db", { sql: "SELECT table_to_xml('public.index_meta', false, false, '')" })).error).toMatch(/table_to_xml/);
   });
 
   it("stops long queries with the statement timeout", async () => {
