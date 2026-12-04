@@ -23,7 +23,7 @@ Facts measured on this machine before Saturday. Not part of the final README.
 - At startup, the agent service should call `GET /api/ps` and warn if the model is not 100% GPU.
 - `bge-m3`: 1024-dim vectors; ~1.5 s per batch of 32 chunks → full ingestion embeddings in **under a minute**.
 
-## Eval tickets (`evals/tickets.jsonl`, draft to review)
+## Eval tickets (`evals/tickets.jsonl`, reviewed 2026-12-03)
 - Originally 30 tickets (20 EN, 10 IT); now 38, see the KB section below.
 - Every `gold_docs` entry exists in the subset; key facts were taken from the doc text.
 - `needs_db` tickets carry a `db_fixture`: **the Sunday `seed.sql` must create exactly that state**
@@ -31,7 +31,9 @@ Facts measured on this machine before Saturday. Not part of the final README.
   location WHITE with require pick/shipment; price list PL-50000 in Draft).
 - Two tickets test honesty rather than recall:
   - T21: custom extension not in the docs → must escalate (`expect_escalation`).
-  - T29: the vendor block options don't fit the request → the right answer says so.
+  - T29: the vendor block options don't fit the request and KB-0047 is incomplete → says so and escalates (`expect_escalation`).
+- Dev/test split: tickets that share the same answer stay in the same split, so tuning on dev
+  doesn't leak into test (T22+T31 and T03+T34 in test, T16+T33 in dev). Stale KB cases: 4 in test, 2 in dev.
 
 ## Second source: synthetic company KB (added 2026-12-02)
 - `kb/articles/KB-*.md` (25, front matter: id, created, updated, bc_version, tags, status, lang, superseded_by)
