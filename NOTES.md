@@ -214,3 +214,17 @@ rule offered as an alternative (T02), dropped exceptions (Correct *and* Cancel, 
 ## Setup status
 - WSL2 (default version 2) and Docker Desktop 4.101.0 installed 2026-12-02; `docker compose up -d` OK 2026-12-04,
   pgvector 0.8.7.
+
+## Status at end of 2026-12-05 session
+Done: final test run (evals/final/RESULTS.md, code frozen at edb8fcc), README with results/limits/attribution,
+outside review applied, demo GIF (docs/demo.gif, scripts/demo.sh). Nothing pushed to GitHub yet.
+
+Next, in order:
+1. Privacy check of the whole git history before publishing (names, company references, personal paths).
+2. Publish as public repo `EOSgithub/bc-support-copilot` (only with the user's explicit OK).
+3. Optional, user's choice: CI (GitHub Actions with a Postgres service), a small Python piece,
+   an agent skill using the MCP servers.
+4. Then the optimization round: iterate on dev only; the test split is used (see the published numbers).
+
+Demo recording, if it must be redone: mintty window captured with `ffmpeg -f gdigrab -i hwnd=<handle>` (its title
+has trailing junk, so `title=` fails; Windows Terminal failed to start the script). Add `-draw_mouse 0`.
