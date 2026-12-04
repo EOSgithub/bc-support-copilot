@@ -7,7 +7,13 @@ import type { McpTools } from "./mcp-client.js";
 import { docIdsOf, type RunOptions, type RunResult, type ToolCallTrace } from "./types.js";
 
 const OLLAMA_URL = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
+/** Bump when the loop's behaviour changes: it is part of the eval cache key. */
+export const LOOP_VERSION = "2";
 const MAX_TURNS = 12;
+const FINAL_TURNS = 2; // in the last turns only submit_answer is offered, so the model can't search forever
+const MAX_PREDICT = 4096; // tokens per turn: stops runaway generation (seen without tools)
+const TURN_TIMEOUT_MS = 240_000;
+const MALFORMED_RETRIES = 2;
 const MAX_TOOL_CHARS = 8_000; // keeps one tool result from filling the context
 const SUBMIT = "submit_answer";
 
@@ -48,14 +54,38 @@ export async function runLocal(ticket: string, mcp: McpTools | null, opts: RunOp
   let answer: Answer | null = null;
   let error: string | undefined;
   let turns = 0;
+  let malformed = 0;
+  const submitOnly = tools.filter((t) => t.function.name === SUBMIT);
   while (turns < MAX_TURNS && !answer) {
     turns++;
-    const res = await fetch(`${OLLAMA_URL}/api/chat`, {
-      method: "POST",
-      body: JSON.stringify({ model, messages, tools, stream: false, think: "medium", options: { num_ctx: numCtx, temperature: 0 } }),
-    });
+    const final = turns > MAX_TURNS - FINAL_TURNS;
+    if (turns === MAX_TURNS - FINAL_TURNS + 1) {
+      messages.push({ role: "user", content: `Stop searching. Call ${SUBMIT} now with what you have. If the sources don't cover the ticket, set escalate = true and say so.` });
+    }
+    let res: Response;
+    try {
+      res = await fetch(`${OLLAMA_URL}/api/chat`, {
+        method: "POST",
+        signal: AbortSignal.timeout(TURN_TIMEOUT_MS),
+        body: JSON.stringify({
+          model, messages, tools: final ? submitOnly : tools, stream: false, think: "medium",
+          options: { num_ctx: numCtx, temperature: 0, num_predict: MAX_PREDICT },
+        }),
+      });
+    } catch (e) {
+      error = `Ollama request failed: ${(e as Error).message}`;
+      break;
+    }
     if (!res.ok) {
-      error = `Ollama ${res.status}: ${await res.text()}`;
+      const body = await res.text();
+      // gpt-oss sometimes emits a tool call Ollama can't parse. Asking again with the same context at
+      // temperature 0 would repeat it, so the feedback goes into the conversation.
+      if (res.status === 500 && body.includes("error parsing tool call") && malformed < MALFORMED_RETRIES) {
+        malformed++;
+        messages.push({ role: "user", content: "Your last tool call was not valid JSON. Call the tool again with valid JSON arguments." });
+        continue;
+      }
+      error = `Ollama ${res.status}: ${body.slice(0, 300)}`;
       break;
     }
     const out = (await res.json()) as { message: OllamaMessage; prompt_eval_count?: number; eval_count?: number };
