@@ -1,23 +1,135 @@
 # bc-support-copilot
 
-Work in progress. A demo support agent for Microsoft Dynamics 365 Business Central tickets:
-hybrid search over the public documentation, read-only checks on a synthetic database via MCP,
-and an eval suite against a no-tools baseline.
+A demo support agent for Microsoft Dynamics 365 Business Central tickets. Given a user's ticket, it searches the
+public documentation and a (synthetic) company knowledge base, runs read-only checks on a (synthetic) Business Central
+database through MCP, and returns a structured answer with sources, the database checks it ran, conflicts between
+sources, and whether a human should take over.
 
-All data in this repository is synthetic. No real tickets, customer data or company documents are used.
+It is a portfolio project, built in a few days. All data is synthetic: no real tickets, customer data or company
+documents are used.
 
-## Internal knowledge base (synthetic)
+## Results
 
-`kb/` simulates what a company's support team writes over the years: 25 articles (2019-2025, English and Italian)
-and 20 closed helpdesk notes, for the fictional company CRONUS. Like a real one, it contains company-specific
-setup, duplicates, drafts and entries that went out of date without anyone marking them.
-All of it was invented for this demo: no real company's knowledge base was used.
+Final run on the held-out test split (13 tickets), run once with the code frozen beforehand. The prompt and the
+agent loop were tuned only on the dev split (25 tickets). Same tickets and same MCP tools in every column with tools.
+
+| | Local gpt-oss:20b + tools | Local, no tools | Claude Sonnet + tools | Claude Sonnet, no tools |
+|---|---|---|---|---|
+| Key fact recall (LLM judge) | 0.76 | 0.13 | **0.95** | 0.73 |
+| Tickets with all key facts | 5 / 13 | 0 / 13 | **10 / 13** | 5 / 13 |
+| Answers contradicting a key fact | 1 | 4 | **0** | 1 |
+| Correct docs page cited | 54% | 0% | 92% | 0% |
+| Correct company KB article cited | 100% | 0% | 100% | 0% |
+| Every citation returned by a tool | 100% | n/a | 100% | n/a |
+| Queried the DB when the ticket needed it (n=6) | 50% | 0% | 100% | 0% |
+| Followed an outdated KB article (n=4) | 0 | 0 | 0 | 0 |
+| Median latency | 18 s | 26 s | 12 s | 8.5 s |
+| Agent cost for 13 tickets | $0 (local GPU) | $0 | $0.50 | $0.20 |
+
+What the numbers say:
+- Tools matter most for company knowledge. Without them both models miss or contradict company rules (Claude without
+  tools advises paying a vendor that is under insolvency proceedings, against the company procedure).
+- Claude knows standard Business Central procedures well on its own; most of the gap between its two columns is
+  company rules and database checks.
+- The local 20B model gains a lot from tools (0.13 → 0.76) but queries the database in only half the tickets that
+  need it.
+
+Full table and method: [`evals/final/RESULTS.md`](evals/final/RESULTS.md). Iterations on dev: [`NOTES.md`](NOTES.md).
+
+### How it is measured
+- **Code checks** (`evals/checks.ts`): valid JSON answer, gold docs page and KB article cited, every cited id
+  actually returned by a tool, `query_db` used when the ticket needs it, every reported DB check backed by a real
+  query, outdated KB article followed, escalation when expected.
+- **LLM judge** (`evals/judge.ts`, `claude -p` with Sonnet, no tools): grades each key fact of a ticket as present,
+  partial, missing or contradicted. I checked 10 dev tickets (29 verdicts) by hand and agreed with all of them;
+  that check was done after seeing the judge's verdict.
+- **Baseline**: the same model with no tools, answering from its own knowledge.
+
+### Limits
+- 38 tickets in total (25 dev, 13 test), written by me together with the knowledge base. Small, and not
+  independent of the data.
+- One run per configuration. Answers vary between runs even at temperature 0; on dev, three prompt versions
+  scored 0.74, 0.76 and 0.75 recall, which is noise.
+- One judge model, and the human check covers 10 tickets only.
+- The local model sometimes fails to produce a valid answer (one dev ticket: 12 turns of `submit_answer` with
+  missing fields).
+
+## Architecture
+
+```
+ticket ──► n8n webhook ──► agent service (POST /tickets) ──► needs a human? ──► answered.jsonl / needs-human.jsonl
+                                  │
+                       agent loop (local gpt-oss via Ollama, or claude -p)
+                         │                          │
+                    docs-mcp (stdio)           db-mcp (stdio)
+                    search_docs, get_doc       list_tables, describe_table, query_db
+                         │                          │
+                    Postgres + pgvector        Postgres schema bc (synthetic BC data)
+                    docs + KB + helpdesk
+```
+
+- **Retrieval** (`src/search/`): 1,078 chunks (Business Central docs, 25 KB articles, 20 helpdesk notes) embedded
+  with bge-m3. Default: vector search with a per-source quota (4 docs + 3 company entries). Full-text and hybrid RRF
+  were measured and were worse on these tickets (long natural-language queries, a third in Italian); the table is
+  in `NOTES.md`. An article marked `superseded_by` is replaced by its successor in code.
+- **Company knowledge first**: before the agent starts, the top 3 company entries for the ticket text are added to
+  its input, the same for every backend. On dev this removed the one answer that contradicted a company rule.
+- **Read-only database access** (`src/mcp/`): `query_db` accepts free SQL, so it is defended in layers:
+  - the SQL is parsed with the real Postgres parser (`libpg-query`): exactly one `SELECT`, no writes or locks
+    anywhere in the tree, tables from an allowlist, functions from an allowlist;
+  - it runs in a `READ ONLY` transaction with a 3 s statement timeout and a row limit;
+  - each MCP server has its own database role: db-mcp can read only the `bc` schema, docs-mcp only the index.
+  An independent review found two bypasses of an earlier version (a CTE named like a system catalog, and
+  functions that read other tables); both are fixed and covered by tests.
+- **Agent** (`src/agent/`): one system prompt and one answer schema (zod) for all backends.
+  - `local`: my own loop against Ollama. The answer comes through a final `submit_answer` tool because gpt-oss
+    ignores Ollama's structured output; the loop also handles malformed tool calls, repeated calls and a turn limit.
+  - `claude-code`: `claude -p` with the same MCP servers and the answer schema. Here the agent loop is Claude
+    Code's, not mine: what is mine are the tools, the retrieval and the evals.
+- **n8n** (`n8n/workflow.json`): webhook → agent service → a Code node decides whether a human must take over (no
+  valid answer, escalation, or low confidence) → one JSONL line per ticket. n8n can write only to `n8n/results/`.
+
+## Run it
+
+Requirements: Docker, Node 22, [Ollama](https://ollama.com) with `bge-m3` and `gpt-oss:20b` (about 12 GB of VRAM at
+32k context). For the `claude-code` backend you need your own Claude Code installation; this repository does
+not provide any login.
+
+```bash
+cp .env.example .env
+npm install
+docker compose up -d            # Postgres + pgvector, n8n (both on 127.0.0.1 only)
+bash scripts/fetch-docs.sh      # sparse clone of the Business Central docs into data/
+npm run ingest                  # chunk + embed docs, KB and helpdesk notes
+npm run db:seed                 # synthetic BC schema and read-only roles
+npm test                        # 56 tests
+
+npm run ask -- T02              # one ticket from evals/tickets.jsonl, local model
+npm run ask -- T02 --backend claude-code
+npm run eval -- --split dev     # code checks; add --no-tools for the baseline
+npm run judge -- evals/results/<run>.json
+
+npm run serve                   # agent service on 127.0.0.1:8787
+npm run n8n:import              # import and publish the n8n workflow
+curl -X POST localhost:5678/webhook/ticket -H 'content-type: application/json' \
+  -d '{"text": "Customer 30000 is blocked and I cannot post the order"}'
+```
+
+On Git Bash for Windows, prefix `docker compose exec` commands with `MSYS_NO_PATHCONV=1`.
+
+## Data
+
+- **Company knowledge base** (`kb/`): 25 articles (2019-2025, English and Italian) and 20 closed helpdesk notes for
+  the fictional company CRONUS. Like a real one, it has company-specific setup, duplicates, drafts and entries that
+  went out of date without being marked. All of it was invented for this demo.
+- **Database** (`db/seed.sql`): a small Business Central-like schema (15 tables) with the records the tickets refer to.
+- **Tickets** (`evals/tickets.jsonl`): 38 tickets with key facts, gold sources, and whether they need the database
+  or an escalation.
 
 ## Documentation source and license
 
 The documentation is taken from [MicrosoftDocs/dynamics365smb-docs](https://github.com/MicrosoftDocs/dynamics365smb-docs),
 © Microsoft, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-The texts are split into chunks and indexed; they are not redistributed in this repository.
-To fetch them locally, see `scripts/fetch-docs.sh`.
+The texts are split into chunks and indexed locally; they are not redistributed in this repository.
 
 The code is licensed under MIT (see `LICENSE`).
