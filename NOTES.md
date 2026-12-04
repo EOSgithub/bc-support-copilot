@@ -89,10 +89,12 @@ Facts measured on this machine before Saturday. Not part of the final README.
   records so answers can't be found by elimination. `tests/seed.test.ts` checks every `db_fixture`.
 - Role `copilot_ro` for the MCP servers: SELECT only, `default_transaction_read_only`, `statement_timeout` 3 s.
   The test proves it can't write even after `SET default_transaction_read_only = off`.
-- Design choice from research: no generic `execute_sql` tool. The reference `@modelcontextprotocol/server-postgres`
-  is deprecated and its read-only wrapper was bypassed with an injected `COMMIT` (Datadog Security Labs);
-  MCP guidance (Microsoft, AWS) favours a few typed, task-shaped tools. Fewer tools also help the local model.
-- n8n removed from docker-compose (not part of the demo).
+- DB tools (decision 2026-12-04): `list_tables`, `describe_table`, `query_db` as in PLAN.md, model-written SQL
+  behind layered defences: the role above, one SELECT statement only, enforced LIMIT, timeout. Research context:
+  the reference `@modelcontextprotocol/server-postgres` is deprecated and its read-only wrapper was bypassed with an
+  injected `COMMIT` (Datadog Security Labs), so that payload becomes a regression test. MCP guidance (Microsoft,
+  AWS) prefers typed tools; the role, not the SQL filter, is the real boundary.
+- n8n stays (removed and restored on 2026-12-04): it is the live demo path (ticket -> n8n -> agent service -> answer).
 
 ## Smoke test `claude -p` (2026-12-02): passed
 - `--mcp-config` + `--strict-mcp-config` + `--json-schema` work together:
