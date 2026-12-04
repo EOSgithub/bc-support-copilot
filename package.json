@@ -19,7 +19,8 @@
     "ask": "tsx scripts/ask.ts",
     "serve": "tsx src/server.ts",
     "eval": "tsx evals/e2e.ts",
-    "judge": "tsx evals/judge.ts"
+    "judge": "tsx evals/judge.ts",
+    "n8n:import": "docker compose exec -T n8n n8n import:workflow --input=/home/node/workflow.json && docker compose exec -T n8n n8n publish:workflow --id=bcSupportCopilot"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

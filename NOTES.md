@@ -126,6 +126,18 @@ Facts measured on this machine before Saturday. Not part of the final README.
   **but it told sales to clear the field although it cited KB-0011 ("Sales must NOT change the field")**.
   Exactly what the end-to-end eval must catch; fix through the prompt on the dev split, not by hand on one ticket.
 
+## n8n workflow (2026-12-04, n8n 3.4.2)
+- `n8n/workflow.json` (versioned, mounted read-only in the container): Webhook `POST /webhook/ticket` {text} ->
+  HTTP Request to the agent service (`host.docker.internal:8787`, 5 min timeout, errors continue) -> Code
+  "Build record" (needs_human = no valid answer, escalate or confidence low) -> If -> one JSONL line appended to
+  `n8n/results/answered.jsonl` or `needs-human.jsonl` -> Respond with the record.
+- `npm run n8n:import` imports and publishes it (CLI, no UI clicks). `N8N_RESTRICT_FILE_ACCESS_TO=/home/node/results`:
+  the workflow can write only there.
+- Docker Desktop routes `host.docker.internal` to the host loopback: the agent service stays on 127.0.0.1.
+- Node parameters were read from `n8n export:nodes` of the running version, not written from memory.
+- Tested: T09 -> answered (59 s), T21 -> needs-human (escalation + low confidence, 24 s).
+- Git Bash: prefix docker exec paths with `MSYS_NO_PATHCONV=1` (else /home/node/... becomes C:/Program Files/Git/...).
+
 ## End-to-end eval, dev split, local gpt-oss:20b (2026-12-04)
 - Loop fixes first (3/25 failed -> 0/25): last 2 turns offer only submit_answer (T21 searched "FR-0042" 12 times
   instead of escalating), malformed tool call -> feedback instead of abort, 4096 tokens / 4 min per turn.
