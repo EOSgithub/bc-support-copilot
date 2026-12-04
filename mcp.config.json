@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "docs-mcp": { "command": "node", "args": ["--import", "tsx", "src/mcp/docs-server.ts"] },
+    "db-mcp": { "command": "node", "args": ["--import", "tsx", "src/mcp/db-server.ts"] }
+  }
+}

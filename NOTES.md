@@ -96,6 +96,18 @@ Facts measured on this machine before Saturday. Not part of the final README.
   AWS) prefers typed tools; the role, not the SQL filter, is the real boundary.
 - n8n stays (removed and restored on 2026-12-04): it is the live demo path (ticket -> n8n -> agent service -> answer).
 
+## MCP servers (2026-12-04)
+- `docs-mcp` (`search_docs`, `get_doc`) and `db-mcp` (`list_tables`, `describe_table`, `query_db`), stdio,
+  all tools `readOnlyHint`. Config for `claude -p --mcp-config`: `mcp.config.json`. Both connect as `copilot_ro`.
+- `query_db` layers: SQL parsed by the real Postgres parser (`libpg-query`): one SelectStmt only; no
+  INSERT/UPDATE/DELETE/MERGE anywhere in the tree (CTEs included), no SELECT INTO, no FOR UPDATE; tables only
+  from the `bc` allowlist (no catalogs, no `chunks`); no `pg_*`/`set_config`/`dblink`... functions. Then
+  `BEGIN READ ONLY`, `statement_timeout` 3 s, LIMIT (default 50, max 200). Errors go back to the model.
+- Column comments give the model the allowed option values (`'Ship'`, `'Draft'`). Comments must not explain
+  behaviour: that would leak ticket answers (removed: "only Active lists are used", "Suggest Vendor Payments skips...").
+- `tests/mcp.test.ts` starts both servers over stdio: COMMIT injection and CTE DELETE refused, data intact,
+  timeout hit, row limit enforced, KB-0007 replaced by KB-0031.
+
 ## Smoke test `claude -p` (2026-12-02): passed
 - `--mcp-config` + `--strict-mcp-config` + `--json-schema` work together:
   `structured_output = {"sum":42,"tool_used":true}`, `num_turns = 4`, 8.5 s wall, `is_error = false`.

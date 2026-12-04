@@ -265,6 +265,39 @@ INSERT INTO vendor_ledger_entry VALUES
   (1202, '40000', 'Invoice', 'PI-40-0931', '2026-11-12', '2026-12-12',  -980.00,  -980.00, true,  '',    ''),
   (1301, '10000', 'Invoice', 'PI-10-2210', '2026-11-20', '2026-12-20', -1540.00, -1540.00, true,  '',    '');
 
+-- Descriptions shown to the model by list_tables / describe_table ----------------------
+COMMENT ON TABLE dimension_value       IS 'Dimension values (e.g. AREA)';
+COMMENT ON TABLE location              IS 'Locations and their warehouse handling setup';
+COMMENT ON TABLE item_tracking_code    IS 'Item tracking codes (lot / serial number rules)';
+COMMENT ON TABLE item                  IS 'Item cards: blocking toggles, planning parameters, item tracking';
+COMMENT ON TABLE item_inventory        IS 'Current inventory per item and location';
+COMMENT ON TABLE comment_line          IS 'Comments attached to item, customer or vendor cards';
+COMMENT ON TABLE customer              IS 'Customer cards';
+COMMENT ON TABLE default_dimension     IS 'Default dimensions of customers, vendors and items';
+COMMENT ON TABLE sales_header          IS 'Open sales orders (header)';
+COMMENT ON TABLE sales_line            IS 'Open sales order lines';
+COMMENT ON TABLE sales_shipment_header IS 'Posted sales shipments';
+COMMENT ON TABLE price_list_header     IS 'Sales price lists (new pricing experience)';
+COMMENT ON TABLE price_list_line       IS 'Prices in a price list; asset_no is the item no.';
+COMMENT ON TABLE vendor                IS 'Vendor cards';
+COMMENT ON TABLE vendor_ledger_entry   IS 'Vendor ledger entries (invoices, payments). Amounts are negative for invoices';
+
+COMMENT ON COLUMN customer.blocked            IS 'Options: '''' (not blocked) | Ship | Invoice | All';
+COMMENT ON COLUMN customer.shipping_advice    IS 'Options: Partial | Complete';
+COMMENT ON COLUMN vendor.blocked              IS 'Options: '''' (not blocked) | Payment | All';
+COMMENT ON COLUMN item.blocked                IS 'Item card toggle Blocked';
+COMMENT ON COLUMN item.sales_blocked          IS 'Item card toggle Sales Blocked';
+COMMENT ON COLUMN item.purchasing_blocked     IS 'Item card toggle Purchasing Blocked';
+COMMENT ON COLUMN item.reordering_policy      IS 'Options: '''' (blank) | Fixed Reorder Qty. | Maximum Qty. | Order | Lot-for-Lot';
+COMMENT ON COLUMN item.item_tracking_code     IS 'References item_tracking_code.code';
+COMMENT ON COLUMN sales_header.status         IS 'Options: Open | Released';
+COMMENT ON COLUMN sales_header.area_dimension_code IS 'Value of dimension AREA on the order';
+COMMENT ON COLUMN price_list_header.status    IS 'Options: Draft | Active | Inactive';
+COMMENT ON COLUMN price_list_header.source_type IS 'Options: All Customers | Customer';
+COMMENT ON COLUMN vendor_ledger_entry.on_hold IS 'On Hold code; '''' = not on hold';
+COMMENT ON COLUMN comment_line.table_name     IS 'Options: Item | Customer | Vendor';
+COMMENT ON COLUMN default_dimension.table_name IS 'Options: Customer | Vendor | Item';
+
 -- Read-only role for the MCP servers ----------------------------------------------
 -- Defense in depth: SELECT grants only, read-only transactions by default, short timeout.
 -- The MCP tools are typed and parameterized; this role is the backstop.

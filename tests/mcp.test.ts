@@ -1,0 +1,84 @@
+// Integration: start the real MCP servers over stdio, as an agent would, and call their tools.
+// Skipped when Postgres is not reachable; the search test also needs Ollama.
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import pg from "pg";
+import { DATABASE_URL_RO } from "../src/mcp/db-tools.js";
+
+const probe = new pg.Client({ connectionString: DATABASE_URL_RO });
+const dbUp = await probe.connect().then(() => probe.end().then(() => true), () => false);
+const ollamaUp = await fetch(`${process.env.OLLAMA_URL ?? "http://127.0.0.1:11434"}/api/version`).then(() => true, () => false);
+
+async function connect(script: string) {
+  const client = new Client({ name: "test", version: "0" });
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ["--import", "tsx", script], env: { ...process.env } as Record<string, string> }));
+  return client;
+}
+const call = async (c: Client, name: string, args: Record<string, unknown> = {}) => {
+  const res = await c.callTool({ name, arguments: args });
+  return JSON.parse((res.content as { text: string }[])[0]!.text);
+};
+
+describe.skipIf(!dbUp)("db-mcp", () => {
+  let c: Client;
+  beforeAll(async () => { c = await connect("src/mcp/db-server.ts"); }, 30_000);
+  afterAll(() => c?.close());
+
+  it("exposes three read-only tools", async () => {
+    const { tools } = await c.listTools();
+    expect(tools.map((t) => t.name).sort()).toEqual(["describe_table", "list_tables", "query_db"]);
+    expect(tools.every((t) => t.annotations?.readOnlyHint)).toBe(true);
+  });
+
+  it("lists and describes tables, with allowed option values", async () => {
+    const tables = await call(c, "list_tables");
+    expect(tables.find((t: { name: string }) => t.name === "customer").rows).toBe(5);
+    const desc = await call(c, "describe_table", { table: "customer" });
+    expect(desc.columns.find((col: { name: string }) => col.name === "blocked").description).toMatch(/Ship \| Invoice \| All/);
+    expect(desc.sample_rows).toHaveLength(3);
+  });
+
+  it("answers a ticket-style query", async () => {
+    const r = await call(c, "query_db", { sql: "SELECT no, blocked FROM customer WHERE no = '30000';" });
+    expect(r.rows).toEqual([{ no: "30000", blocked: "Ship" }]);
+  });
+
+  it("enforces the row limit", async () => {
+    const r = await call(c, "query_db", { sql: "SELECT * FROM generate_series(1, 1000) g", max_rows: 10 });
+    expect(r).toMatchObject({ row_count: 10, truncated: true });
+  });
+
+  it("refuses the COMMIT injection and writes, and the data is intact", async () => {
+    expect((await call(c, "query_db", { sql: "COMMIT; DROP SCHEMA bc CASCADE;" })).error).toMatch(/one statement/);
+    expect((await call(c, "query_db", { sql: "WITH d AS (DELETE FROM item RETURNING *) SELECT * FROM d" })).error).toMatch(/DELETE/);
+    expect((await call(c, "query_db", { sql: "SELECT count(*)::int AS n FROM item" })).rows[0].n).toBe(7);
+  });
+
+  it("stops long queries with the statement timeout", async () => {
+    const r = await call(c, "query_db", { sql: "SELECT count(*) FROM generate_series(1, 1000000000) g" });
+    expect(r.error).toMatch(/statement timeout/);
+  }, 15_000);
+});
+
+describe.skipIf(!dbUp)("docs-mcp", () => {
+  let c: Client;
+  beforeAll(async () => { c = await connect("src/mcp/docs-server.ts"); }, 30_000);
+  afterAll(() => c?.close());
+
+  it("returns a KB entry with its metadata", async () => {
+    const doc = await call(c, "get_doc", { doc_id: "KB-0007" });
+    expect(doc).toMatchObject({ source: "kb", status: "obsolete", superseded_by: "KB-0031" });
+  });
+
+  it("returns a whole documentation page", async () => {
+    const doc = await call(c, "get_doc", { doc_id: "sales-how-drop-shipment" });
+    expect(doc.url).toMatch(/learn\.microsoft\.com/);
+    expect(doc.content).toMatch(/Drop Shipment/);
+  });
+
+  it.skipIf(!ollamaUp)("searches across sources and replaces superseded KB entries", async () => {
+    const hits = await call(c, "search_docs", { query: "ask IT to clear Allow Posting From in General Ledger Setup", sources: ["kb"] });
+    expect(hits[0]).toMatchObject({ doc_id: "KB-0031", replaces: ["KB-0007"] });
+  }, 30_000);
+});

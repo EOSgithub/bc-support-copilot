@@ -13,11 +13,14 @@
     "test": "vitest run",
     "ingest": "tsx scripts/ingest.ts",
     "eval:retrieval": "tsx evals/retrieval.ts",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "mcp:docs": "node --import tsx src/mcp/docs-server.ts",
+    "mcp:db": "node --import tsx src/mcp/db-server.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "gray-matter": "^4.0.3",
+    "libpg-query": "^18.3.0",
     "pg": "^8.23.1",
     "pgvector": "^0.3.1",
     "zod": "^4.6.7"
