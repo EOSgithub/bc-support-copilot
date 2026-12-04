@@ -146,8 +146,10 @@ Facts measured on this machine before Saturday. Not part of the final README.
   | **tickets contradicting a key fact** | **1 (T02)** | 6 |
   | median latency / input tokens | 21.9 s / 17k | 16.2 s / 1.3k |
 
-- Judge: `claude -p` Sonnet, no tools, $0.45 for 50 answers. **Pending: human agreement check** on
-  `evals/results/2026-12-04-dev-local-gpt-oss_20b-tools.review.md` (10 tickets).
+- Judge: `claude -p` Sonnet, no tools, $0.45 for 50 answers. Human check (user, 2026-12-04) on
+  `evals/results/2026-12-04-dev-local-gpt-oss_20b-tools.review.md`: **agreed with 29/29 verdicts on 10 tickets**.
+  Limits to state in the README: one reviewer, small sample, and the reviewer saw the judge's verdict before
+  deciding (anchoring). A stronger check would grade blind first, then compare.
 - Run-to-run noise with temperature 0: single tickets flip between identical runs (T02 doc cited, T33 stale).
   Don't read 1-ticket differences as effects.
 - Still open: T02 ignores KB-0011's "Sales must NOT change the field" (only contradiction left); T19 vocabulary gap

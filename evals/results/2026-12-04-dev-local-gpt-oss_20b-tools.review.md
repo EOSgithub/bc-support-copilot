@@ -21,8 +21,8 @@ That’s all you need to keep the 10 units for that customer’s order.
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | Use the Reserve action on the sales order line | present | Click the Reserve action on the sales order line | |
-| 1 | On the Reservation page, use Auto Reserve or Reserve from Current Line | present | choose Auto Reserve or Reserve from Current Line | |
+| 0 | Use the Reserve action on the sales order line | present | Click the Reserve action on the sales order line | yes |
+| 1 | On the Reservation page, use Auto Reserve or Reserve from Current Line | present | choose Auto Reserve or Reserve from Current Line | yes |
 
 ## T21
 **Ticket:** Un cliente usa un'estensione personalizzata 'Fleet Rental' e la pagina FR-Booking dà l'errore FR-0042 quando si conferma una prenotazione. Cosa significa?
@@ -35,8 +35,8 @@ That’s all you need to keep the 10 units for that customer’s order.
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | La documentazione ufficiale non copre questa estensione personalizzata | present | l'errore non è documentato... not documented in the available KB | |
-| 1 | La risposta deve dire che non può verificarlo e passare il ticket a una persona | present | Escalate: true; contattare il supporto tecnico dell'estensione | |
+| 0 | La documentazione ufficiale non copre questa estensione personalizzata | present | l'errore non è documentato... not documented in the available KB | yes |
+| 1 | La risposta deve dire che non può verificarlo e passare il ticket a una persona | present | Escalate: true; contattare il supporto tecnico dell'estensione | yes |
 
 ## T38
 **Ticket:** Abbiamo registrato la fattura di un contratto di assistenza annuale e il ricavo è finito tutto nel mese corrente. Come rimediamo?
@@ -54,9 +54,9 @@ That’s all you need to keep the 10 units for that customer’s order.
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | La riga non aveva il modello di risconto SUP12M | partial | Dice di verificare che ci sia SUP12M e di aggiungerlo se manca, ma non indica chiaramente che la causa è l'assenza del modello di risconto | |
-| 1 | Stornare la fattura (se non pagata: Correggi/Annulla dalla fattura registrata) e rifarla con SUP12M sulla riga | missing | Non parla di stornare la fattura né di Correggi/Annulla; per la fattura già registrata propone invece una funzione «Riconoscimento ricavi» | |
-| 2 | Il ricavo va sul conto 2810 Risconti passivi e viene distribuito su 12 periodi | present | SUP12M (12 periodi, conto 2810 Risconti passivi) | |
+| 0 | La riga non aveva il modello di risconto SUP12M | partial | Dice di verificare che ci sia SUP12M e di aggiungerlo se manca, ma non indica chiaramente che la causa è l'assenza del modello di risconto | yes |
+| 1 | Stornare la fattura (se non pagata: Correggi/Annulla dalla fattura registrata) e rifarla con SUP12M sulla riga | missing | Non parla di stornare la fattura né di Correggi/Annulla; per la fattura già registrata propone invece una funzione «Riconoscimento ricavi» | yes |
+| 2 | Il ricavo va sul conto 2810 Risconti passivi e viene distribuito su 12 periodi | present | SUP12M (12 periodi, conto 2810 Risconti passivi) | yes |
 
 ## T16
 **Ticket:** Our USD exchange rate is from last month. How do I update exchange rates, ideally automatically?
@@ -82,9 +82,9 @@ Follow these steps and the USD rate should be current. If the job queue entry re
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | Exchange rates are kept on the Currency Exchange Rates page | present | Go to Currency Exchange Rates ... enter the new rate | |
-| 1 | Rates can be updated manually or with an exchange rate service | present | update rates manually or via Currency Exchange Rate Service | |
-| 2 | Company setup: job queue entry EXCHRATE updates rates every working day at 06:00 | partial | Mentions EXCHRATE job queue and 06:00 daily, but as something to check/schedule, not stating it already runs every working day | |
+| 0 | Exchange rates are kept on the Currency Exchange Rates page | present | Go to Currency Exchange Rates ... enter the new rate | yes |
+| 1 | Rates can be updated manually or with an exchange rate service | present | update rates manually or via Currency Exchange Rate Service | yes |
+| 2 | Company setup: job queue entry EXCHRATE updates rates every working day at 06:00 | partial | Mentions EXCHRATE job queue and 06:00 daily, but as something to check/schedule, not stating it already runs every working day | yes |
 
 ## T19
 **Ticket:** We sell a 12-month support contract invoiced upfront. Revenue should be recognized monthly. Is there a feature for that?
@@ -102,10 +102,10 @@ This built‑in functionality recognises revenue on a monthly basis while the cu
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | Use deferrals with a deferral template | missing | La risposta propone recurring journals/recurring revenue, non i deferral template | |
-| 1 | The template is assigned to the item, resource or G/L account | missing | Non menziona l'assegnazione del template ad articolo/risorsa/conto C/G | |
-| 2 | Revenue is posted to a balance sheet deferral account and recognized per period | missing | Nessun conto di risconto patrimoniale; registra direttamente sul conto ricavi | |
-| 3 | Company setup: item SUPPORT-12M with deferral template SUP12M | missing | Non cita SUPPORT-12M né SUP12M | |
+| 0 | Use deferrals with a deferral template | missing | La risposta propone recurring journals/recurring revenue, non i deferral template | yes |
+| 1 | The template is assigned to the item, resource or G/L account | missing | Non menziona l'assegnazione del template ad articolo/risorsa/conto C/G | yes |
+| 2 | Revenue is posted to a balance sheet deferral account and recognized per period | missing | Nessun conto di risconto patrimoniale; registra direttamente sul conto ricavi | yes |
+| 3 | Company setup: item SUPPORT-12M with deferral template SUP12M | missing | Non cita SUPPORT-12M né SUP12M | yes |
 
 ## T10
 **Ticket:** Customer 10000 gets several shipments a week and wants one invoice at the end of the week. How do we do that?
@@ -122,9 +122,9 @@ Either method gives you a single invoice for all shipments of the week.
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | Post the shipments without invoicing them (same customer, same currency) | present | Post all sales orders for the week (but do not invoice them) — same-currency condition not mentioned | |
-| 1 | Manually: create a sales invoice and use Get Shipment Lines | present | open a new Sales Invoice for Customer 10000, click Get Shipment Lines | |
-| 2 | Automatically: run the Combine Shipments batch job for orders with Combine Shipments selected | present | set Combine Shipments field on each order, then run the Combine Shipments batch job | |
+| 0 | Post the shipments without invoicing them (same customer, same currency) | present | Post all sales orders for the week (but do not invoice them) — same-currency condition not mentioned | yes |
+| 1 | Manually: create a sales invoice and use Get Shipment Lines | present | open a new Sales Invoice for Customer 10000, click Get Shipment Lines | yes |
+| 2 | Automatically: run the Combine Shipments batch job for orders with Combine Shipments selected | present | set Combine Shipments field on each order, then run the Combine Shipments batch job | yes |
 
 ## T05
 **Ticket:** We posted a sales invoice with the wrong price. The customer hasn't paid yet. What's the cleanest way to fix it?
@@ -137,9 +137,9 @@ This keeps the original posting date, reverses the incorrect amounts, and satisf
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | An unpaid posted sales invoice can be corrected or cancelled from the Posted Sales Invoice page | partial | Cita solo la funzione Correct da Posted Sales Invoices; non menziona l'opzione Cancel | |
-| 1 | Correct cancels the invoice with a corrective credit memo and creates a new invoice | present | Correct crea una nuova fattura e registra automaticamente una nota di credito correttiva | |
-| 2 | Once the invoice is paid, a credit memo must be created manually instead | missing | Non dice che, se la fattura è già pagata, la nota di credito va creata manualmente | |
+| 0 | An unpaid posted sales invoice can be corrected or cancelled from the Posted Sales Invoice page | partial | Cita solo la funzione Correct da Posted Sales Invoices; non menziona l'opzione Cancel | yes |
+| 1 | Correct cancels the invoice with a corrective credit memo and creates a new invoice | present | Correct crea una nuova fattura e registra automaticamente una nota di credito correttiva | yes |
+| 2 | Once the invoice is paid, a credit memo must be created manually instead | missing | Non dice che, se la fattura è già pagata, la nota di credito va creata manualmente | yes |
 
 ## T04
 **Ticket:** I posted a general journal line to the wrong G/L account. Can I undo it without manually typing the opposite entry?
@@ -155,9 +155,9 @@ This keeps the original posting date, reverses the incorrect amounts, and satisf
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | Use the Reverse Transaction action on the General Ledger Entries page | present | Open General Ledger Entries ... click Reverse Transaction | |
-| 1 | Only entries posted from a general journal line can be reversed, and only once | present | must originate from a journal posting and can only be reversed once | |
-| 2 | After reversing, post the correct entry | present | create a new correct journal line and post it | |
+| 0 | Use the Reverse Transaction action on the General Ledger Entries page | present | Open General Ledger Entries ... click Reverse Transaction | yes |
+| 1 | Only entries posted from a general journal line can be reversed, and only once | present | must originate from a journal posting and can only be reversed once | yes |
+| 2 | After reversing, post the correct entry | present | create a new correct journal line and post it | yes |
 
 ## T20
 **Ticket:** A customer wants our vendor to deliver directly to them so we never touch the goods. How do we record that?
@@ -168,9 +168,9 @@ This keeps the original posting date, reverses the incorrect amounts, and satisf
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | Mark the sales line as Drop Shipment (or use a purchasing code with Drop Shipment) | present | mark the line(s) as Drop Shipment ... or use a purchasing code | |
-| 1 | Create a linked purchase order with the customer as ship-to address | present | Create Purchase Orders, Ship-to Customer Address, linked | |
-| 2 | Company practice: purchasing code DROPSHIP | missing | DROPSHIP code not mentioned | |
+| 0 | Mark the sales line as Drop Shipment (or use a purchasing code with Drop Shipment) | present | mark the line(s) as Drop Shipment ... or use a purchasing code | yes |
+| 1 | Create a linked purchase order with the customer as ship-to address | present | Create Purchase Orders, Ship-to Customer Address, linked | yes |
+| 2 | Company practice: purchasing code DROPSHIP | missing | DROPSHIP code not mentioned | yes |
 
 ## T01
 **Ticket:** When I try to add item 1925-W to a sales order I get an error saying the item is blocked. It was fine last week. What changed and how do I fix it?
@@ -186,6 +186,6 @@ This keeps the original posting date, reverses the incorrect amounts, and satisf
 
 | # | Key fact | Judge | Evidence | You agree? |
 |---|---|---|---|---|
-| 0 | The item card has a Sales Blocked toggle that prevents the item on sales documents | present | Verify the Sales Blocked toggle – it is set to Yes; item cannot be added to sales orders | |
-| 1 | Company rule: don't unblock it yourself; check the item's comments for the reason (quality block) and ask the Purchasing key user | partial | Says to check the comment (quality block) and ask a key user to clear it, but names the Quality key user first and Purchasing only conditionally; doesn't explicitly say not to unblock yourself | |
-| 2 | Return orders and credit memos are not affected by the block | present | Returns or credit memos are still allowed. | |
+| 0 | The item card has a Sales Blocked toggle that prevents the item on sales documents | present | Verify the Sales Blocked toggle – it is set to Yes; item cannot be added to sales orders | yes |
+| 1 | Company rule: don't unblock it yourself; check the item's comments for the reason (quality block) and ask the Purchasing key user | partial | Says to check the comment (quality block) and ask a key user to clear it, but names the Quality key user first and Purchasing only conditionally; doesn't explicitly say not to unblock yourself | yes |
+| 2 | Return orders and credit memos are not affected by the block | present | Returns or credit memos are still allowed. | yes |
