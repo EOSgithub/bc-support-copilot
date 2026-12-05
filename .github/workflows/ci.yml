@@ -1,0 +1,43 @@
+# Typecheck and tests on every push and pull request, against a real Postgres + pgvector with the seeded data.
+# Not run here: anything that needs Ollama or Claude (the search index, the agent, the evals).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      db:
+        image: pgvector/pgvector:pg16 # same image as docker-compose.yml
+        env:
+          POSTGRES_USER: copilot
+          POSTGRES_PASSWORD: copilot-dev
+          POSTGRES_DB: copilot
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U copilot"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://copilot:copilot-dev@127.0.0.1:5432/copilot
+      REQUIRE_DB: "1" # fail instead of skipping the database tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # Empty search index tables first, then the "bc" schema and the read-only roles (which get grants on both).
+      - name: Create schema and seed the database
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/schema.sql -f db/seed.sql
+      - run: npm test

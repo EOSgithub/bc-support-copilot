@@ -1,13 +1,16 @@
 // Integration test: the seeded "bc" schema must match each needs_db ticket's db_fixture,
-// and the MCP role must not be able to write. Skipped when Postgres is not reachable.
+// and the MCP role must not be able to write. Skipped when Postgres is not reachable (an error with REQUIRE_DB=1).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import pg from "pg";
 
 import { DATABASE_URL_DB as RO_URL } from "../src/mcp/db-tools.js";
 import { DATABASE_URL_DOCS } from "../src/mcp/docs-mcp.js";
+import { dbReachable, indexBuilt } from "./services.js";
+const up = await dbReachable(RO_URL);
+const indexUp = up && await indexBuilt(DATABASE_URL_DOCS);
 const db = new pg.Client({ connectionString: RO_URL });
-const up = await db.connect().then(() => true, () => false);
+if (up) await db.connect();
 
 const one = async (sql: string, params: unknown[] = []) => (await db.query(sql, params)).rows[0];
 
@@ -91,7 +94,8 @@ describe.skipIf(!up)("read-only roles", () => {
     const docs = new pg.Client({ connectionString: DATABASE_URL_DOCS });
     await docs.connect();
     try {
-      expect((await docs.query("SELECT count(*)::int AS n FROM public.chunks")).rows[0].n).toBeGreaterThan(0);
+      const n = (await docs.query("SELECT count(*)::int AS n FROM public.chunks")).rows[0].n;
+      if (indexUp) expect(n).toBeGreaterThan(0); // CI has the table but no index (no Ollama there)
       await expect(docs.query("SELECT 1 FROM bc.customer LIMIT 1")).rejects.toThrow(/permission denied/);
     } finally {
       await docs.end();

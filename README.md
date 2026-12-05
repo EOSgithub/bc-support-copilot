@@ -1,5 +1,7 @@
 # bc-support-copilot
 
+[![CI](https://github.com/EOSgithub/bc-support-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/EOSgithub/bc-support-copilot/actions/workflows/ci.yml)
+
 A demo support agent for Microsoft Dynamics 365 Business Central tickets. Given a user's ticket, it searches the
 public documentation and a (synthetic) company knowledge base, runs read-only checks on a (synthetic) Business Central
 database through MCP, and returns a structured answer with sources, the database checks it ran, conflicts between
@@ -127,6 +129,10 @@ npm run n8n:import              # import and publish the n8n workflow
 curl -X POST localhost:5678/webhook/ticket -H 'content-type: application/json' \
   -d '{"text": "Customer 30000 is blocked and I cannot post the order"}'
 ```
+
+CI (`.github/workflows/ci.yml`) runs the typecheck and the tests on every push, against Postgres + pgvector with the
+seeded data, and fails if the database is missing instead of skipping its tests. It has no Ollama, so the three
+`docs-mcp` tests that need the search index run only locally; the agent and the evals are not part of CI.
 
 On Git Bash for Windows, prefix `docker compose exec` commands with `MSYS_NO_PATHCONV=1`.
 

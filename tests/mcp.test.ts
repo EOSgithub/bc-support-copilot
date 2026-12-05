@@ -1,13 +1,14 @@
 // Integration: start the real MCP servers over stdio, as an agent would, and call their tools.
-// Skipped when Postgres is not reachable; the search test also needs Ollama.
+// Skipped when Postgres is not reachable (an error with REQUIRE_DB=1); docs-mcp needs the built index, search also Ollama.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import pg from "pg";
 import { DATABASE_URL_DB } from "../src/mcp/db-tools.js";
+import { DATABASE_URL_DOCS } from "../src/mcp/docs-mcp.js";
+import { dbReachable, indexBuilt } from "./services.js";
 
-const probe = new pg.Client({ connectionString: DATABASE_URL_DB });
-const dbUp = await probe.connect().then(() => probe.end().then(() => true), () => false);
+const dbUp = await dbReachable(DATABASE_URL_DB);
+const indexUp = dbUp && await indexBuilt(DATABASE_URL_DOCS);
 const ollamaUp = await fetch(`${process.env.OLLAMA_URL ?? "http://127.0.0.1:11434"}/api/version`).then(() => true, () => false);
 
 async function connect(script: string) {
@@ -72,7 +73,7 @@ describe.skipIf(!dbUp)("db-mcp", () => {
   }, 15_000);
 });
 
-describe.skipIf(!dbUp)("docs-mcp", () => {
+describe.skipIf(!indexUp)("docs-mcp", () => {
   let c: Client;
   beforeAll(async () => { c = await connect("src/mcp/docs-server.ts"); }, 30_000);
   afterAll(() => c?.close());
