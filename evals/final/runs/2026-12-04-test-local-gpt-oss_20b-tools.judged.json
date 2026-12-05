@@ -1,0 +1,324 @@
+{
+ "summary": {
+  "key_fact_recall": 0.76,
+  "tickets_with_all_facts": 5,
+  "tickets_contradicting_a_fact": 1,
+  "n": 13,
+  "judge": "claude -p sonnet",
+  "cost_usd_this_run": 0.12
+ },
+ "judged": [
+  {
+   "id": "T03",
+   "recall": 0.6666666666666666,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Verify the posting date of the adjustment – it must be in the closed month"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Mentions User Setup for SVC-JOBQUEUE with Allow Posting From/To, but not that General Ledger Setup also holds allowed posting dates"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Finance key user extends range, set entry to Ready, don't modify GL Setup; missing restoring the range afterwards and COSTADJ entry name"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T06",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Shipping Advice del cliente impostato su Complete"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Qty. to Ship is locked because Shipping Advice is Complete"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Change Shipping Advice to Partial, ship 40"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "Confirm with the account manager first"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T07",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "La location WHITE richiede un processo di spedizione gestito dal magazzino; non registrare direttamente dall'ordine di vendita"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Rilasciare l'ordine di vendita; viene creata una Warehouse Shipment (secondo la risposta, il magazzino la crea, anche se la risposta dice di attenderla)"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Una volta registrato il pick, il magazzino registra la spedizione"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T13",
+   "recall": 0.75,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "item charge line; cost added to inventory value"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "no mention of setting up item charge numbers"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "new vendor invoice with item charge, Get Receipt Lines from posted receipt"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "FREIGHT-IN, Get Receipt Lines, allocation by amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T17",
+   "recall": 0.5,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "check the Pick According to FEFO toggle on Location Card"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "LOTALL lot tracking and expiration dates posted, but no mention of warehouse tracking requirement"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Bin Mandatory not mentioned"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T22",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "rimane in stato Draft, quindi non viene usato per il calcolo dei prezzi"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Cambia lo stato da Draft a Active"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T23",
+   "recall": 0.25,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Non spiega la condizione disponibilità ≤ punto di riordino"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Suggerisce Fixed Reorder Qty. 'o un'altra politica valida', senza limitarsi a Maximum Qty."
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Dice di impostare il criterio sulla scheda, ma non di verificare il punto di riordino"
+     },
+     {
+      "index": 3,
+      "verdict": "missing",
+      "evidence": "Nessun riferimento a HD-24733"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T26",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Apri l'ordine di vendita e vai alla pagina Order Promising Lines"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "BC usa ATP/CTP per determinare la prima data"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T29",
+   "recall": 0.5,
+   "contradicted": true,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Dice di non bloccare il fornitore perché bloccherebbe tutti i pagamenti, ma non spiega che Blocked ha solo le opzioni Payment/All"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Impostare On Hold = LEG sulle partite aperte e aprire una richiesta a Legal"
+     },
+     {
+      "index": 2,
+      "verdict": "contradicted",
+      "evidence": "Presenta KB-0047 come valida ('rispetta le regole aziendali') ed Escalate: false, senza segnalare che la scheda è incompleta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T30",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Impostazioni vendite e incassi → Avviso stockout → Attiva"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "L'avviso è informativo e non blocca la creazione dell'ordine"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T31",
+   "recall": 0.8333333333333334,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Dice che la vecchia pagina Sales Prices è stata rimossa con l'abilitazione della New sales pricing experience (migrazione 2023), quindi KB-0012 è implicitamente superato; il mese di maggio non è indicato."
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Indica di trovare la price list PL-50000 per il cliente 50000."
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Dice di impostare lo stato su Active e che le liste in Draft vengono ignorate, ma non menziona che solo il Sales admin può attivarle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T34",
+   "recall": 0.5,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Says IT should not clear GL dates / do not modify G/L Setup, but doesn't say it's an old, obsolete procedure (KB-0007)"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Ask the Finance key user to extend Allow Posting From in the User Setup for the day"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "No explanation that G/L Setup applies to everyone while User Setup overrides it per user"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T35",
+   "recall": 0.8333333333333334,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Se la data di scadenza è assente, il lotto non viene ordinato dal criterio FEFO"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "il lotto è stato ricevuto senza data di scadenza... caso HD-24380"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Cita la riclassifica del lotto, ma non la verifica del codice di tracciabilità con la tracciabilità di magazzino"
+     }
+    ]
+   }
+  }
+ ]
+}

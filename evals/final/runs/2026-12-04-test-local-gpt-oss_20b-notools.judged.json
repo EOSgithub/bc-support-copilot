@@ -1,0 +1,324 @@
+{
+ "summary": {
+  "key_fact_recall": 0.13,
+  "tickets_with_all_facts": 0,
+  "tickets_contradicting_a_fact": 4,
+  "n": 13,
+  "judge": "claude -p sonnet",
+  "cost_usd_this_run": 0.112
+ },
+ "judged": [
+  {
+   "id": "T03",
+   "recall": 0.5,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Posting date must fall within allowed range; period closed"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Mentions Allowed Posting Date Range under Company Settings only; no User Setup or SVC-JOBQUEUE"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Suggests reopening period or different date; no key-user procedure on SVC-JOBQUEUE/COSTADJ"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T06",
+   "recall": 0,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Shipping Advice non menzionato; attribuisce la causa allo stato Released"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "Nessun riferimento a Shipping Advice = Complete"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Suggerisce l'azione Ship invece di impostare Partial"
+     },
+     {
+      "index": 3,
+      "verdict": "missing",
+      "evidence": "Nessuna menzione dell'account manager"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T07",
+   "recall": 0,
+   "contradicted": true,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "contradicted",
+      "evidence": "Dice che l'errore è dovuto a una configurazione mancante e suggerisce di disattivare la gestione di magazzino per registrare direttamente"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "Non menziona né il rilascio dell'ordine né la spedizione warehouse"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Non parla né di prelievo né della registrazione della spedizione warehouse"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T13",
+   "recall": 0.125,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Non menziona gli item charge; usa invece un 'freight item' o la funzione 'Allocate'"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "Nessuna menzione della configurazione dei numeri degli item charge"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Crea una nuova fattura d'acquisto per il trasporto, ma senza collegarla alla ricezione registrata"
+     },
+     {
+      "index": 3,
+      "verdict": "missing",
+      "evidence": "Non menziona FREIGHT-IN né Get Receipt Lines"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T17",
+   "recall": 0.16666666666666666,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Nella risposta non si parla della Location né del campo Pick According to FEFO; si afferma che il comportamento è automatico."
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Indica di attivare il tracking di lotto e scadenza e di registrare la data di scadenza, ma non specifica il warehouse tracking sull'item tracking code."
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Nessun riferimento a Bin Mandatory."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T22",
+   "recall": 0.5,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Non menziona che i nuovi listini nascono in stato Bozza e non sono usati"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "\"Vai al listino ... e assicurati che sia Attivo\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "T23",
+   "recall": 0.125,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Non menziona la condizione disponibilità prevista ≤ punto di riordino"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "Non menziona il criterio di riordino Fixed Reorder Qty./Maximum Qty."
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Verifica il punto di riordino sulla scheda, ma non il criterio di riordino"
+     },
+     {
+      "index": 3,
+      "verdict": "missing",
+      "evidence": "Nessun riferimento a HD-24733"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T26",
+   "recall": 0,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Non menziona Order Promising, solo il campo Promised Date"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "Nessuna menzione di ATP o CTP"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T29",
+   "recall": 0,
+   "contradicted": true,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "contradicted",
+      "evidence": "Afferma che lo stato bloccato impedisce gli ordini ma consente i pagamenti"
+     },
+     {
+      "index": 1,
+      "verdict": "contradicted",
+      "evidence": "Suggerisce di continuare a pagare le fatture; nessun On Hold LEG né richiesta al legale"
+     },
+     {
+      "index": 2,
+      "verdict": "contradicted",
+      "evidence": "Escalate: false, non segnala la scheda KB incompleta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T30",
+   "recall": 0,
+   "contradicted": true,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Indica Impostazioni inventario / 'Previeni quantità…', non Stockout Warning in Sales & Receivables Setup"
+     },
+     {
+      "index": 1,
+      "verdict": "contradicted",
+      "evidence": "Dice che l'avviso 'impedirà la conferma dell'ordine'"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T31",
+   "recall": 0.3333333333333333,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Says Sales Prices page was removed/replaced, but doesn't state KB-0012 is outdated or the May 2023 switch"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "Generic 'create or select a price list'; PL-50000 not named"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "'Ensure the price list is active' but no mention that only Sales admin can or Draft lists are ignored"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T34",
+   "recall": 0,
+   "contradicted": true,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "contradicted",
+      "evidence": "Recommends IT extend range in General Ledger Setup"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "No mention of User Setup or Finance key user"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "No explanation of GL Setup vs User Setup scope"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T35",
+   "recall": 0,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Non dice che FEFO ordina solo lotti con data di scadenza registrata"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "Indica altre cause (articolo non batch-managed, flag, location), non la scadenza mancante del lotto"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Nessuna menzione di riclassifica della data di scadenza né di tracciabilità di magazzino"
+     }
+    ]
+   }
+  }
+ ]
+}

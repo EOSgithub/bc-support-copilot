@@ -1,0 +1,547 @@
+{
+ "split": "test",
+ "backend": "local",
+ "model": "gpt-oss:20b",
+ "tools": false,
+ "indexVersion": "d5d3b6dc918c",
+ "promptHash": "c889b5e3c2",
+ "summary": {
+  "valid_answer": {
+   "pct": 100,
+   "n": 13
+  },
+  "gold_doc_cited": {
+   "pct": 0,
+   "n": 13
+  },
+  "gold_kb_cited": {
+   "pct": 0,
+   "n": 11
+  },
+  "grounded_citations": {
+   "pct": 100,
+   "n": 13
+  },
+  "used_db_when_needed": {
+   "pct": 0,
+   "n": 6
+  },
+  "db_checks_grounded": {
+   "pct": null,
+   "n": 0
+  },
+  "stale_followed": {
+   "pct": 0,
+   "n": 4
+  },
+  "escalated_when_expected": {
+   "pct": 0,
+   "n": 1
+  },
+  "escalated_unexpected": {
+   "pct": 0,
+   "n": 12
+  },
+  "tool_errors": 0,
+  "median_latency_s": 25.7,
+  "median_turns": 2,
+  "median_input_tokens": 1574,
+  "cost_usd_this_run": 0
+ },
+ "tickets": [
+  {
+   "id": "T03",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "User needs to verify posting period, fiscal year, and allowed posting date range to resolve the posting date error when adjusting cost.",
+     "solution": "1. Open **Posting Periods** and confirm the period that contains the posting date you want to use for the cost adjustment is marked **Open**.\n2. Verify the fiscal year for that period is still open.\n3. Check the company’s **Allowed Posting Date Range** (under Company Settings). The posting date you are using must fall within this range.\n4. If the period or fiscal year is closed, you cannot post an Adjust‑Cost entry for that date. You will need to:\n   * Ask Finance to reopen the period (if company policy allows), or\n   * Use a different posting date that falls in an open period.\n5. If you must adjust cost for a closed period, consider posting a journal entry with a posting date in an open period and use the Adjust‑Cost function on that entry.\n\nIf after these checks the error persists, contact your Finance team for further assistance.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 3,
+    "latencyMs": 25673,
+    "usage": {
+     "inputTokens": 2664,
+     "outputTokens": 2478
+    }
+   }
+  },
+  {
+   "id": "T06",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "Qty to Ship is read‑only on a released sales order; use the Ship action to create partial shipments.",
+     "solution": "1. Check the order status – if the sales order is **Released**, the Qty to Ship field is read‑only.\n2. To ship only part of the line, use the **Ship** action on the order line:\n   • Open the sales order, select the line for item 1896‑S.\n   • Click **Ship** (or **Create Shipment**).\n   • In the shipment page, enter **40** as the quantity to ship and post the shipment.\n3. When the remaining 60 units are available, repeat the same steps to create a second shipment for the rest.\n\nYou cannot edit Qty to Ship on a released order; partial shipments must be created via the Ship action or a separate shipment page.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 10775,
+    "usage": {
+     "inputTokens": 1519,
+     "outputTokens": 1017
+    }
+   }
+  },
+  {
+   "id": "T07",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The error occurs because the item or location is not configured for warehouse handling. Enable warehouse handling on both the item and the location, and create an Item‑Location record, then post the order.",
+     "solution": "1. Open the Item card for 1964‑W and verify that *Warehouse handling* is set to *Yes*.\n2. Open the Location card for WHITE and verify that *Warehouse* is set to *Yes*.\n3. Open the *Item – Locations* quick action (or the Item Location table) and ensure there is a record for Item 1964‑W at Location WHITE. If it does not exist, create it.\n4. Save the changes and try posting the sales order again.\n\nIf you prefer not to use warehouse handling, set *Warehouse handling* to *No* on the Item card or *Warehouse* to *No* on the Location card, then post the order normally.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 21408,
+    "usage": {
+     "inputTokens": 1517,
+     "outputTokens": 2053
+    }
+   }
+  },
+  {
+   "id": "T13",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "User wants to move freight cost from a general expense to inventory cost for received items.",
+     "solution": "1. If the freight was already posted as a general expense, reverse that entry first. 2. Create a new Purchase Invoice for the freight. 3. In the line, set the Item to the freight item (or leave it blank if you want it to be an inventory cost only). 4. Choose a Posting Group that posts to Inventory. 5. Set the Cost to “Item Cost” so the amount is treated as inventory cost. 6. Post the invoice. 7. Open the Item Cost page, locate the item(s) that were received, and use the “Allocate” function to distribute the freight cost to those items. 8. Verify the item cost in the Item Cost page and in the item’s cost history.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 20036,
+    "usage": {
+     "inputTokens": 1461,
+     "outputTokens": 1924
+    }
+   }
+  },
+  {
+   "id": "T17",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "Enable lot‑number and expiration‑date tracking on the item; BC will automatically pick the lot that expires first.",
+     "solution": "1. Open the Item card for the food product.\n2. In the **Lot Number** section, set **Lot Number** and **Expiration Date** tracking to *Yes*.\n3. Make sure every incoming shipment records a lot number and an expiration date.\n4. When a picking order is created, Business Central automatically allocates the lot with the earliest expiration date (FIFO by expiration). Pickers will therefore always receive the lot that expires first.\n5. If you need to override the automatic allocation, you can manually select a different lot in the picking order, but the default behaviour is to use the earliest‑expiring lot.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 41918,
+    "usage": {
+     "inputTokens": 1459,
+     "outputTokens": 3912
+    }
+   }
+  },
+  {
+   "id": "T22",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Il cliente 50000 ha un listino prezzi speciale ma gli ordini mostrano ancora il prezzo standard. Verificare impostazioni del listino sul cliente, attivazione del listino e delle voci di listino per gli articoli, e correggere eventuali errori.",
+     "solution": "1. Apri la scheda Cliente 50000 e verifica che il campo **Codice Listino** sia impostato sul nuovo listino creato ieri.\n2. Controlla che sullo stesso cliente sia attivato il flag **Usa Listino** (campo *Use Price List* = Sì).\n3. Vai al listino (Lista prezzi) e assicurati che sia **Attivo**.\n4. Per ogni articolo presente negli ordini, apri la relativa voce del listino e verifica che:\n   - la voce sia **Attiva**;\n   - il prezzo sia valorizzato;\n   - il flag *Usa Listino* sia impostato su Sì.\n5. Se la voce non esiste, creala con il prezzo desiderato.\n6. Se la voce esiste ma è in stato *Non Attivo* o *Usa Listino* = No, correggila.\n7. Dopo aver verificato e corretto i punti precedenti, prova a creare un nuovo ordine di vendita per il cliente 50000 e controlla che il prezzo mostrato sia quello del listino.\n\nSe dopo questi controlli il prezzo standard continua a comparire, contatta l’amministratore di sistema per verificare eventuali regole di override a livello di articolo o di configurazione di prezzi.\n",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 3,
+    "latencyMs": 83186,
+    "usage": {
+     "inputTokens": 2309,
+     "outputTokens": 7052
+    }
+   }
+  },
+  {
+   "id": "T23",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Controllare impostazioni di pianificazione, gruppo articolo, filtri e configurazioni di magazzino per l’articolo 1908‑S.",
+     "solution": "1. Apri la scheda articolo 1908‑S e verifica:\n   • **Pianificazione** è impostata su *Sì*.\n   • **Punto di riordino** è valorizzato.\n   • **Non pianificare** e **Non acquistare** non sono selezionati.\n2. Controlla il gruppo articolo a cui appartiene l’articolo: il gruppo deve avere la pianificazione abilitata e non deve essere marcato come “Non pianificare” o “Non acquistare”.\n3. Verifica che l’articolo non sia in un “punto di riordino escluso” (es. “Non pianificare” nella tabella “Item Planning” o “Item Category”).\n4. Assicurati che non vi siano filtri di data o di magazzino che escludano l’articolo dal prospetto di pianificazione.\n5. Se l’articolo è in un magazzino con **Pianificazione automatica** disabilitata, abilitala.\n6. Dopo aver corretto eventuali impostazioni, ricalcola il prospetto di pianificazione (pulsante *Ricalcola*). Se ancora non appare, chiedi al responsabile della gestione magazzino di verificare le impostazioni di pianificazione a livello di azienda.\n\nSe dopo questi controlli il problema persiste, è necessario coinvolgere il team di amministrazione di Business Central per una revisione più approfondita.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 31306,
+    "usage": {
+     "inputTokens": 1690,
+     "outputTokens": 2629
+    }
+   }
+  },
+  {
+   "id": "T26",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Business Central può calcolare automaticamente una data promessa per un articolo non in stock, se il campo Promised Date è impostato su Auto; altrimenti si può impostare manualmente.",
+     "solution": "1. Apri la scheda articolo e verifica il campo **Promised Date**.\n2. Se vuoi che Business Central calcoli automaticamente la data, imposta il campo su **Auto** (o abilita la funzione di calcolo automatico).\n3. Apri l’ordine di vendita e sulla riga dell’articolo controlla il campo **Promised Date**.\n4. Se il valore è impostato su **Auto**, BC lo riempirà con la data calcolata (data di disponibilità dell’articolo o data prevista di consegna dal PO/ordine di produzione).\n5. Se preferisci indicare una data specifica, imposta il campo su **Manual** e inserisci la data che ritieni più realistica (es. data di arrivo prevista dal fornitore).\n6. Comunica al cliente la data promessa così ottenuta.\n7. Se la data calcolata non è soddisfacente, verifica con il reparto acquisti/produzione la data effettiva di disponibilità e aggiorna manualmente il campo.\n8. Salva l’ordine e invia la conferma al cliente.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 30289,
+    "usage": {
+     "inputTokens": 1593,
+     "outputTokens": 2552
+    }
+   }
+  },
+  {
+   "id": "T29",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": false,
+    "escalated_unexpected": null,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Bloccare nuovi ordini per un fornitore in fallimento ma permettere pagamenti di fatture in sospeso.",
+     "solution": "1. Apri la scheda del fornitore 30000.\n2. Vai alla sezione “Impostazioni” o “Generale”.\n3. Seleziona lo stato “Bloccato” (Vendor Blocked) o imposta lo stato a “Inattivo”.\n4. Salva le modifiche.\n\nCon lo stato bloccato il sistema impedirà la creazione o la pubblicazione di nuovi ordini di acquisto, ma continuerà a consentire la registrazione e il pagamento delle fatture già in sospeso.\n\nSe preferisci bloccare solo gli ordini ma mantenere lo stato attivo, usa la voce “Vendor Blocked” e impostala su “Sì”.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 21256,
+    "usage": {
+     "inputTokens": 1537,
+     "outputTokens": 1789
+    }
+   }
+  },
+  {
+   "id": "T30",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Il cliente vuole sapere se è possibile attivare un avviso quando la quantità ordinata supera la giacenza. L’operazione è possibile tramite la voce di impostazione \"Previeni quantità ordine superiore alla giacenza\" nella pagina Impostazioni inventario.",
+     "solution": "1. Apri la pagina **Inventario → Impostazioni inventario**.\n2. Trova la voce **\"Previeni quantità ordine superiore alla giacenza\"** (o simile).\n3. Imposta il valore su **Sì**.\n4. Salva le modifiche.\n\nDa quel momento, quando inserisci un ordine con quantità superiore alla giacenza disponibile, Business Central mostrerà un avviso di errore e impedirà la conferma dell’ordine (a meno che non sia abilitata l’opzione di back‑order).",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 3,
+    "latencyMs": 57907,
+    "usage": {
+     "inputTokens": 2100,
+     "outputTokens": 4886
+    }
+   }
+  },
+  {
+   "id": "T31",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The Sales Prices page was removed; use Price Lists or Item Price to set a special price for customer 50000.",
+     "solution": "1. Open the **Price Lists** page (search for “Price Lists”).\n2. Create a new price list or select an existing one that applies to the customer.\n3. Add a line for the item you want to give a special price to, and enter the desired price.\n4. Go to the **Customer** page for customer 50000 and set the **Price List** field to the price list you just edited.\n5. Ensure the price list is active and that the customer’s **Price List** field is set to “Yes” (or the appropriate option) so the system uses it.\n6. Verify by creating a sales order for the customer and checking that the item shows the special price.\n\nIf you prefer to set the price directly on the item, you can use the **Item Price** page: open the item, click “Item Price”, add a new line, set the **Customer** field to 50000, and enter the special price. The system will then use that price for that customer.\n\nThese steps replace the old Sales Prices page, which was removed in recent Business Central releases.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 15746,
+    "usage": {
+     "inputTokens": 1574,
+     "outputTokens": 1314
+    }
+   }
+  },
+  {
+   "id": "T34",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "User cannot post a purchase invoice dated last month because the posting date is outside the allowed range; IT can adjust the posting date range in General Ledger Setup or the user can change the invoice posting date.",
+     "solution": "1. Ask your IT or finance team to open **General Ledger Setup** → **Posting Date Range** and extend the range to include the month you are posting. 2. If you prefer not to change the range, edit the purchase invoice and set the **Posting Date** to a date that falls within the current allowed range. 3. If neither option is possible, contact the person who has the **General Ledger Setup** permission in your organization for assistance.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 12748,
+    "usage": {
+     "inputTokens": 1462,
+     "outputTokens": 1055
+    }
+   }
+  },
+  {
+   "id": "T35",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "local",
+    "model": "gpt-oss:20b",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Il picker ha preso un lotto con scadenza più lontana perché FEFO non è stato applicato: l’articolo non è batch‑managed, il flag FEFO è disattivato o la location di picking è diversa.",
+     "solution": "1. Verifica che l’articolo sia **batch‑managed** e che sul cartellino articolo sia impostato il flag **FEFO**.\n2. Controlla che la **location** di picking sia la stessa in cui sono presenti i lotti. FEFO si applica solo quando il picking avviene nella stessa location.\n3. Se l’articolo non è batch‑managed o il flag FEFO è disattivato, il sistema non considererà la data di scadenza e potrà scegliere un lotto con scadenza più lontana.\n4. Se la location di picking è diversa da quella in cui si trovano i lotti, FEFO non verrà applicato.\n5. In caso di dubbio, chiedi al responsabile del magazzino di verificare la configurazione del picking route e delle location.\n\nSe dopo questi controlli il problema persiste, è consigliabile aprire un ticket di supporto tecnico per una verifica più approfondita.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false,
+     "escalation_reason": ""
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 49032,
+    "usage": {
+     "inputTokens": 1578,
+     "outputTokens": 4137
+    }
+   }
+  }
+ ]
+}

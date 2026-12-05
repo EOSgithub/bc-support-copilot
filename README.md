@@ -32,7 +32,13 @@ agent loop were tuned only on the dev split (25 tickets). Same tickets and same 
 | Median latency | 18 s | 26 s | 12 s | 8.5 s |
 | Agent cost for 13 tickets (marginal) | $0 (local GPU) | $0 | $0.50 | $0.20 |
 
-13 tickets is a small set: differences of one or two tickets (and rows with n=1 to 6) are not significant.
+13 tickets is a small set, so [`evals/final/STATS.md`](evals/final/STATS.md) puts a 95% interval on every number
+and compares configurations ticket by ticket (Python, `analysis/`). Tools raise recall for both models: local
++0.62 [+0.46, +0.79], better on 13 of 13 tickets; Claude +0.21 [+0.11, +0.34], better on 8, worse on none. Claude
+with tools beats the local model with tools by +0.19 [+0.09, +0.31]. Claude without tools and the local model with
+tools are indistinguishable here (-0.02 [-0.16, +0.13]). Rows with n of 6 or less are wide: the local model's 3/6
+DB queries is anywhere from 19% to 81%. The intervals cover the choice of tickets only, not run-to-run variation
+or judge errors.
 What the numbers say on these tickets:
 - The gap with and without tools comes mostly from company knowledge. Without tools both models miss or contradict
   company rules (Claude without tools advises paying a vendor that is under insolvency proceedings, against the
@@ -42,7 +48,8 @@ What the numbers say on these tickets:
 - The local 20B model gains a lot from tools (0.13 → 0.76) but queries the database in only half the tickets that
   need it.
 
-Full table and method: [`evals/final/RESULTS.md`](evals/final/RESULTS.md). Iterations on dev: [`NOTES.md`](NOTES.md).
+Full table and method: [`evals/final/RESULTS.md`](evals/final/RESULTS.md); raw runs and judge verdicts:
+[`evals/final/runs/`](evals/final/runs). Iterations on dev: [`NOTES.md`](NOTES.md).
 
 ### How it is measured
 - **Code checks** (`evals/checks.ts`): valid JSON answer, gold docs page and KB article cited, every cited id
@@ -130,9 +137,18 @@ curl -X POST localhost:5678/webhook/ticket -H 'content-type: application/json' \
   -d '{"text": "Customer 30000 is blocked and I cannot post the order"}'
 ```
 
+The statistics report needs only Python 3.11+ (standard library; pytest for its tests):
+
+```bash
+cd analysis && python -m pytest                                      # stats checked against reference values
+cd .. && PYTHONPATH=analysis python -m evalstats evals/final/runs     # prints evals/final/STATS.md
+```
+
 CI (`.github/workflows/ci.yml`) runs the typecheck and the tests on every push, against Postgres + pgvector with the
 seeded data, and fails if the database is missing instead of skipping its tests. It has no Ollama, so the three
-`docs-mcp` tests that need the search index run only locally; the agent and the evals are not part of CI.
+`docs-mcp` tests that need the search index run only locally; the agent and the evals are not part of CI. A second
+job runs the Python tests, which also check that `STATS.md` matches the committed runs and that the Python numbers
+equal the ones the TypeScript harness wrote.
 
 On Git Bash for Windows, prefix `docker compose exec` commands with `MSYS_NO_PATHCONV=1`.
 

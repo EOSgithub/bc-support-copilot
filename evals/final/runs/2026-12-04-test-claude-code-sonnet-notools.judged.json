@@ -1,0 +1,324 @@
+{
+ "summary": {
+  "key_fact_recall": 0.73,
+  "tickets_with_all_facts": 5,
+  "tickets_contradicting_a_fact": 1,
+  "n": 13,
+  "judge": "claude -p sonnet",
+  "cost_usd_this_run": 0.136
+ },
+ "judged": [
+  {
+   "id": "T03",
+   "recall": 0.5,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Finance closed previous month, value entries into that period blocked"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Mentions User Setup and G/L Setup but not SVC-JOBQUEUE"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Says no company procedure available; no SVC-JOBQUEUE/COSTADJ steps"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T06",
+   "recall": 0.625,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Mentions Shipping Advice, but on the order header rather than the customer card, and only as a secondary check after warehouse handling"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Says that with Complete, BC won't allow a partial shipment, but doesn't clearly say Qty. to Ship is blocked; the main cause given is warehouse handling"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Changing it to Partial needs the order to be reopened"
+     },
+     {
+      "index": 3,
+      "verdict": "partial",
+      "evidence": "'agree this with sales or the customer first'; the account manager isn't named specifically"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T07",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "WHITE richiede la spedizione warehouse e il pick; la registrazione diretta è bloccata"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Release dell'ordine, poi Create Warehouse Shipment"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Create Pick, Register Pick, poi Post Shipment"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T13",
+   "recall": 0.625,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Charge (Item) line; freight added to value entries, raises unit cost"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "No mention of setting up item charge numbers first"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Separate purchase invoice, Get Receipt Lines from posted receipt"
+     },
+     {
+      "index": 3,
+      "verdict": "partial",
+      "evidence": "Uses Get Receipt Lines but example charge FREIGHT, By Amount only one option"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T17",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "On the same Location Card, turn on Pick According to FEFO"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Lot Specific Tracking (warehouse tracking for lots)... Every lot must have an expiration date"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "turn on Require Pick and Bin Mandatory"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T22",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Se è ancora \"Bozza\", BC non lo usa."
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Va impostato su \"Attivo\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T23",
+   "recall": 0.625,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Dice che BC confronta il punto di riordino con la giacenza prevista, ma non dice esplicitamente 'uguale o inferiore'"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Criterio di riordino deve essere 'Quantità fissa riordino' o 'Quantità massima'"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Scheda articolo 1908-S, scheda Pianificazione: controllare il criterio di riordino e il punto di riordino"
+     },
+     {
+      "index": 3,
+      "verdict": "missing",
+      "evidence": "Non cita il caso HD-24733 né l'importazione di ottobre 2024"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T26",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Dalla riga, aprite Promesse ordine (Order Promising) dall'ordine di vendita"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Calcola disponibile a promettere (ATP) o Capace di promettere (CTP)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T29",
+   "recall": 0.3333333333333333,
+   "contradicted": true,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Nello standard non esiste un'opzione che blocchi gli ordini e lasci passare i pagamenti (Payment/All)"
+     },
+     {
+      "index": 1,
+      "verdict": "contradicted",
+      "evidence": "Consiglia di registrare subito il pagamento delle fatture e di svuotare temporaneamente Blocked; nessun On Hold = LEG né richiesta al legale prima di pagare (cita il legale solo per sapere a chi pagare)"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Non cita KB-0047 né la sua incompletezza; Escalate: false"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T30",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Setup contabilità clienti... attivare il campo \"Avviso esaurimento scorte\" (Stockout Warning)"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "L'avviso non blocca l'operazione: si può continuare a registrare l'ordine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T31",
+   "recall": 0.5,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Says KB-0012 most likely describes the old setup and that the environment uses the new sales pricing experience, but gives no 'since May 2023' date"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Says to create a new price list for customer 50000; never mentions the existing list PL-50000"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Says to set Status to Active and that Draft lists are not used; does not say that only the Sales admin can activate it"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T34",
+   "recall": 0.8333333333333334,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Support won't clear the dates in General Ledger Setup... last time's workaround is not a valid procedure (no KB-0007 citation)"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "An administrator sets Allow Posting From/To in User Setup for this user for a limited time, then escalates to the finance controller/BC admin; does not name the Finance key user and does not say 'for the day'"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Empty GL Setup lets every user post; User Setup takes priority over General Ledger Setup when the user has dates there"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T35",
+   "recall": 0.5,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "I lotti senza data di scadenza non vengono ordinati per FEFO."
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Chiede di verificare che il lotto di gennaio abbia la Expiration Date, ma come una delle tante verifiche e non come causa probabile"
+     },
+     {
+      "index": 2,
+      "verdict": "missing",
+      "evidence": "Non menziona la correzione tramite riclassifica né la verifica con la tracciabilità di magazzino (Item Tracing)"
+     }
+    ]
+   }
+  }
+ ]
+}

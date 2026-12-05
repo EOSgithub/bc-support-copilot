@@ -1,0 +1,324 @@
+{
+ "summary": {
+  "key_fact_recall": 0.95,
+  "tickets_with_all_facts": 10,
+  "tickets_contradicting_a_fact": 0,
+  "n": 13,
+  "judge": "claude -p sonnet",
+  "cost_usd_this_run": 0.125
+ },
+ "judged": [
+  {
+   "id": "T03",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "an adjustment value entry has a posting date in the closed month"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Mentions General Ledger Setup and User Setup posting dates; COSTADJ runs as SVC-JOBQUEUE"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Finance key user extends SVC-JOBQUEUE range, Set Status to Ready on COSTADJ, restore range; don't change GL Setup"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T06",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Cause: Shipping Advice Complete on customer 20000 and order"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "With Complete, Qty. to Ship is locked"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "change Shipping Advice to Partial... Qty. to Ship = 40, remaining 60 later"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "ask the account manager or salesperson first"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T07",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "WHITE richiede spedizione e prelievo, quindi gli ordini non si possono registrare direttamente dall'ordine"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Rilasciare l'ordine; il magazzino crea la Warehouse Shipment"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Register Pick, poi registrare la spedizione dalla pagina Warehouse Shipment"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T13",
+   "recall": 0.75,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Type = Charge (Item)... freight added to inventory value of items"
+     },
+     {
+      "index": 1,
+      "verdict": "missing",
+      "evidence": "No mention of setting up item charge numbers first"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Separate purchase invoice for the carrier, Get Receipt Lines from posted receipt"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "FREIGHT-IN, Get Receipt Lines, assignment by amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T17",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Location must have Pick According to FEFO turned on"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Lot Warehouse Tracking on; each lot posted with expiration date"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "For warehouse picks, Bin Mandatory must also be on"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T22",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Il listino è ancora in stato Draft, il calcolo prezzi ignora i listini Draft"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Status = Active richiesto (tramite Sales admin)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T23",
+   "recall": 0.75,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "missing",
+      "evidence": "Non dice che la proposta parte solo quando la disponibilità prevista è pari o inferiore al punto di riordino"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Impostare Reordering Policy = Fixed Reorder Qty., in alternativa Maximum Qty."
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Aprire la scheda articolo 1908-S, scheda Pianificazione: punto di riordino compilato, Reordering Policy vuoto"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "Stesso caso del ticket HD-24733; importazione di ottobre 2024 che ha lasciato vuoto Reordering Policy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T26",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Dall'ordine scegli Order Promising > Order Promising Lines, seleziona la riga"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Capable-to-Promise per il calcolo; Available-to-Promise considera giacenza ed entrate pianificate"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T29",
+   "recall": 0.8333333333333334,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Dice di non bloccare il fornitore e lasciare Blocked vuoto, ma non spiega che le opzioni sono solo Payment e All e che nessuna blocca solo gli ordini"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Non pagate finché il Legale non conferma; On Hold = LEG sui movimenti aperti; aprite una richiesta al Legale"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Questa parte della procedura non è ancora completa... chiedete al key user Acquisti; Escalate: true"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T30",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Attivare Stockout Warning in Sales & Receivables Setup"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "la notifica serve solo a informare e non blocca la creazione dell'ordine"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T31",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "KB-0012 è obsoleto; dalla migrazione di maggio 2023 si usano i sales price lists"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Il cliente 50000 ha già il price list PL-50000"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Le liste Draft vengono ignorate; solo Sales admin può impostare Status = Active"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T34",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "IT will not clear the dates... fix from last time done under KB-0007 followed a procedure that has been retired"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Finance key user extends the user's Allow Posting From date in User Setup for that day only"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Settings on the User Setup page override the company-wide range in General Ledger Setup"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T35",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "I lotti senza data di scadenza non vengono ordinati secondo il FEFO"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Causa più probabile (HD-24380): il lotto di gennaio è stato ricevuto senza data di scadenza"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "correggila con una riclassifica; il tracking code deve avere attivo Lot Warehouse Tracking"
+     }
+    ]
+   }
+  }
+ ]
+}

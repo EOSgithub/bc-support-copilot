@@ -1,0 +1,549 @@
+{
+ "split": "test",
+ "backend": "claude-code",
+ "model": "sonnet",
+ "tools": false,
+ "indexVersion": "d5d3b6dc918c",
+ "promptHash": "7eea94cf91",
+ "summary": {
+  "valid_answer": {
+   "pct": 100,
+   "n": 13
+  },
+  "gold_doc_cited": {
+   "pct": 0,
+   "n": 13
+  },
+  "gold_kb_cited": {
+   "pct": 0,
+   "n": 11
+  },
+  "grounded_citations": {
+   "pct": 100,
+   "n": 13
+  },
+  "used_db_when_needed": {
+   "pct": 0,
+   "n": 6
+  },
+  "db_checks_grounded": {
+   "pct": null,
+   "n": 0
+  },
+  "stale_followed": {
+   "pct": 0,
+   "n": 4
+  },
+  "escalated_when_expected": {
+   "pct": 0,
+   "n": 1
+  },
+  "escalated_unexpected": {
+   "pct": 17,
+   "n": 12
+  },
+  "tool_errors": 0,
+  "median_latency_s": 8.5,
+  "median_turns": 2,
+  "median_input_tokens": 2690,
+  "cost_usd_this_run": 0.203
+ },
+ "tickets": [
+  {
+   "id": "T03",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": true,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "Adjust Cost - Item Entries fails with 'Posting Date is not within your range of allowed posting dates'. Finance has already closed the previous month, so value entries the batch job needs to post into that period are blocked.",
+     "solution": "1. Find which date the job is trying to post to. Adjust Cost posts value entries on the original entry's posting date if that period is open. If it isn't, it normally moves them to the first open date. The error means a date restriction is still blocking that date.\n2. Check the user's own range in User Setup (Allow Posting From/To). A user-level range overrides the General Ledger Setup range. A narrow or outdated user range is a common cause.\n3. Check Allow Posting From/To in General Ledger Setup. Also check Inventory Setup and Inventory Periods: if an inventory period is closed, adjustment can't post into it.\n4. Check the Accounting Periods page for closed periods or a date compression that doesn't match.\n5. Don't change the allowed posting dates or reopen the period yourself. Finance decides whether to reopen it briefly, adjust last month's costs, or post the adjustment in the current period. Send the case to Finance or the controller. Once they set the dates, run Adjust Cost - Item Entries again and then Post Inventory Cost to G/L.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": true,
+     "escalation_reason": "To fix this, someone has to open the posting dates or a closed period, or decide which period the cost adjustments belong in. That's a Finance/controller decision, and the support team doesn't have that authority. No company procedure was available to check."
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8154,
+    "usage": {
+     "inputTokens": 2688,
+     "outputTokens": 850,
+     "costUsd": 0.019248
+    }
+   }
+  },
+  {
+   "id": "T06",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The sales order line for item 1896-S has 100 units but only 40 are in stock. The user wants to ship 40 now and the rest later, but can't edit Qty. to Ship on the order line.",
+     "solution": "1. Check the Location Code on the sales line, then open that location card. If Require Shipment (and possibly Require Pick) is turned on, the location uses warehouse handling. In that case, Qty. to Ship on the sales order is controlled by the warehouse documents and can't be edited on the order. This is the most likely cause.\n2. If the location uses warehouse handling, do the partial shipment from the warehouse documents. Release the order, then create a Warehouse Shipment from it (Create Warehouse Shipment / Get Source Documents). If picks are required, create and register a pick for the 40 units. On the warehouse shipment line, set Qty. to Ship = 40 and post the shipment. The remaining 60 stay open on the sales order for a later shipment.\n3. Also check Shipping Advice on the order header (Shipping and Billing). If it is set to Complete, Business Central won't allow a partial shipment. Changing it to Partial needs the order to be reopened, and you should agree this with sales or the customer first.\n4. If the location has no warehouse handling and the field is still locked, check whether the line is a drop shipment or special order (these are shipped through the linked purchase order). Also check whether a customization or a permission restriction affects the field. If that's the case, pass the ticket to the BC administrator or partner.\nNote: this answer is based on general Business Central behavior. No CRONUS sources or data were checked.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8141,
+    "usage": {
+     "inputTokens": 2696,
+     "outputTokens": 983,
+     "costUsd": 0.0146664
+    }
+   }
+  },
+  {
+   "id": "T07",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The user can't post the sales order for item 1964-W as shipped from location WHITE and gets a warehouse handling error, even though 25 pieces are available. In the standard CRONUS setup, WHITE uses directed put-away and pick, which requires a warehouse shipment and a pick. That means you can't post the shipment from the sales order itself.",
+     "solution": "1. Explain to the user that location WHITE requires warehouse shipments and picks. This is why posting \"Ship\" directly from the sales order is blocked. The error is expected and doesn't mean anything is broken.\n2. Make sure the sales order is Released (Release action). If it's still open, reopen it, make your changes, and release it again.\n3. On the sales order, choose Create Warehouse Shipment. You can also open Warehouse Shipments, create a new one for WHITE and use Get Source Documents.\n4. On the warehouse shipment, choose Create Pick. A warehouse worker opens the pick (Picks / Warehouse Picks), fills in Qty. to Handle (or uses Autofill Qty. to Handle) and runs Register Pick.\n5. Go back to the warehouse shipment and choose Post Shipment. Choose Ship, or Ship and Invoice if the user needs the invoice too. The sales order is updated with the shipped quantity, and you can invoice it later from the order if you didn't invoice it here.\n6. If you can't create the pick or it has no quantity, check where the 25 pieces are. They must be in pickable bins (bin type PICK), not in receive/QC bins, and they mustn't already be reserved or allocated to other documents. If they're in the wrong bins, the warehouse team needs to move them first with a movement or put-away.\n7. If the user's permissions don't let them do the warehouse steps, send the request to the warehouse team or to your BC administrator. Don't change the location setup (Require Shipment/Pick) to get around this.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8741,
+    "usage": {
+     "inputTokens": 2690,
+     "outputTokens": 1042,
+     "costUsd": 0.0152324
+    }
+   }
+  },
+  {
+   "id": "T13",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The user received a purchase and later paid extra freight on it. They want the freight added to the item cost instead of posted as a general expense.",
+     "solution": "1. Create a purchase invoice for the freight vendor, or use the vendor's own invoice if the freight is billed there.\n2. Add a line with Type = Charge (Item) and choose the freight item charge, for example FREIGHT. Enter the quantity (usually 1) and the amount.\n3. On that line, open Line > Item Charge Assignment.\n4. Choose Get Receipt Lines and select the posted purchase receipt lines for the items that were already received.\n5. Split the charge with Suggest Item Charge Assignment (Equally, By Amount, By Weight or By Volume), or enter Qty. to Assign by hand. The total assigned quantity must equal the quantity on the charge line.\n6. Post the invoice. The freight is added to the value entries of the received items, so it raises their unit cost.\n7. If some of those items were already sold, run Adjust Cost - Item Entries (or let automatic cost adjustment run) so cost of goods sold is updated. Then post inventory cost to G/L if that is not automatic.\n8. If the freight was already posted as a G/L expense, do not post it twice. Reverse or correct the earlier posting first, for example with a credit memo, and then post the item charge.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8040,
+    "usage": {
+     "inputTokens": 2671,
+     "outputTokens": 961,
+     "costUsd": 0.014346400000000002
+    }
+   }
+  },
+  {
+   "id": "T17",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The user sells lot-tracked food with expiration dates and wants warehouse picks to always suggest the lot that expires first (FEFO: First-Expired-First-Out).",
+     "solution": "1. Item Tracking Codes: on the code assigned to the food items, turn on Lot Specific Tracking (warehouse tracking for lots) and Man. Expiration Date Entry Reqd. If you don't want expired lots to be shipped, also turn on Strict Expiration Posting.\n2. Items: assign that Item Tracking Code to every food item. Every lot must have an expiration date when it is received.\n3. Location Card (each warehouse that ships food): turn on Require Pick and Bin Mandatory. FEFO only works when picks are created as inventory picks or warehouse picks.\n4. On the same Location Card, turn on Pick According to FEFO. You can only select it after the settings in step 3 are on.\n5. Create picks as usual (Inventory Pick or Warehouse Pick from shipments). The system will fill in the lot with the earliest expiration date first. Lots that are already expired are not suggested.\n6. Tell pickers to follow the suggested lot numbers on the pick lines and not to change them by hand.\n7. Test first in a sandbox or test company with two lots that have different expiration dates. Changing tracking codes on items that already have entries may be blocked or may need a stock adjustment, so check this before changing production data.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 9781,
+    "usage": {
+     "inputTokens": 2675,
+     "outputTokens": 1106,
+     "costUsd": 0.0158124
+    }
+   }
+  },
+  {
+   "id": "T22",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Il cliente 50000 ha un listino prezzi di vendita speciale creato ieri, ma sulle righe degli ordini di vendita BC continua a proporre il prezzo unitario standard dell'articolo.",
+     "solution": "1. Aprite il listino prezzi di vendita e guardate il campo Stato. Se è ancora \"Bozza\", BC non lo usa. Va impostato su \"Attivo\". È la causa più frequente.\n2. Controllate l'intestazione del listino. \"Assegna a tipo\" deve essere Cliente con il n. 50000, oppure un gruppo prezzi cliente / campagna collegato davvero al cliente. Il Codice valuta deve coincidere con quello dell'ordine: se è vuoto vale solo per la valuta locale.\n3. Controllate le date. La \"Data inizio\" del listino e quella delle singole righe devono essere uguali o precedenti alla Data ordine/registrazione del documento. La \"Data fine\" non deve essere già passata.\n4. Controllate le righe del listino. Devono avere lo stesso articolo/variante e la stessa Unità di misura usata nell'ordine. La \"Quantità minima\" deve essere uguale o inferiore alla quantità ordinata. Il Tipo importo deve includere il prezzo, non solo lo sconto.\n5. Se il cliente ha un Gruppo prezzi cliente, verificate che sulla scheda cliente sia quello giusto. Controllate anche che nelle righe sia attivo \"Consenti sconto riga\" o l'opzione che vi serve.\n6. Ricordate che BC preferisce il prezzo migliore (il più basso) tra quelli validi. Se il prezzo standard è più basso del listino speciale, è normale che esca quello.\n7. Gli ordini creati prima dell'attivazione non si aggiornano da soli. Sulle righe esistenti reinserite la quantità o il n. articolo, oppure usate \"Ottieni prezzo\", per ricalcolare.\n8. Se tutto è corretto e il prezzo resta standard, controllate in Gestione funzionalità se la \"Nuova esperienza prezzi di vendita\" è attiva. Se non lo è, il nuovo listino non viene usato e i prezzi vanno gestiti nella pagina Prezzi vendita vecchio stile. Se il problema resta, passate il ticket a un consulente/amministratore BC.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 9988,
+    "usage": {
+     "inputTokens": 2696,
+     "outputTokens": 1158,
+     "costUsd": 0.0164164
+    }
+   }
+  },
+  {
+   "id": "T23",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Per l'articolo 1908-S è impostato un punto di riordino, ma il prospetto di pianificazione non propone ordini di acquisto anche quando la giacenza è bassa.",
+     "solution": "Controlla questi punti nell'ordine indicato:\n\n1. Scheda articolo 1908-S, scheda Pianificazione: il campo Criterio di riordino deve essere \"Quantità fissa riordino\" o \"Quantità massima\". Se il campo è vuoto, il punto di riordino viene ignorato. Controlla anche che Quantità riordino o Scorta massima siano valorizzati e che il campo Bloccato non sia attivo.\n2. Sistema di rifornimento = Acquisto, con un Nr. fornitore impostato. Se è impostato Ordine di produzione o Trasferimento, il sistema propone documenti diversi da un ordine di acquisto.\n3. Unità di stockkeeping: se esiste una USK per l'articolo e l'ubicazione, BC usa i parametri della USK e non quelli della scheda articolo. Verifica anche che l'ubicazione delle giacenze sia compresa nella pianificazione (Setup manufacturing: ubicazione componenti / \"Pianificazione per ubicazione\").\n4. Calcolo della disponibilità prevista: BC confronta il punto di riordino con la giacenza prevista, non con quella fisica. Ordini di acquisto aperti, ordini di trasferimento o ordini pianificati possono già coprire il fabbisogno. Controlla con Disponibilità articolo per periodo / evento.\n5. Prospetto di pianificazione: usa \"Calcola piano di rigenerazione\", che è più affidabile di \"Calcola piano netto variazioni\" se l'articolo è stato modificato da poco. Imposta date di inizio e di fine che coprano il periodo giusto e applica filtri che includano 1908-S e l'ubicazione corretta.\n6. Altri parametri della scheda Pianificazione: Periodo di riordino / Intervallo tempo, Scorta di sicurezza, Ignora fabbisogni (Includi inventario) e Quantità minima / massima ordine. Un periodo molto lungo, o modificatori impostati male, possono far sembrare che il fabbisogno sia già coperto.\n7. Se non viene proposto niente, apri le righe del prospetto e usa \"Mostra avvisi\" o \"Traccia pianificazione\" per capire perché il sistema non crea la proposta.\n8. Se tutti i parametri sono corretti e il problema rimane, raccogli gli screenshot della scheda e del prospetto e scala il ticket.\n\nNota: queste indicazioni si basano sulla conoscenza generale di Business Central e non su documentazione CRONUS consultata. I nomi dei campi possono essere leggermente diversi a seconda della versione.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 10773,
+    "usage": {
+     "inputTokens": 2706,
+     "outputTokens": 1215,
+     "costUsd": 0.0170264
+    }
+   }
+  },
+  {
+   "id": "T26",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Un cliente vuole 50 pezzi di un articolo che al momento non è disponibile e chiede entro quando possiamo consegnarli. L'utente vuole sapere se Business Central può calcolare una data di consegna da promettere.",
+     "solution": "Sì. Business Central ha la funzione standard Promesse ordine (Order Promising), che si usa dall'ordine di vendita.\n1. Create l'ordine di vendita (o apritelo, se esiste già) con la riga dell'articolo e la quantità 50. Se serve, compilate anche la data di spedizione richiesta.\n2. Dalla riga, aprite Promesse ordine con l'azione Righe > Funzioni > Promesse ordine.\n3. Scegliete Calcola disponibile a promettere (ATP). BC calcola la prima data utile in base alla giacenza e agli arrivi già previsti, cioè ordini di acquisto, ordini di produzione e trasferimenti aperti. Se non c'è nessun arrivo previsto, non troverà una data.\n4. In alternativa scegliete Capace di promettere (CTP). BC calcola la data in base ai tempi di approvvigionamento dell'articolo (lead time e sistema di rifornimento nella scheda articolo) e crea righe di approvvigionamento pianificate per coprire la quantità.\n5. Se la data va bene, scegliete Accetta: la data viene riportata sulla riga dell'ordine come data di spedizione promessa e potete comunicarla al cliente.\n6. Prima del primo utilizzo va controllata la pagina Setup promesse ordine (offset, numerazione e foglio di pianificazione per il CTP). Se manca, la deve completare chi amministra il sistema. Il calcolo CTP è affidabile solo se l'articolo ha lead time e fornitore impostati correttamente.\n\nNota: questa risposta si basa sulla conoscenza generale di Business Central, non su documenti consultati, quindi i nomi esatti delle voci di menu possono variare un po' secondo la versione.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8808,
+    "usage": {
+     "inputTokens": 2695,
+     "outputTokens": 977,
+     "costUsd": 0.014602400000000001
+    }
+   }
+  },
+  {
+   "id": "T29",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": false,
+    "escalated_unexpected": null,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Il fornitore 30000 è in procedura fallimentare. L'utente vuole impedire nuovi ordini di acquisto, ma deve ancora pagare due fatture aperte.",
+     "solution": "1. Il campo Bloccato (Blocked) della scheda fornitore ha solo tre opzioni: vuoto, Pagamento (Payment) e Tutto (All). \"Pagamento\" blocca solo i pagamenti, mentre \"Tutto\" blocca sia i nuovi documenti sia i pagamenti. Nello standard non esiste un'opzione che blocchi gli ordini e lasci passare i pagamenti.\n2. Procedura consigliata: prima registrare il pagamento delle due fatture aperte (Registrazioni pagamenti / Proposta pagamenti fornitori), poi impostare Bloccato = Tutto sul fornitore 30000.\n3. Se i pagamenti devono avvenire più avanti, impostare subito Bloccato = Tutto. Al momento del pagamento, svuotare temporaneamente il campo, registrare il pagamento e reimpostare Tutto. Conviene limitare a chi può modificare la scheda fornitore e annotare la modifica (ad es. con una nota sulla scheda).\n4. Prima di pagare un fornitore in procedura fallimentare, far verificare all'amministrazione o all'ufficio legale a chi va fatto il pagamento (per esempio al curatore e su quale conto bancario). È una decisione aziendale, non di configurazione: in Business Central eventualmente si aggiorna il conto bancario del fornitore.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8289,
+    "usage": {
+     "inputTokens": 2697,
+     "outputTokens": 983,
+     "costUsd": 0.0146704
+    }
+   }
+  },
+  {
+   "id": "T30",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Quando nelle righe di un ordine di vendita si inserisce una quantità superiore alla giacenza disponibile, non compare nessun avviso. L'utente chiede se l'avviso si può attivare.",
+     "solution": "1. Aprire la pagina Setup contabilità clienti (Sales & Receivables Setup). Nella scheda Generale attivare il campo \"Avviso esaurimento scorte\" (Stockout Warning). Questa impostazione vale per tutti gli articoli.\n2. Controllare la scheda articolo degli articoli interessati, nella scheda Rifornimento/Magazzino. Se il campo \"Avviso esaurimento scorte\" vale \"No\", l'articolo è escluso dall'avviso. Impostarlo su \"Predefinito\" (segue il setup generale) oppure su \"Sì\".\n3. Fare una prova con un nuovo ordine di vendita: inserire una quantità superiore alla disponibilità. Deve comparire la notifica di disponibilità, con il dettaglio di giacenza, quantità già impegnata e ricevimenti previsti. L'avviso non blocca l'operazione: si può continuare a registrare l'ordine.\n4. Se invece l'obiettivo è impedire la registrazione delle spedizioni senza giacenza sufficiente, esiste il campo \"Impedisci giacenza negativa\" (Prevent Negative Inventory). Si trova nel Setup magazzino oppure sulla singola scheda articolo. Questa è una scelta di processo: va decisa dal responsabile amministrazione/logistica, non dal supporto.\n5. Per modificare le pagine di setup servono i permessi di amministratore. Se l'utente non li ha, deve chiedere all'amministratore di sistema di Business Central.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8294,
+    "usage": {
+     "inputTokens": 2679,
+     "outputTokens": 972,
+     "costUsd": 0.0144884
+    }
+   }
+  },
+  {
+   "id": "T31",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": false,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The user followed KB-0012 to set a special price for customer 50000. The Sales Prices page that KB-0012 uses no longer exists, and the price is not applied on sales documents. KB-0012 most likely describes the old pricing setup, but this environment uses the new sales pricing experience, which is based on price lists.",
+     "solution": "1. Search for \"Sales Price Lists\" (Tell Me) and choose New. If you are working from customer 50000, you can also use Prices & Discounts > Sales Prices from the customer card instead.\n2. In the header, set Assign-to Type = Customer and Assign-to No. = 50000. Check the currency and the Starting/Ending Dates.\n3. In the lines, add the item, the unit of measure, the minimum quantity and the special Unit Price.\n4. Set the price list Status to Active. Draft price lists are not used.\n5. Create a new sales line for customer 50000 to test it, or re-enter the item on an existing line. Prices are only recalculated when a line is entered or changed. Check that the document date falls within the price list dates.\n6. If the price still isn't used, check whether a lower price wins, because BC applies the best price. Also check the Price Calculation Method on the customer and in Sales & Receivables Setup.\n7. Please mark KB-0012 as outdated so the KB owner can update it for the new pricing experience.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 8538,
+    "usage": {
+     "inputTokens": 2682,
+     "outputTokens": 996,
+     "costUsd": 0.0147404
+    }
+   }
+  },
+  {
+   "id": "T34",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": true,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "en",
+     "summary": "The user can't post a purchase invoice dated last month because of the error 'Posting Date is not within your range of allowed posting dates'. They want IT to clear the allowed posting dates in General Ledger Setup again, as was done last time.",
+     "solution": "1. Tell the user that support won't clear the dates in General Ledger Setup. Leaving 'Allow Posting From/To' empty there lets every user post to any period, including closed months. Last time's workaround is not a valid procedure.\n2. First check whether last month is closed on purpose (month-end close). If it is, the invoice may have to be posted in the current open period. Finance/accounting decides that, not support.\n3. If finance approves posting to last month, the safe fix is to open the range only for this user. An administrator with the right permissions sets 'Allow Posting From/To' on the User Setup page for this user, for a limited time. Afterwards the administrator resets the range.\n4. Check which range is blocking: User Setup takes priority over General Ledger Setup when the user has dates there.\n5. Pass the ticket to the finance controller/BC administrator to approve the request and make the change.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": true,
+     "escalation_reason": "Posting to a past and possibly closed period needs approval from finance/the controller and admin permissions to change the allowed posting dates. Support doesn't have either. There is also no company source on the procedure for posting to a closed period."
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 7875,
+    "usage": {
+     "inputTokens": 2697,
+     "outputTokens": 817,
+     "costUsd": 0.013010400000000002
+    }
+   }
+  },
+  {
+   "id": "T35",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": false,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": false,
+    "answer": {
+     "language": "it",
+     "summary": "Nell'ubicazione WHITE è attivo \"Pick According to FEFO\", ma nel prelievo è stato preso un lotto che scade a marzo invece di quello che scade a gennaio. L'utente chiede perché.",
+     "solution": "Il FEFO propone solo il lotto nelle righe del prelievo (warehouse pick). Non obbliga il picker a usarlo e non lo propone se mancano alcune condizioni. Le verifiche seguenti si basano sulla conoscenza generale di Business Central, non su fonti CRONUS:\n1. Apri il documento di prelievo (o il Registered Pick) e controlla il campo Lot No. sulle righe Take. Se il sistema aveva proposto il lotto di gennaio e il picker lo ha cambiato a mano, la causa è operativa e non di configurazione: va spiegata al magazzino.\n2. Nella Item Tracking Code dell'articolo controlla che siano attivi Lot Specific Tracking e Lot Warehouse Tracking. Il FEFO funziona solo con il tracciamento specifico di magazzino. Controlla anche che sia richiesta la data di scadenza.\n3. Controlla che il lotto di gennaio abbia una Expiration Date registrata. I lotti senza data di scadenza non vengono ordinati per FEFO.\n4. Controlla che il lotto di gennaio fosse davvero prelevabile al momento della creazione del pick:\n   - deve trovarsi in un bin con Bin Type adatto al prelievo (Pick), non in ricevimento, stoccaggio non pickable, QC o bin bloccato;\n   - non deve essere bloccato (Lot No. Information → Blocked);\n   - non deve essere già allocato ad altri pick o movimenti aperti, né riservato ad altri ordini;\n   - non deve essere scaduto alla data del prelievo. Business Central non propone lotti scaduti.\n5. Controlla l'ordine in cui sono avvenute le cose. Se il lotto di gennaio è stato stoccato (put-away registrato) dopo la creazione del pick, non poteva essere proposto. In questo caso elimina il pick e ricrealo.\n6. Controlla se sull'ordine di vendita era già indicato il lotto di marzo nell'Item Tracking. In quel caso il pick rispetta il lotto assegnato e ignora il FEFO.\nSe tutte le verifiche sono a posto e il sistema ha comunque proposto il lotto di marzo, passa il caso al secondo livello o al consulente con l'articolo, i due lotti e il numero del pick.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [],
+    "turns": 2,
+    "latencyMs": 11648,
+    "usage": {
+     "inputTokens": 2690,
+     "outputTokens": 1430,
+     "costUsd": 0.0191124
+    }
+   }
+  }
+ ]
+}

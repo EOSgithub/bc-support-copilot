@@ -41,3 +41,18 @@ jobs:
       - name: Create schema and seed the database
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/schema.sql -f db/seed.sql
       - run: npm test
+
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: analysis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      # Includes the check that evals/final/STATS.md is up to date with evals/final/runs.
+      - run: python -m pytest -q

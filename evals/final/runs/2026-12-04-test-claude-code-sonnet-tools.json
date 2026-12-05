@@ -1,0 +1,1366 @@
+{
+ "split": "test",
+ "backend": "claude-code",
+ "model": "sonnet",
+ "tools": true,
+ "indexVersion": "d5d3b6dc918c",
+ "promptHash": "0e8778fdf8",
+ "summary": {
+  "valid_answer": {
+   "pct": 100,
+   "n": 13
+  },
+  "gold_doc_cited": {
+   "pct": 92,
+   "n": 13
+  },
+  "gold_kb_cited": {
+   "pct": 100,
+   "n": 11
+  },
+  "grounded_citations": {
+   "pct": 100,
+   "n": 13
+  },
+  "used_db_when_needed": {
+   "pct": 100,
+   "n": 6
+  },
+  "db_checks_grounded": {
+   "pct": 100,
+   "n": 8
+  },
+  "stale_followed": {
+   "pct": 0,
+   "n": 4
+  },
+  "escalated_when_expected": {
+   "pct": 100,
+   "n": 1
+  },
+  "escalated_unexpected": {
+   "pct": 8,
+   "n": 12
+  },
+  "tool_errors": 4,
+  "median_latency_s": 12.3,
+  "median_turns": 4,
+  "median_input_tokens": 12726,
+  "cost_usd_this_run": 0.5
+ },
+ "tickets": [
+  {
+   "id": "T03",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The Adjust Cost - Item Entries run (normally the nightly COSTADJ job queue entry) fails with \"Posting Date is not within your range of allowed posting dates\". An adjustment falls into last month, which Finance has already closed.",
+     "solution": "1. Check whether the failure comes from the nightly job queue entry COSTADJ, which runs at 02:00 as user SVC-JOBQUEUE. If so, the error is expected: an adjustment value entry has a posting date in the closed month, and after the close User Setup only allows posting in the current month.\n2. Don't change the posting dates in General Ledger Setup. A company rule forbids it. The older practice of clearing the GL Setup dates (KB-0007, HD-21187) is obsolete.\n3. Ask the Finance key user to extend Allow Posting From in User Setup for SVC-JOBQUEUE, or for your own user if you run the batch job yourself, so it covers the closed month.\n4. Once the range is extended, run Set Status to Ready on the COSTADJ job queue entry, or run the batch job again, and confirm it finishes.\n5. Ask the Finance key user to set the allowed posting range back right after the run.\n6. Optional: if you need to know why an adjustment lands in the old period, see how the batch job picks value entry posting dates. They depend on the allowed posting dates in User Setup and General Ledger Setup and on the inventory periods.",
+     "sources": [
+      {
+       "doc_id": "KB-0031",
+       "source": "kb",
+       "why": "Company rule: COSTADJ fails after month close. The Finance key user extends the SVC-JOBQUEUE range, the job is set to Ready, then the range is restored. Never change GL Setup."
+      },
+      {
+       "doc_id": "design-details-inventory-adjustment-value-entry-allowed-posting-dates",
+       "source": "docs",
+       "why": "Standard explanation of this error for Adjust Cost - Item Entries and the fix through the allowed posting date range"
+      },
+      {
+       "doc_id": "design-details-inventory-adjustment-value-entry-posting-date",
+       "source": "docs",
+       "why": "How the batch job assigns posting dates to adjustment value entries"
+      },
+      {
+       "doc_id": "HD-21187",
+       "source": "helpdesk",
+       "why": "Old ticket that followed obsolete KB-0007 (cleared the GL Setup dates). It must not be repeated."
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [
+      {
+       "entries": [
+        "HD-21187",
+        "KB-0031",
+        "design-details-inventory-adjustment-value-entry-allowed-posting-dates"
+       ],
+       "resolution": "HD-21187 (2021) cleared the dates in General Ledger Setup under KB-0007. KB-0031 (2025-11-03) replaces KB-0007 and forbids changing GL Setup. The docs also suggest widening the range in General Ledger Setup or Inventory Periods. I followed KB-0031: the Finance key user extends only the User Setup range, temporarily."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 2396,
+      "docIds": [
+       "KB-0031",
+       "HD-21187",
+       "KB-0024"
+      ]
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "Adjust Cost Item Entries allowed posting dates user setup",
+       "sources": [
+        "docs"
+       ],
+       "k": 4
+      },
+      "ms": 0,
+      "docIds": [
+       "design-details-inventory-adjustment-value-entry-posting-date",
+       "design-details-inventory-adjustment-value-entry-source-entry",
+       "design-details-inventory-adjustment-value-entry-allowed-posting-dates",
+       "finance-restrict-backdated-cost-postings"
+      ]
+     }
+    ],
+    "turns": 3,
+    "latencyMs": 14181,
+    "usage": {
+     "inputTokens": 12474,
+     "outputTokens": 1401,
+     "costUsd": 0.0453379
+    }
+   }
+  },
+  {
+   "id": "T06",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 2
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "Sales order SO-1012 (customer 20000) for 100 units of item 1896-S: the user wants to ship the 40 units in stock now and the remaining 60 later, but Qty. to Ship can't be edited.",
+     "solution": "1. Cause: Shipping Advice is set to Complete on customer 20000 and on order SO-1012. With Complete, Qty. to Ship is locked and you can only post a full shipment. The customer is not blocked.\n2. Company rule: ask the account manager or salesperson first whether the customer agrees to a partial delivery on this order. Don't change anything until they confirm.\n3. If they agree: on SO-1012, open the Shipping and Billing FastTab and change Shipping Advice to Partial. The order is Open, so you can edit it. This affects only this order, and the customer card keeps Complete for future orders.\n4. On the line for 1896-S, set Qty. to Ship = 40 and post the shipment (Ship, or Ship and Invoice). The remaining 60 stay on the order. Post them with a later shipment when stock arrives.\n5. Older procedure (KB-0003): change Shipping Advice on the customer card, then set it back to Complete. Only use this if you can't change the field on the order header. If you do, set the card back to Complete afterwards.\n6. If the customer doesn't agree, keep Complete and ship all 100 units once they're available.",
+     "sources": [
+      {
+       "doc_id": "KB-0003",
+       "source": "kb",
+       "why": "Company cause/resolution: Shipping Advice = Complete locks Qty. to Ship; account manager must agree before changing"
+      },
+      {
+       "doc_id": "KB-0004",
+       "source": "kb",
+       "why": "Confirms: consult the salesperson before switching to Partial"
+      },
+      {
+       "doc_id": "sales-how-send-partial-shipments",
+       "source": "docs",
+       "why": "Standard behavior: Complete blocks Qty. to Ship; Shipping Advice can be changed on the specific order before posting"
+      },
+      {
+       "doc_id": "sales-how-sell-products",
+       "source": "docs",
+       "why": "Qty. to Ship for partial shipment; Shipping Advice on Shipping and Billing FastTab"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Sales lines for item 1896-S with header and customer Shipping Advice/Blocked",
+       "finding": "SO-1012, customer 20000, status Open, header Shipping Advice = Complete, customer card Shipping Advice = Complete, Blocked empty, Quantity 100, Qty. to Ship 100, shipped 0"
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0003",
+        "sales-how-send-partial-shipments"
+       ],
+       "resolution": "KB-0003 (2019) says to change the customer card and then set it back. The current docs (2026) say Shipping Advice can be changed on the order itself for a one-off partial shipment. Followed the newer docs (change on the order) and kept the KB rule that the account manager must agree first."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 42,
+      "docIds": [
+       "KB-0003",
+       "KB-0004",
+       "KB-0011"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT h.no, h.sell_to_customer_no, h.shipping_advice, h.status, l.quantity, l.qty_to_ship, c.shipping_advice AS cust_sa, c.blocked FROM sales_line l JOIN sales_header h ON h.no=l.document_no AND h.document_type=l.document_type JOIN customer c ON c.no=h.sell_to_customer_no WHERE l.no='1896-S'"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"column l.document_type does not exist\"\n}"
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "shipping advice complete partial shipment sales order",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-send-partial-shipments",
+       "sales-how-sell-products",
+       "walkthrough-planning-supplies-manually"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT l.document_no, h.sell_to_customer_no, h.shipping_advice, l.quantity, l.qty_to_ship, c.shipping_advice AS cust_sa, c.blocked FROM sales_line l JOIN sales_header h ON h.no=l.document_no JOIN customer c ON c.no=h.sell_to_customer_no WHERE l.no='1896-S'"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"column l.no does not exist\"\n}"
+     },
+     {
+      "tool": "describe_table",
+      "args": {
+       "table": "sales_line"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "describe_table",
+      "args": {
+       "table": "sales_header"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT l.document_no, h.sell_to_customer_no, h.status, h.shipping_advice, l.quantity, l.qty_to_ship, l.quantity_shipped, c.shipping_advice AS cust_sa, c.blocked FROM sales_line l JOIN sales_header h ON h.no=l.document_no JOIN customer c ON c.no=h.sell_to_customer_no WHERE l.item_no='1896-S'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 8,
+    "latencyMs": 18085,
+    "usage": {
+     "inputTokens": 40577,
+     "outputTokens": 2191,
+     "costUsd": 0.05348560000000001
+    }
+   }
+  },
+  {
+   "id": "T07",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user can't post a sales order for item 1964-W as shipped from the order at location WHITE, even though 25 pcs are available. WHITE requires a warehouse shipment and a pick, so orders there can't be posted from the order itself.",
+     "solution": "1. Tell the user the error is expected. WHITE requires a shipment and a pick, so a sales order for WHITE can't be posted as shipped from the order itself. Having 25 pcs available doesn't change this.\n2. **Release** the sales order.\n3. The warehouse team creates the **Warehouse Shipment** (pulled every 2 hours) and then the **Pick**.\n4. The warehouse picks the items, places them in the shipping area and chooses **Register Pick**.\n5. The warehouse then posts the shipment from the **Warehouse Shipment** page. This also posts the sales order's shipment.\n6. If the order is urgent, call the warehouse lead. Do NOT post a negative adjustment or any other stock \"fix\" to get around the flow.\nNote: only basic locations such as MAIN allow posting directly from the order.",
+     "sources": [
+      {
+       "doc_id": "KB-0018",
+       "source": "kb",
+       "why": "Company rule for shipping from WHITE: release the order, warehouse creates the shipment and pick, then posts the shipment; urgent orders go to the warehouse lead, no negative adjustments"
+      },
+      {
+       "doc_id": "HD-21390",
+       "source": "helpdesk",
+       "why": "Same earlier case, solved by explaining the warehouse shipment flow"
+      },
+      {
+       "doc_id": "warehouse-how-to-pick-items-for-warehouse-shipment",
+       "source": "docs",
+       "why": "Standard steps to register the pick and then post the Warehouse Shipment"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Warehouse setup of location WHITE",
+       "finding": "Require Receive, Require Shipment, Require Put-away and Require Pick are all true; Directed Put-away and Pick is false"
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0018"
+       ],
+       "resolution": "KB-0018 says WHITE uses directed put-away and pick, but the location record has that flag set to false. The required shipment and pick flags are true, so the shipment and pick flow in KB-0018 still applies. The KB wording should be checked with whoever maintains it."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 31,
+      "docIds": [
+       "KB-0018",
+       "HD-21390",
+       "KB-0003"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT code, require_receive, require_shipment, require_put_away, require_pick, directed_put_away_and_pick FROM location WHERE code = 'WHITE'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "pick items for warehouse shipment directed put-away and pick",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "warehouse-how-to-pick-items-for-warehouse-shipment",
+       "warehouse-how-to-set-up-items-for-directed-put-away-and-pick",
+       "warehouse-how-to-move-items-in-advanced-warehousing"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 10298,
+    "usage": {
+     "inputTokens": 12726,
+     "outputTokens": 1244,
+     "costUsd": 0.0332709
+    }
+   }
+  },
+  {
+   "id": "T13",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user got a separate freight invoice for a purchase that was already received. They want the freight added to the cost of the items, not posted as a general expense.",
+     "solution": "1. Company rule (KB-0026): freight goes on the items, never on G/L account 6130. Use item charge FREIGHT-IN (use CUSTOMS for customs costs).\n2. Create a purchase invoice for the carrier. Add a line with Type = Charge (Item), No. = FREIGHT-IN, and enter the freight amount.\n3. On that line, open Item Charge Assignment and choose Get Receipt Lines. Select the posted purchase receipt for the goods and choose OK.\n4. Choose Suggest Item Charge Assignment and pick the assignment by amount, as the company rule requires. Check that the full charge quantity is assigned.\n5. Post the invoice. The freight is then added to the inventory value of the received items.\n6. If the freight was already posted to 6130 by mistake, do what was done in HD-24502: post a credit memo to reverse that posting, then post the freight again using item charge FREIGHT-IN as in steps 2–5.",
+     "sources": [
+      {
+       "doc_id": "KB-0026",
+       "source": "kb",
+       "why": "Company rule: use item charge FREIGHT-IN or CUSTOMS, not G/L 6130; for goods already received use Get Receipt Lines; assign by amount"
+      },
+      {
+       "doc_id": "payables-how-assign-item-charges",
+       "source": "docs",
+       "why": "Standard steps to assign an item charge from a separate invoice to a posted receipt"
+      },
+      {
+       "doc_id": "HD-24502",
+       "source": "helpdesk",
+       "why": "Earlier fix when freight was posted to 6130: credit memo, then FREIGHT-IN"
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 28,
+      "docIds": [
+       "KB-0026",
+       "HD-24502",
+       "KB-0045"
+      ]
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "assign item charge to posted purchase receipt Get Receipt Lines",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "payables-how-assign-item-charges",
+       "purchasing-how-to-combine-receipts",
+       "warehouse-how-receive-items"
+      ]
+     }
+    ],
+    "turns": 3,
+    "latencyMs": 9675,
+    "usage": {
+     "inputTokens": 12485,
+     "outputTokens": 1025,
+     "costUsd": 0.0310919
+    }
+   }
+  },
+  {
+   "id": "T17",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user wants pickers to always take the food lot with the earliest expiration date (FEFO).",
+     "solution": "1. This is already set up at CRONUS. Under company rule KB-0038, all food items (category FOOD) use item tracking code LOTALL. LOTALL requires a lot number on every inbound and outbound transaction and an expiration date on receipt. Pick According to FEFO is turned on at WHITE (we checked the location record).\n2. Food must be stored and shipped from WHITE only. MAIN does not pick by FEFO, and food is never stored there. Leave MAIN as it is.\n3. Standard Business Central requirements for FEFO:\n   - The item tracking code must have Lot Warehouse Tracking turned on.\n   - Each lot must be posted to inventory with an expiration date.\n   - The location must have Pick According to FEFO turned on (Location Card > Bin Policies). For warehouse picks, Bin Mandatory must also be on. WHITE meets both.\n4. Business Central then lists lots with the earliest expiration date first in picks and movements. If two lots expire on the same date, the lower lot number comes first. Lots already chosen on the sales order are kept first, and only the remaining quantity is sorted by FEFO.\n5. If a picker takes the wrong lot, first check that the lot was received with an expiration date. Lots without one are not sorted by FEFO.\n6. Optional: if expired lots should be left out of picks, Strict Expiration Posting on the item tracking code does that. Ask the item tracking setup owner before changing LOTALL.\n7. For movements by FEFO, leave From Bin empty on Inventory Movement or Movement Worksheet.",
+     "sources": [
+      {
+       "doc_id": "KB-0038",
+       "source": "kb",
+       "why": "Company rule: FOOD uses LOTALL, FEFO is on at WHITE only, food is never stored at MAIN, and lots need an expiration date"
+      },
+      {
+       "doc_id": "warehouse-picking-by-fefo",
+       "source": "docs",
+       "why": "Standard FEFO requirements and how picks are sorted"
+      },
+      {
+       "doc_id": "design-details-warehouse-management",
+       "source": "docs",
+       "why": "Pick According to FEFO is on the Bin Policies FastTab of the Location Card"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Location WHITE and MAIN setup",
+       "finding": "WHITE: pick_according_to_fefo = true, bin_mandatory = true, require_pick = true. MAIN: FEFO off, no bins."
+      },
+      {
+       "check": "Item tracking code LOTALL",
+       "finding": "lot_specific_tracking = true, man_expir_date_entry_reqd = true (Lot Warehouse Tracking is not a column in this table)"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 40,
+      "docIds": [
+       "KB-0038",
+       "HD-25804",
+       "KB-0003"
+      ]
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "Pick According to FEFO location setup expiration date",
+       "sources": [
+        "docs"
+       ],
+       "k": 4
+      },
+      "ms": 0,
+      "docIds": [
+       "warehouse-picking-by-fefo",
+       "design-details-warehouse-management",
+       "design-details-warehouse-setup",
+       "warehouse-how-to-pick-for-internal-operations-in-advanced-warehousing"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM location WHERE code IN ('WHITE','MAIN')"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM item_tracking_code WHERE code = 'LOTALL'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 13062,
+    "usage": {
+     "inputTokens": 22800,
+     "outputTokens": 1532,
+     "costUsd": 0.0421424
+    }
+   }
+  },
+  {
+   "id": "T22",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Il listino PL-50000 del cliente 50000 (Etna Food Market) è stato creato ieri, ma sugli ordini viene ancora usato il prezzo standard. Il listino è ancora in stato Draft, quindi il calcolo prezzi non lo considera.",
+     "solution": "1. Causa: il listino PL-50000 (creato il 2026-12-03, data inizio 2026-12-03) è ancora in stato **Draft**. Il calcolo prezzi ignora i listini in stato Draft, quindi sugli ordini viene usato il prezzo standard.\n2. Prima di attivarlo, controllare le righe del listino.\n3. Non attivate il listino voi: per regola aziendale (KB-0014) solo il Sales admin può impostare **Status = Active**. Chiedete l'attivazione al Sales admin.\n4. Non usate la vecchia pagina \"Sales Prices\" dalla scheda cliente: dopo il passaggio al nuovo sistema prezzi non va più usata.\n5. Dopo l'attivazione, reinserite o riconvalidate le righe degli ordini già aperti (ad esempio reinserendo la quantità o l'articolo), così il prezzo viene ricalcolato. Le righe aggiunte in seguito a un listino attivo restano in Draft finché non si usa **Verify Lines**.",
+     "sources": [
+      {
+       "doc_id": "KB-0014",
+       "source": "kb",
+       "why": "I listini Draft non vengono considerati nel calcolo prezzi; solo il Sales admin può attivarli; la pagina Sales Prices non va più usata"
+      },
+      {
+       "doc_id": "KB-0012",
+       "source": "kb",
+       "why": "Procedura vecchia basata sulla pagina Sales Prices, superata"
+      },
+      {
+       "doc_id": "sales-how-record-sales-price-discount-payment-agreements",
+       "source": "docs",
+       "why": "Procedura standard: stato del listino, righe in Draft e azione Verify Lines"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "price_list_header per il cliente 50000",
+       "finding": "Listino PL-50000, source Customer 50000, status Draft, data inizio 2026-12-03, creato il 2026-12-03"
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0012",
+        "KB-0014"
+       ],
+       "resolution": "Ho seguito KB-0014 (2023), più recente: i prezzi si gestiscono nei listini prezzi e la pagina Sales Prices indicata da KB-0012 (2019) non va più usata."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 37,
+      "docIds": [
+       "KB-0014",
+       "KB-0024",
+       "KB-0012"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM price_list_header WHERE code LIKE 'PL-50000%' OR source_no = '50000'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "sales price list status draft active price calculation",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-record-sales-price-discount-payment-agreements",
+       "sales-order-agent-item-availability",
+       "design-details-inventory-adjustment-value-entry-source-entry"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 10646,
+    "usage": {
+     "inputTokens": 13562,
+     "outputTokens": 1237,
+     "costUsd": 0.036782800000000004
+    }
+   }
+  },
+  {
+   "id": "T23",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "L'articolo 1908-S ha un punto di riordino (20) ma il prospetto di pianificazione non propone ordini di acquisto. Nella scheda il campo Reordering Policy (Criteri riordino) è vuoto e la Reorder Quantity è 0.",
+     "solution": "1. Causa: sulla scheda articolo 1908-S il campo Reordering Policy è vuoto. Il punto di riordino (20) è compilato, ma senza criteri di riordino la pianificazione non crea proposte. Inoltre Reorder Quantity e Maximum Inventory sono a 0. È lo stesso caso già risolto nel ticket HD-24733.\n2. Aprire la scheda articolo 1908-S, scheda Pianificazione, e impostare Reordering Policy = Fixed Reorder Qty. Compilare anche Reorder Quantity con un valore maggiore di 0: con questi criteri la quantità ordinata è almeno pari alla quantità di riordino. In alternativa si può usare Maximum Qty., ma solo compilando Maximum Inventory.\n3. Controllare che il campo Reserve non sia impostato su Always. Per gli articoli pianificati con punto di riordino la documentazione consiglia Never, perché le prenotazioni possono impedire il corretto funzionamento del punto di riordino.\n4. Rilanciare Calculate Plan dal prospetto di pianificazione e verificare che compaia la proposta di acquisto. Il fornitore 10000 è già indicato sulla scheda.\n5. Nota: l'articolo è stato modificato l'ultima volta il 14/10/2024. Secondo la KB-0041 (ancora in bozza) è probabile che venga dall'importazione di ottobre 2024, che ha lasciato vuoto il campo Reordering Policy anche su altri articoli. L'elenco degli articoli coinvolti e la correzione in massa con un pacchetto di configurazione non sono ancora definiti: se l'utente nota lo stesso problema su altri articoli, va segnalato all'amministratore di sistema o al responsabile della KB, senza fare correzioni in massa per conto proprio.",
+     "sources": [
+      {
+       "doc_id": "HD-24733",
+       "source": "helpdesk",
+       "why": "Stesso caso sull'articolo 1908-S: criteri di riordino vuoti, risolto impostando Fixed Reorder Qty."
+      },
+      {
+       "doc_id": "KB-0041",
+       "source": "kb",
+       "why": "Regola aziendale (in bozza): gli articoli importati a ottobre 2024 hanno Reordering Policy vuoto, quindi la pianificazione non crea proposte."
+      },
+      {
+       "doc_id": "design-details-planning-parameters",
+       "source": "docs",
+       "why": "Comportamento dei criteri di riordino Fixed Reorder Qty. e Maximum Qty. usati con il punto di riordino."
+      },
+      {
+       "doc_id": "setup-best-practices-planning-parameters",
+       "source": "docs",
+       "why": "Buone pratiche su Reserve e Reorder Point."
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Tabella item, articolo 1908-S: parametri di pianificazione",
+       "finding": "reordering_policy vuoto, reorder_point 20, reorder_quantity 0, maximum_inventory 0, vendor_no 10000, nessun blocco, last_date_modified 2024-10-14"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 28,
+      "docIds": [
+       "HD-24733",
+       "KB-0041",
+       "HD-23301"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM item WHERE no = '1908-S'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "reordering policy reorder point planning worksheet",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "design-details-planning-parameters",
+       "production-about-planning-functionality",
+       "setup-best-practices-planning-parameters"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 13573,
+    "usage": {
+     "inputTokens": 12394,
+     "outputTokens": 1708,
+     "costUsd": 0.037745100000000004
+    }
+   }
+  },
+  {
+   "id": "T26",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Il cliente vuole sapere entro quando possiamo consegnare 50 pezzi di un articolo che adesso non è disponibile. L'utente chiede se Business Central può calcolare una data di consegna da promettere.",
+     "solution": "Sì. Si usa la funzione Order Promising con l'opzione Capable-to-Promise (CTP).\n1. Prerequisiti, da verificare una sola volta. Nella pagina **Order Promising Setup** devono essere compilati i campi **Offset (Time)**, **Order Promising Nos.**, **Order Promising Template** e **Order Promising Worksheet**. Sulla scheda articolo, nella FastTab **Planning**, il campo **Critical** deve essere attivo: un articolo non segnato come critico non entra nel calcolo. Per avere date realistiche controlla anche il **Lead Time Calculation** dell'articolo e gli **Outbound Whse. Handling Time** in **Inventory Setup** o sulla scheda dell'ubicazione.\n2. Crea l'ordine di vendita per il cliente con una riga da 50 pezzi. Se il cliente indica una data richiesta, inseriscila in **Requested Delivery Date**: BC verificherà se si può rispettare.\n3. Dall'ordine scegli **Order Promising** > **Order Promising Lines**.\n4. Seleziona la riga e scegli **Capable-to-Promise**. È l'opzione per un articolo che non è in magazzino: BC calcola la data più vicina in cui l'articolo può essere disponibile se viene acquistato, prodotto o trasferito. Il calcolo CTP vale solo per la quantità che manca: se una parte dei 50 pezzi è già a magazzino o su ordini già pianificati, considera solo il resto. **Available-to-Promise** invece considera solo la giacenza e le entrate già pianificate.\n5. Leggi la **Earliest Shipment Date** e la **Planned Delivery Date** e comunica la data al cliente.\n6. Se il cliente conferma, premi **Accept**. BC crea una riga di pianificazione e una riga di prenotazione per l'articolo, così l'ordine viene evaso per quella data. Il reparto acquisti o produzione dovrà poi trasformare la riga in un ordine di acquisto o di produzione.",
+     "sources": [
+      {
+       "doc_id": "sales-how-to-calculate-order-promising-dates",
+       "source": "docs",
+       "why": "Procedura standard di Order Promising: ATP e CTP, setup, campo Critical, calcolo e Accept"
+      },
+      {
+       "doc_id": "sales-order-agent",
+       "source": "docs",
+       "why": "Parametri che influenzano il calcolo CTP: work date, Offset, Safety Lead Time e Lead Time Calculation dell'articolo"
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 29,
+      "docIds": [
+       "KB-0011",
+       "HD-25220",
+       "KB-0022"
+      ]
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "order promising capable to promise available to promise"
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-to-calculate-order-promising-dates",
+       "HD-25220",
+       "sales-order-agent",
+       "KB-0003",
+       "KB-0047",
+       "walkthrough-planning-supplies-manually",
+       "inventory-how-availability-overview"
+      ]
+     },
+     {
+      "tool": "get_doc",
+      "args": {
+       "doc_id": "sales-how-to-calculate-order-promising-dates"
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-to-calculate-order-promising-dates"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 12669,
+    "usage": {
+     "inputTokens": 24421,
+     "outputTokens": 1314,
+     "costUsd": 0.049387
+    }
+   }
+  },
+  {
+   "id": "T29",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": true,
+    "escalated_unexpected": null,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Il fornitore 30000 (Seduta Chairs SpA) è in procedura fallimentare. L'utente vuole impedire nuovi ordini e pagare comunque due fatture aperte.",
+     "solution": "1. Non bloccate il fornitore 30000. Oggi il campo Blocked è vuoto e deve restare così. Per CRONUS, in caso di insolvenza il fornitore non si blocca (KB-0047).\n2. Non pagate ancora le due fatture. I pagamenti a un fornitore insolvente possono essere contestati, quindi prima l'ufficio Legale deve confermare quali fatture aperte si possono pagare.\n3. Nella pagina Vendor Ledger Entries, sui movimenti aperti del 30000, usate Edit List e impostate On Hold = LEG. Suggest Vendor Payments salterà questi movimenti.\n4. Aprite una richiesta all'ufficio Legale indicando le due fatture. Togliete il codice LEG solo dai movimenti che il Legale autorizza a pagare.\n5. Per fermare i nuovi ordini, gli Acquisti impostano Purchasing Blocked sugli articoli del fornitore. Questa parte della procedura non è ancora completa (va completata dal key user Acquisti), quindi chiedete a lui come procedere.",
+     "sources": [
+      {
+       "doc_id": "KB-0047",
+       "source": "kb",
+       "why": "Regola aziendale: in caso di insolvenza non bloccare e non pagare, On Hold = LEG, richiesta al Legale, Purchasing Blocked sugli articoli (procedura incompleta)"
+      },
+      {
+       "doc_id": "HD-25519",
+       "source": "helpdesk",
+       "why": "Caso precedente sullo stesso fornitore 30000, gestito con On Hold LEG e richiesta al Legale"
+      },
+      {
+       "doc_id": "KB-0027",
+       "source": "kb",
+       "why": "Il blocco Payment blocca tutti i pagamenti; uso di On Hold sui singoli movimenti"
+      },
+      {
+       "doc_id": "payables-how-handling-payment-disputes",
+       "source": "docs",
+       "why": "Procedura standard per impostare On Hold sui movimenti fornitore; Suggest Vendor Payments esclude i movimenti in sospeso"
+      },
+      {
+       "doc_id": "payables-how-block-vendors",
+       "source": "docs",
+       "why": "Opzioni del campo Blocked del fornitore (Payment/All)"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Campo Blocked del fornitore 30000",
+       "finding": "Seduta Chairs SpA, Blocked vuoto (nessun blocco attivo)"
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "payables-how-block-vendors",
+        "KB-0047"
+       ],
+       "resolution": "La documentazione standard indica di bloccare un fornitore insolvente. Ho seguito KB-0047, la regola aziendale più recente (2025): non bloccare e usare On Hold = LEG in attesa del Legale."
+      }
+     ],
+     "confidence": "high",
+     "escalate": true,
+     "escalation_reason": "Il pagamento delle fatture richiede la conferma dell'ufficio Legale. Inoltre la procedura per fermare i nuovi ordini (Purchasing Blocked sugli articoli) in KB-0047 è incompleta e va completata dal key user Acquisti."
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 30,
+      "docIds": [
+       "KB-0047",
+       "KB-0027",
+       "HD-25519"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT no, name, blocked FROM vendor WHERE no = '30000'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "vendor ledger entry On Hold block vendor payment",
+       "sources": [
+        "docs"
+       ],
+       "k": 4
+      },
+      "ms": 0,
+      "docIds": [
+       "payables-how-handling-payment-disputes",
+       "payables-how-block-vendors",
+       "finance-payment-tolerance-and-payment-discount-tolerance",
+       "receivables-how-block-customers"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 13299,
+    "usage": {
+     "inputTokens": 12201,
+     "outputTokens": 1715,
+     "costUsd": 0.0365985
+    }
+   }
+  },
+  {
+   "id": "T30",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Se in un documento di vendita si inserisce una quantità superiore alla giacenza, non compare nessun avviso. L'utente chiede se si può attivare.",
+     "solution": "1. Sì, l'avviso si può attivare. Aprire Cerca (Alt+Q), scrivere \"Sales & Receivables Setup\" (Setup contabilità clienti) e aprire la pagina.\n2. Attivare l'opzione **Stockout Warning** (Avviso esaurimento scorte).\n3. Da quel momento, se la quantità inserita in un documento di vendita supera la giacenza dell'articolo nell'ubicazione della riga, compare una notifica.\n4. Spiegare all'utente che la notifica serve solo a informare e non blocca la creazione dell'ordine.\n5. Se l'opzione è già attiva ma l'avviso non compare, controllare che l'utente non abbia disattivato la notifica nelle proprie impostazioni (Le mie notifiche). Questa verifica è un suggerimento: la documentazione letta non ne parla.\n6. Il setup è una configurazione generale della società: va cambiato da chi ha il permesso di modificarlo.",
+     "sources": [
+      {
+       "doc_id": "sales-setup-show-stockout-warning",
+       "source": "docs",
+       "why": "Spiega come attivare l'opzione Stockout Warning in Sales & Receivables Setup e chiarisce che la notifica non blocca l'ordine."
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 29,
+      "docIds": [
+       "KB-0003",
+       "KB-0004",
+       "HD-25041"
+      ]
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "stockout warning sales order availability Sales & Receivables setup"
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-setup-show-stockout-warning",
+       "KB-0036",
+       "design-details-central-concepts-of-the-planning-system",
+       "KB-0003",
+       "KB-0018",
+       "production-about-planning-functionality",
+       "sales-order-agent-item-availability"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM sales_receivables_setup"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table sales_receivables_setup is not available (use list_tables)\"\n}"
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 9508,
+    "usage": {
+     "inputTokens": 21329,
+     "outputTokens": 864,
+     "costUsd": 0.0321602
+    }
+   }
+  },
+  {
+   "id": "T31",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": true,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user followed KB-0012, which is out of date, to give customer 50000 a special price. The Sales Prices page no longer exists. Price list PL-50000 exists but its status is Draft, so the price calculation ignores it.",
+     "solution": "1. Tell the user that KB-0012 (2019) is out of date. Since the May 2023 migration, customer prices are kept in sales price lists (KB-0014), and the Sales Prices page should no longer be used.\n2. Customer 50000 already has price list PL-50000 (Etna Food Market prices, starting date 2026-12-03). Its status is **Draft**, and Draft lists are ignored by the price calculation. That is why the price isn't used.\n3. The user should check the lines in PL-50000 (item, price, dates).\n4. The user can't activate the list themselves. Only Sales admin can set Status = Active, so the user should ask Sales admin to activate PL-50000.\n5. Once the list is Active, new sales lines for customer 50000 will use the price. Note for later: if prices on an active list are edited, the edited lines go back to Draft until **Verify Lines** is run. If Allow Editing Active Price is off, the list must be set back to Draft and then reactivated, again by Sales admin.",
+     "sources": [
+      {
+       "doc_id": "KB-0014",
+       "source": "kb",
+       "why": "Customer prices are now in price lists named PL-<customer no.>. Draft lists are ignored, and only Sales admin can activate a list."
+      },
+      {
+       "doc_id": "KB-0012",
+       "source": "kb",
+       "why": "The out-of-date procedure the user followed."
+      },
+      {
+       "doc_id": "sales-how-record-sales-price-discount-payment-agreements",
+       "source": "docs",
+       "why": "Standard procedure for editing and activating price lists, and Verify Lines."
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "price_list_header where code = 'PL-50000'",
+       "finding": "Exists for Customer 50000, status Draft, starting_date 2026-12-03."
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0012",
+        "KB-0014"
+       ],
+       "resolution": "Followed KB-0014 (2023-06-01), which replaces the Sales Prices page with price lists. KB-0012 (2019) is out of date and should be updated or retired."
+      }
+     ],
+     "confidence": "high",
+     "escalate": true,
+     "escalation_reason": "Activating price list PL-50000 can only be done by Sales admin (KB-0014). KB-0012 is out of date and its owner should update it."
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 29,
+      "docIds": [
+       "HD-22015",
+       "KB-0012",
+       "KB-0014"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM price_list_header WHERE code = 'PL-50000' OR assign_to_no = '50000'"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"column \\\"assign_to_no\\\" does not exist\"\n}"
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "new sales pricing experience price list status active",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-record-sales-price-discount-payment-agreements",
+       "sales-order-agent-item-availability",
+       "design-details-inventory-adjustment-value-entry-source-entry"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM price_list_header WHERE code = 'PL-50000'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 12342,
+    "usage": {
+     "inputTokens": 22199,
+     "outputTokens": 1369,
+     "costUsd": 0.0394344
+    }
+   }
+  },
+  {
+   "id": "T34",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user can't post a purchase invoice dated last month because the month is closed and the date is outside their allowed posting range. They're asking IT to clear the dates in General Ledger Setup again, as was done before.",
+     "solution": "1. Tell the user that IT will not clear the dates in General Ledger Setup this time. Under the current company rule (KB-0031), nobody changes General Ledger Setup. The fix from last time (HD-21187, done under KB-0007) followed a procedure that has been retired.\n2. Explain the cause: Finance closes the month on the 5th working day. After that, User Setup only allows posting in the current month.\n3. If the invoice really has to be posted in the closed month, the user should ask the Finance key user. The Finance key user extends the user's Allow Posting From date in User Setup for that day only. Settings on the User Setup page override the company-wide range in General Ledger Setup.\n4. Once the range is extended, the user posts the purchase invoice with last month's posting date.\n5. If Finance decides the invoice shouldn't go into the closed month, the user posts it with a date in the current month instead.",
+     "sources": [
+      {
+       "doc_id": "KB-0031",
+       "source": "kb",
+       "why": "Current company rule: the Finance key user extends Allow Posting From in User Setup for the day, and General Ledger Setup is never changed. It replaces KB-0007."
+      },
+      {
+       "doc_id": "HD-21187",
+       "source": "helpdesk",
+       "why": "The earlier ticket where the G/L Setup dates were cleared under the obsolete KB-0007."
+      },
+      {
+       "doc_id": "finance-how-specify-posting-periods",
+       "source": "docs",
+       "why": "Standard procedure: posting periods set in User Setup override the ones in General Ledger Setup."
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [
+      {
+       "entries": [
+        "HD-21187",
+        "KB-0031"
+       ],
+       "resolution": "Followed KB-0031 (2025-11-03), which replaced KB-0007. HD-21187 (2021) cleared the General Ledger Setup dates under the old article, and the new rule forbids that."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 31,
+      "docIds": [
+       "KB-0031",
+       "HD-21187",
+       "HD-22015"
+      ]
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "allowed posting dates User Setup Allow Posting From",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-specify-posting-periods",
+       "design-details-inventory-adjustment-value-entry-posting-date",
+       "design-details-inventory-adjustment-value-entry-source-entry"
+      ]
+     }
+    ],
+    "turns": 3,
+    "latencyMs": 9551,
+    "usage": {
+     "inputTokens": 12301,
+     "outputTokens": 1060,
+     "costUsd": 0.0302652
+    }
+   }
+  },
+  {
+   "id": "T35",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "A WHITE il FEFO è attivo, ma il prelievo ha proposto un lotto che scade a marzo invece di quello che scade a gennaio.",
+     "solution": "1. Il setup della location è corretto: a WHITE sono attivi Pick According to FEFO, Bin Mandatory e Require Pick. Quindi il problema non è nella configurazione.\n2. Causa più probabile (KB-0038, caso analogo HD-24380): il lotto di gennaio è stato ricevuto senza data di scadenza. I lotti senza data di scadenza non vengono ordinati secondo il FEFO. Controlla la data di scadenza del lotto di gennaio nelle Item Tracking Lines o nei movimenti dell'articolo.\n3. Se manca la data di scadenza, correggila con una riclassifica, come è stato fatto in HD-24380. Poi elimina il prelievo e crealo di nuovo.\n4. Altre cause previste dalla documentazione standard:\n   - Il documento di origine, per esempio l'ordine di vendita, ha già un lotto specifico assegnato. In quel caso il lotto indicato ha la precedenza sul FEFO.\n   - Con directed put-away and pick, il FEFO considera solo le quantità che si trovano in bin di tipo Pick. Se il lotto di gennaio è in un bin di un altro tipo, non viene proposto.\n   - Se nell'Item Tracking Code è attivo Strict Expiration Posting, i lotti già scaduti vengono esclusi dal prelievo.\n   - Il tracking code dell'articolo (LOTALL per gli articoli FOOD) deve avere attivo Lot Warehouse Tracking.",
+     "sources": [
+      {
+       "doc_id": "KB-0038",
+       "source": "kb",
+       "why": "FEFO solo a WHITE; i lotti senza data di scadenza non vengono ordinati secondo il FEFO"
+      },
+      {
+       "doc_id": "HD-24380",
+       "source": "helpdesk",
+       "why": "Caso analogo: lotto senza data di scadenza, corretto con una riclassifica"
+      },
+      {
+       "doc_id": "warehouse-picking-by-fefo",
+       "source": "docs",
+       "why": "Requisiti del FEFO, precedenza dei lotti assegnati nel documento di origine, solo bin di tipo Pick, Strict Expiration Posting"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Impostazioni della location WHITE",
+       "finding": "pick_according_to_fefo = true, require_pick = true, bin_mandatory = true"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "prefetch_company_kb",
+      "args": {
+       "k": 3
+      },
+      "ms": 29,
+      "docIds": [
+       "HD-24380",
+       "KB-0038",
+       "HD-21390"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT code, pick_according_to_fefo, require_pick, bin_mandatory FROM location WHERE code = 'WHITE'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "Pick According to FEFO expiration date lot",
+       "sources": [
+        "docs"
+       ],
+       "k": 3
+      },
+      "ms": 0,
+      "docIds": [
+       "warehouse-picking-by-fefo",
+       "design-details-warehouse-management",
+       "design-details-warehouse-setup"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 10918,
+    "usage": {
+     "inputTokens": 12138,
+     "outputTokens": 1293,
+     "costUsd": 0.0322669
+    }
+   }
+  }
+ ]
+}
