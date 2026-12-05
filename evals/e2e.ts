@@ -1,5 +1,6 @@
 // End-to-end eval: the agent answers each ticket; objective checks are computed in code.
 // Usage: npm run eval -- [--split dev|test] [--backend local|claude-code] [--no-tools] [--ids T01,T02] [--limit N] [--final]
+//        [--rep N]  (repeat a run: N > 0 gets its own cache entries and results file, to measure run-to-run noise)
 //        [--skill-eval on|off]  (claude-code: generic agent + MCP tools, with or without plugin/'s skill)
 // Rules: iterate on dev with the local model. The test split needs --final (frozen code, run once).
 // Results are cached per ticket + prompt + schema + index version + backend + model + tools: reruns skip done calls.
@@ -28,6 +29,8 @@ const ids = opt("--ids")?.split(",");
 const limit = opt("--limit") ? Number(opt("--limit")) : undefined;
 if (!["dev", "test"].includes(split)) throw new Error(`--split must be dev or test, got ${split}`);
 if (split === "test" && !args.includes("--final")) throw new Error("The test split is for the final run only: add --final");
+const rep = Number(opt("--rep") ?? 0);
+if (!Number.isInteger(rep) || rep < 0) throw new Error(`--rep must be a whole number >= 0, got ${opt("--rep")}`);
 const skillArg = opt("--skill-eval");
 if (skillArg && !["on", "off"].includes(skillArg)) throw new Error(`--skill-eval must be on or off, got ${skillArg}`);
 if (skillArg && (backend !== "claude-code" || !tools)) throw new Error("--skill-eval needs --backend claude-code with tools");
@@ -50,7 +53,7 @@ const promptHash = createHash("sha256")
 const runKey = `${backend}-${model.replace(/[^\w.-]/g, "_")}-${tools ? "tools" : "notools"}${skillEval ? (skillEval.withSkill ? "-skill" : "-noskill") : ""}`;
 const CACHE = "evals/results/cache";
 mkdirSync(CACHE, { recursive: true });
-const cacheFile = (t: Ticket) => `${CACHE}/${t.id}-${createHash("sha256").update([t.text, promptHash, indexVersion, runKey, LOOP_VERSION].join("|")).digest("hex").slice(0, 12)}.json`;
+const cacheFile = (t: Ticket) => `${CACHE}/${t.id}-${createHash("sha256").update([t.text, promptHash, indexVersion, runKey, LOOP_VERSION, ...(rep ? [`rep${rep}`] : [])].join("|")).digest("hex").slice(0, 12)}.json`;
 
 console.log(`split=${split} backend=${backend} model=${model} tools=${tools} tickets=${tickets.length} index=${indexVersion} prompt=${promptHash}\n`);
 const mcp = backend === "local" && tools ? await McpTools.connect() : undefined;
@@ -118,6 +121,6 @@ median latency / turns   ${summary.median_latency_s} s / ${summary.median_turns}
 median input tokens      ${summary.median_input_tokens}
 cost of this run         $${summary.cost_usd_this_run}`);
 
-const out = `evals/results/${new Date().toISOString().slice(0, 10)}-${split}-${runKey}.json`;
+const out = `evals/results/${new Date().toISOString().slice(0, 10)}-${split}-${runKey}${rep ? `-rep${rep}` : ""}.json`;
 writeFileSync(out, JSON.stringify({ split, backend, model, tools, skillEval: skillEval ?? null, indexVersion, promptHash, summary, tickets: rows.map((r) => ({ id: r.ticket.id, checks: r.checks, result: r.result })) }, null, 1));
 console.log(`\nsaved ${out}`);

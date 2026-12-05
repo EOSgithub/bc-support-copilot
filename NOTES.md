@@ -244,7 +244,24 @@ The DB gap seen on test (3/6) does not show on dev (5/5): it can't be worked on 
   version cannot separate effects of this size from noise. Next rounds need several runs per configuration.
 - v6 latencies are not comparable: part of that run went on with the PC short of memory (the run was reaped).
 
-## Status at end of 2026-12-05 session
+### Run-to-run noise (same v5 code, `npm run eval -- --rep N`)
+- v5 rerun (rep1): recall 0.81 vs 0.75, paired +0.06 [-0.05, +0.18], 8 better / 3 worse: the same size as the v6b
+  "gain". A single run cannot show a change of +0.06 in judge recall.
+- The code checks were stable across the two identical runs: gold doc 13 and 13, stale followed 1 and 1, valid 24
+  and 24, DB used 5 and 5. So v6b's drop to 9 gold docs is likely real; v6's 15 is within a couple of tickets.
+- rep2 stopped halfway (memory: llama-server holds ~19 GB of RAM even at 100% GPU, the background job was reaped);
+  its valid answers are cached, so `--rep 2` resumes. rep3 not run.
+- Next: finish rep2 and rep3 (in the foreground, in blocks of ~12 tickets with --ids, so the job is not reaped),
+  then judge each change with 3 runs per configuration: compare mean recall over runs, and code checks per run.
+
+## Status at end of 2026-12-05 session (updated in the evening)
+Since the morning: privacy check and history rewrite, public repo, CI (TypeScript + Python jobs), Python stats
+(analysis/, evals/final/STATS.md), agent skill and its eval (plugin/, evals/skill/), optimization round 1 (above:
+no change kept, v5 stays). Next: finish the noise runs (rep2, rep3), then the next idea under 3 runs per config;
+candidates: repair of incomplete submit_answer (T33 v5, T10 v6b), new dev tickets that need the DB (the DB gap is
+on test only).
+
+### Earlier status (morning of 2026-12-05)
 Done: final test run (evals/final/RESULTS.md, code frozen at edb8fcc), README with results/limits/attribution,
 outside review applied, demo GIF (docs/demo.gif, scripts/demo.sh). Nothing pushed to GitHub yet.
 
