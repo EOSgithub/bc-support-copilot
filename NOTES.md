@@ -225,6 +225,25 @@ rule offered as an alternative (T02), dropped exceptions (Correct *and* Cancel, 
   Skill invoked 25/25; failed query_db 15 -> 9; +32% median input tokens; one misspelled doc id cited (T11).
 - db_checks_grounded = false here meant honest "could not check" notes, not invented results (read all 8).
 
+## Optimization round 1 (2026-12-05, dev split, local gpt-oss:20b): docs prefetch, reverted
+Error analysis of v5 on dev: gold docs page missed in 11/24 tickets. 6 never searched the docs (stopped at the
+prefetched KB: T12, T14, T24, T28, T32, T33), 3 searched with company terms (T02, T19, T38), 2 found it but cited
+only the KB (T36, T37). The raw ticket text has the gold page in the top 4 docs for 7 of the 11.
+The DB gap seen on test (3/6) does not show on dev (5/5): it can't be worked on without new dev tickets.
+
+| version | change | recall | paired vs v5 | all facts | gold doc | stale followed | valid | in tokens |
+|---|---|---|---|---|---|---|---|---|
+| 5 | (published code) | 0.75 | | 10 | 13/24 | 1/2 | 24/25 | 12.9k |
+| 6 | + top 4 docs hits with excerpts in the message | 0.76 | +0.01 [-0.08, +0.12], 5 better / 6 worse | 8 | 15/24 | 0/2 | 25/25 | 15.8k |
+| 6b | + top 4 docs titles only, "open it with get_doc" | 0.81 | +0.06 [-0.05, +0.18], 9 / 5, p = 0.42 | 11 | 9/24 | 2/2 | 24/25 | 15.9k |
+
+- v6: the model stopped searching and reading: it answered from partial chunks and dropped conditions
+  (T15 0.83 -> 0.33: no Cancel, no paid-invoice case; T09 1.00 -> 0.50).
+- v6b: worse on the code checks (fewer gold pages cited, both stale KB entries followed, one invalid answer).
+- Both reverted. Per-ticket recall swings run to run (T33 0 -> 1, T10 0.67 -> 0, T38 0.17 -> 0.83): one run per
+  version cannot separate effects of this size from noise. Next rounds need several runs per configuration.
+- v6 latencies are not comparable: part of that run went on with the PC short of memory (the run was reaped).
+
 ## Status at end of 2026-12-05 session
 Done: final test run (evals/final/RESULTS.md, code frozen at edb8fcc), README with results/limits/attribution,
 outside review applied, demo GIF (docs/demo.gif, scripts/demo.sh). Nothing pushed to GitHub yet.
