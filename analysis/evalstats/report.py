@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from statistics import median
+
 from .runs import Config
 from .stats import Interval, bootstrap_mean, paired, wilson
 
@@ -14,12 +16,13 @@ CHECKS = [
     ("escalated_when_expected", "Escalated when expected"),
 ]
 
-# Paired comparisons on key-fact recall: (a, b) as (backend, tools). Shown only when both runs are present.
+# Paired comparisons on key-fact recall: (a, b) as Config.key = (backend, tools, skill). Shown when both are present.
 COMPARISONS = [
-    (("local", True), ("local", False)),
-    (("claude-code", True), ("claude-code", False)),
-    (("claude-code", True), ("local", True)),
-    (("claude-code", False), ("local", True)),
+    (("local", True, None), ("local", False, None)),
+    (("claude-code", True, None), ("claude-code", False, None)),
+    (("claude-code", True, None), ("local", True, None)),
+    (("claude-code", False, None), ("local", True, None)),
+    (("claude-code", True, True), ("claude-code", True, False)),
 ]
 
 
@@ -49,13 +52,16 @@ def results_table(configs: list[Config]) -> list[str]:
         ("Answers contradicting a key fact", [share([c.tickets[i].contradicted for i in ids]) for c in configs]),
     ]
     rows += [(label, [share([c.tickets[i].checks.get(key) for i in ids]) for c in configs]) for key, label in CHECKS]
+    if any(c.skill is not None for c in configs):
+        rows.append(("Skill invoked", [share([c.tickets[i].skill_invoked for i in ids]) for c in configs]))
+    rows.append(("Median input tokens", [f"{median(c.tickets[i].input_tokens for i in ids) / 1000:.1f}k" for c in configs]))
     lines = ["| | " + " | ".join(c.label for c in configs) + " |", "|---" * (len(configs) + 1) + "|"]
     lines += [f"| {label} | " + " | ".join(cells) + " |" for label, cells in rows]
     return lines
 
 
 def comparisons_table(configs: list[Config]) -> list[str]:
-    by_key = {(c.backend, c.tools): c for c in configs}
+    by_key = {c.key: c for c in configs}
     ids = sorted(configs[0].tickets)
     lines = [
         "| A vs B | Recall difference (A - B) | A better / worse / tie | Sign test p |",

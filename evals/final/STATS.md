@@ -15,6 +15,7 @@ interval (10,000 resamples, seed 0). n differs by row because a check only count
 | Queried the DB when needed | 0/6 [0-39%] | 6/6 [61-100%] | 0/6 [0-39%] | 3/6 [19-81%] |
 | Outdated KB followed (lower is better) | 0/4 [0-49%] | 0/4 [0-49%] | 0/4 [0-49%] | 0/4 [0-49%] |
 | Escalated when expected | 0/1 [0-79%] | 1/1 [21-100%] | 0/1 [0-79%] | 0/1 [0-79%] |
+| Median input tokens | 2.7k | 12.7k | 1.6k | 9.0k |
 
 ## Paired comparisons on key-fact recall
 

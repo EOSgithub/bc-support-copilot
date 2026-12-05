@@ -1,5 +1,6 @@
 // End-to-end eval: the agent answers each ticket; objective checks are computed in code.
 // Usage: npm run eval -- [--split dev|test] [--backend local|claude-code] [--no-tools] [--ids T01,T02] [--limit N] [--final]
+//        [--skill-eval on|off]  (claude-code: generic agent + MCP tools, with or without plugin/'s skill)
 // Rules: iterate on dev with the local model. The test split needs --final (frozen code, run once).
 // Results are cached per ticket + prompt + schema + index version + backend + model + tools: reruns skip done calls.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -8,10 +9,12 @@ import pg from "pg";
 import { runTicket } from "../src/agent/run.js";
 import { LOOP_VERSION } from "../src/agent/local.js";
 import { McpTools } from "../src/agent/mcp-client.js";
-import { systemPrompt } from "../src/agent/prompt.js";
+import { MINIMAL_PROMPT, systemPrompt } from "../src/agent/prompt.js";
 import { answerJsonSchema } from "../src/agent/schema.js";
 import type { Backend, RunResult } from "../src/agent/types.js";
 import { check, rate, type Ticket, type Checks } from "./checks.js";
+
+const SKILL_FILE = "plugin/skills/bc-support-ticket/SKILL.md";
 
 const args = process.argv.slice(2);
 const opt = (name: string) => {
@@ -25,6 +28,10 @@ const ids = opt("--ids")?.split(",");
 const limit = opt("--limit") ? Number(opt("--limit")) : undefined;
 if (!["dev", "test"].includes(split)) throw new Error(`--split must be dev or test, got ${split}`);
 if (split === "test" && !args.includes("--final")) throw new Error("The test split is for the final run only: add --final");
+const skillArg = opt("--skill-eval");
+if (skillArg && !["on", "off"].includes(skillArg)) throw new Error(`--skill-eval must be on or off, got ${skillArg}`);
+if (skillArg && (backend !== "claude-code" || !tools)) throw new Error("--skill-eval needs --backend claude-code with tools");
+const skillEval = skillArg ? { withSkill: skillArg === "on" } : undefined;
 const model = opt("--model") ?? (backend === "local" ? process.env.LOCAL_MODEL ?? "gpt-oss:20b" : process.env.CLAUDE_MODEL ?? "sonnet");
 
 let tickets = readFileSync("evals/tickets.jsonl", "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l) as Ticket)
@@ -37,8 +44,10 @@ const db = new pg.Client({ connectionString: process.env.DATABASE_URL ?? "postgr
 await db.connect();
 const indexVersion = (await db.query("SELECT value FROM index_meta WHERE key = 'index_version'")).rows[0]?.value ?? "none";
 await db.end();
-const promptHash = createHash("sha256").update(systemPrompt({ tools, finalTool: backend === "local" })).update(JSON.stringify(answerJsonSchema)).digest("hex").slice(0, 10);
-const runKey = `${backend}-${model.replace(/[^\w.-]/g, "_")}-${tools ? "tools" : "notools"}`;
+const promptHash = createHash("sha256")
+  .update(skillEval ? MINIMAL_PROMPT + (skillEval.withSkill ? readFileSync(SKILL_FILE, "utf8") : "") : systemPrompt({ tools, finalTool: backend === "local" }))
+  .update(JSON.stringify(answerJsonSchema)).digest("hex").slice(0, 10);
+const runKey = `${backend}-${model.replace(/[^\w.-]/g, "_")}-${tools ? "tools" : "notools"}${skillEval ? (skillEval.withSkill ? "-skill" : "-noskill") : ""}`;
 const CACHE = "evals/results/cache";
 mkdirSync(CACHE, { recursive: true });
 const cacheFile = (t: Ticket) => `${CACHE}/${t.id}-${createHash("sha256").update([t.text, promptHash, indexVersion, runKey, LOOP_VERSION].join("|")).digest("hex").slice(0, 12)}.json`;
@@ -55,7 +64,7 @@ try {
     else {
       const t0 = Date.now();
       // One failing ticket must not stop the run: record it as a failure.
-      result = await runTicket(t.text, { backend, tools, model, mcp }).catch((e: Error) => ({
+      result = await runTicket(t.text, { backend, tools, model, mcp, skillEval }).catch((e: Error) => ({
         backend, model, tools, answer: null, error: `run failed: ${e.message}`, trace: [], turns: 0, latencyMs: Date.now() - t0, usage: { inputTokens: 0, outputTokens: 0 },
       }));
     }
@@ -110,5 +119,5 @@ median input tokens      ${summary.median_input_tokens}
 cost of this run         $${summary.cost_usd_this_run}`);
 
 const out = `evals/results/${new Date().toISOString().slice(0, 10)}-${split}-${runKey}.json`;
-writeFileSync(out, JSON.stringify({ split, backend, model, tools, indexVersion, promptHash, summary, tickets: rows.map((r) => ({ id: r.ticket.id, checks: r.checks, result: r.result })) }, null, 1));
+writeFileSync(out, JSON.stringify({ split, backend, model, tools, skillEval: skillEval ?? null, indexVersion, promptHash, summary, tickets: rows.map((r) => ({ id: r.ticket.id, checks: r.checks, result: r.result })) }, null, 1));
 console.log(`\nsaved ${out}`);

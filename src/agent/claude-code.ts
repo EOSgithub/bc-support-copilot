@@ -4,7 +4,7 @@
 // Lean setup measured on 2026-12-02 (~9x cheaper than default): short system prompt, no built-in tools, Sonnet, low effort.
 import { spawn } from "node:child_process";
 import { AnswerSchema, answerJsonSchema } from "./schema.js";
-import { systemPrompt } from "./prompt.js";
+import { MINIMAL_PROMPT, systemPrompt } from "./prompt.js";
 import { docIdsOf, type RunOptions, type RunResult, type ToolCallTrace } from "./types.js";
 
 const MAX_TURNS = 15;
@@ -25,11 +25,16 @@ export async function runClaudeCode(ticket: string, opts: RunOptions = {}): Prom
   const model = opts.model ?? process.env.CLAUDE_MODEL ?? "sonnet";
   const useTools = opts.tools !== false;
   const t0 = Date.now();
+  const skill = opts.skillEval;
+  if (skill && !useTools) throw new Error("the skill eval needs the MCP tools");
+  // Skill eval: no user/project settings (so no personal skills or plugins), only the Skill tool among the built-ins;
+  // the arm with the skill adds plugin/. Without it Claude Code still lists its own bundled skills, in both arms.
+  const mode = skill
+    ? ["--system-prompt", MINIMAL_PROMPT, "--setting-sources", "", "--tools", "Skill", ...(skill.withSkill ? ["--plugin-dir", "plugin"] : [])]
+    : ["--system-prompt", systemPrompt({ tools: useTools, finalTool: false }), "--tools", "", "--disable-slash-commands"];
   const args = [
     "-p", ticket,
-    "--system-prompt", systemPrompt({ tools: useTools, finalTool: false }),
-    "--tools", "",
-    "--disable-slash-commands",
+    ...mode,
     "--no-session-persistence",
     "--model", model,
     "--effort", "low",
@@ -38,7 +43,7 @@ export async function runClaudeCode(ticket: string, opts: RunOptions = {}): Prom
     "--max-turns", String(MAX_TURNS),
     "--max-budget-usd", MAX_BUDGET_USD,
     "--strict-mcp-config",
-    ...(useTools ? ["--mcp-config", "mcp.config.json", "--allowedTools", "mcp__docs-mcp", "mcp__db-mcp"] : []),
+    ...(useTools ? ["--mcp-config", "mcp.config.json", "--allowedTools", "mcp__docs-mcp", "mcp__db-mcp", ...(skill ? ["Skill"] : [])] : []),
   ];
 
   const events: StreamEvent[] = [];

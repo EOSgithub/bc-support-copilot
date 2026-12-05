@@ -1,3 +1,8 @@
+/** Skill eval: what any agent would be told. The domain know-how is left to the skill (plugin/skills/). */
+export const MINIMAL_PROMPT = `You are a second-level support agent for Microsoft Dynamics 365 Business Central at the company CRONUS.
+You receive a ticket from a user and prepare the answer for the support team. Your tools search the documentation and
+the company knowledge and read the company database.`;
+
 // System prompt shared by all backends. The tools section differs only in how the answer is returned.
 export function systemPrompt(opts: { tools: boolean; finalTool: boolean }): string {
   const parts = [

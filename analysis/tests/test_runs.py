@@ -13,7 +13,10 @@ RUNS = FINAL / "runs"
 def write_pair(directory: Path, stem: str, ids: list[str], judged_ids: list[str] | None = None) -> Path:
     run = {
         "split": "test", "backend": "local", "model": "m", "tools": True,
-        "tickets": [{"id": i, "checks": {"used_db": None}, "result": {"latencyMs": 1000}} for i in ids],
+        "tickets": [
+            {"id": i, "checks": {"used_db": None}, "result": {"latencyMs": 1000, "usage": {"inputTokens": 10}, "trace": []}}
+            for i in ids
+        ],
     }
     judged = {"judged": [{"id": i, "recall": 1.0, "contradicted": False} for i in (judged_ids or ids)]}
     (directory / f"{stem}.json").write_text(json.dumps(run), encoding="utf-8")
@@ -49,6 +52,7 @@ def test_python_agrees_with_the_typescript_summaries():
         assert round(recall, 2) == judged["key_fact_recall"], c.stem
 
 
-def test_committed_report_is_up_to_date(monkeypatch):
+@pytest.mark.parametrize("name", ["final", "skill"])
+def test_committed_reports_are_up_to_date(monkeypatch, name):
     monkeypatch.chdir(FINAL.parents[1])  # the report names its source relative to the repository root
-    assert main(["evals/final/runs", "--check", "evals/final/STATS.md"]) == 0
+    assert main([f"evals/{name}/runs", "--check", f"evals/{name}/STATS.md"]) == 0

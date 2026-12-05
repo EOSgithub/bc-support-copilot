@@ -37,7 +37,7 @@ ${JSON.stringify(hits, null, 1)}`;
 export async function runTicket(ticket: string, opts: TicketOptions = {}): Promise<RunResult> {
   const backend = opts.backend ?? ((process.env.LLM_BACKEND as Backend) || "local");
   const withTools = opts.tools !== false;
-  const pre = withTools ? await prefetchCompanyKnowledge(ticket) : null;
+  const pre = withTools && !opts.skillEval ? await prefetchCompanyKnowledge(ticket) : null;
   const input = pre?.text ?? ticket;
   const addPrefetch = (r: RunResult): RunResult => (pre ? { ...r, trace: [pre.trace, ...r.trace], latencyMs: r.latencyMs + pre.trace.ms } : r);
 

@@ -1,0 +1,607 @@
+{
+ "summary": {
+  "key_fact_recall": 0.94,
+  "tickets_with_all_facts": 17,
+  "tickets_contradicting_a_fact": 0,
+  "n": 25,
+  "judge": "claude -p sonnet",
+  "cost_usd_this_run": 0.249
+ },
+ "judged": [
+  {
+   "id": "T01",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Quality turned on Sales Blocked on the item card; only sales are blocked"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Don't unblock yourself (KB-0009); comment shows quality block QC-118; Purchasing key user turns Sales Blocked off"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Returns are still possible through return orders and credit memos"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T02",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "has Blocked = Ship"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "stops new orders and new shipments, but existing shipments not yet invoiced can still be invoiced"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Sales and support must NOT change the Blocked field; open a request to Credit management in the CREDIT queue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T04",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Apri General Ledger Entries, seleziona la voce e scegli Reverse Transaction"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "La voce può essere stornata una sola volta; solo le voci registrate da general journal"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Registra una nuova riga di general journal sul conto G/L corretto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T05",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Invoice unpaid: use Correct or Cancel actions from the posted invoice"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Correct posts a credit memo reversing the invoice and opens a new invoice"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Once paid, can't use Correct/Cancel; create a sales credit memo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T08",
+   "recall": 0.875,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Use a transfer order... items show at the in-transit location TRUCK"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Admin must create location TRUCK and set up transfer route MAIN→STORE1"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Mentions reclassification journal only as not to use since it doesn't show what's on the truck; not presented as alternative for direct transfers"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "transfer order from MAIN to STORE1 with the in-transit code TRUCK. This is the company rule"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T09",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "select the item line and choose Reserve"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Choose Reserve from Current Line, or Auto Reserve"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T10",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Registrare ogni ordine di vendita solo come Ship (spedizione), non come Ship and Invoice; stesso cliente 10000 e stessa valuta"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Opzione manuale: nuova Sales Invoice, quindi Get Shipment Lines"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Batch job Combine Shipments, con Combine Shipments attivato sugli ordini"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T11",
+   "recall": 0.875,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Prepayment % = 30 sulla scheda cliente, ereditato dall'ordine; modificabile sulla testata dell'ordine"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Dall'ordine scegliere Post Prepayment Invoice"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Indica di usare i termini di pagamento anticipo PP7 (7 giorni), ma non dice che la scadenza deriva da Prepmt. Payment Terms Code"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "Termini PP7; spedire la merce solo dopo aver ricevuto l'anticipo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T12",
+   "recall": 0.75,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Business Central has a feature called payment tolerance ... a payment within the limit closes the invoice by itself"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Says the difference is posted to the payment tolerance accounts, but not that these accounts must be set up in the posting setup and posting groups"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Mentions the Change Payment Tolerance batch job only for foreign currencies; does not mention filling the tolerance fields in General Ledger Setup"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "5.00 EUR or 0.5% of the document ... Warnings are switched off"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T14",
+   "recall": 0.75,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "partial",
+      "evidence": "Dice che Suggest Vendor Payments salta le voci On Hold, ma non cita le voci con Applies-to ID già valorizzato"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "PI-40-0917 ha On Hold = DSP (contestazione); rimuovere il codice solo quando la contestazione è risolta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T15",
+   "recall": 0.8333333333333334,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Open Posted Purchase Invoices... Choose Correct; another option is Cancel"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Says the corrective credit memo reverses the original invoice's G/L and item ledger entries, but never says it is applied to the original entries"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "If the invoice has been paid, even partly, create a purchase credit memo by hand from the posted invoice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T16",
+   "recall": 0.8333333333333334,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Check that a new USD line is now on the Currency Exchange Rates page."
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Service-based updates are described (job and Update Exchange Rates action). Manual updating appears only as an old rule that 'no longer applies', not as a current option."
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "job queue entry EXCHRATE updates them every working day at 06:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T18",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Il documento usa ancora un valore della dimensione PROJECT che è bloccato"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Cambiare la dimensione sul documento o rimuovere quella riga di dimensione; lo sblocco è possibile dalla pagina Dimension Values, ma deve deciderlo il proprietario della dimensione"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T19",
+   "recall": 0.875,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Business Central handles this with deferrals... spread over the periods of a deferral template"
+     },
+     {
+      "index": 1,
+      "verdict": "partial",
+      "evidence": "Template is assigned to the item via Default Deferral Template; resource and G/L account are not mentioned"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "posts to account 2810 (Deferred revenue), spread over 12 periods"
+     },
+     {
+      "index": 3,
+      "verdict": "present",
+      "evidence": "service item SUPPORT-12M with deferral template SUP12M"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T20",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Imposta il Purchasing Code DROPSHIP, che attiva Drop Shipment sulla riga"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Crea l'ordine di acquisto collegato; Ship-to = Customer Address e scegli il cliente"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Purchasing Code DROPSHIP, regola aziendale (KB-0036)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T21",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "non compare né nella documentazione Microsoft, né nella KB aziendale"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "non sappiamo cosa significhi FR-0042... Passare il ticket al publisher o allo sviluppatore; Escalate: true"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T24",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "create un ordine per l'ubicazione MAIN... quantità attese precompilate"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Registrazioni inventario fisico... eseguite l'azione Finish"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "WHITE usa il Whse. Phys. Inventory Journal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T25",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Controllare che ai clienti siano assegnati i termini di sollecito; livelli 7, 21, 35 giorni"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Crea solleciti per tutti i clienti con importi scaduti, poi emettere i solleciti"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "ogni martedì con i termini STD, tre livelli"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T27",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Create un nuovo Ordine di reso vendita (Sales Return Order)"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Usate l'azione \"Get Posted Document Lines to Reverse\" e selezionate la fattura originale"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "registrate l'ordine di reso... BC crea e registra in automatico la nota di credito"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T28",
+   "recall": 0.8333333333333334,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "ha il codice di tracciabilità LOTALL... numero di lotto obbligatorio"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Righe tracciabilità articolo... il campo Non definito deve essere 0"
+     },
+     {
+      "index": 2,
+      "verdict": "partial",
+      "evidence": "Categoria FOOD e LOTALL citati, ma manca il riferimento HD-25804"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T32",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Non sbloccate AREA 30... unita alla 40, blocco voluto"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Su ognuno dei tre ordini cambiate AREA da 30 a 40"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "nella scheda cliente 10000 cambiate AREA da 30 a 40"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T33",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Non serve: dal gennaio 2024 la job queue EXCHRATE aggiorna i cambi ogni giorno lavorativo alle 06:00; KB-0015 è sostituita"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Controllare EXCHRATE; se in Error, aprire il log e usare Set Status to Ready"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "Se EXCHRATE fallisce due volte di fila, avvisare IT"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T36",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Il transfer order non è mai stato registrato come spedito (\"never posted as shipped\")"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Registrare Ship con in-transit code TRUCK, poi STORE1 registra Receive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T37",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "Create a sales return order... Get Posted Document Lines to Reverse"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "Set the location to RETURNS... goods are received there"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "reason code WRONG; posting creates credit memo; refund handled by finance"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T38",
+   "recall": 1,
+   "contradicted": false,
+   "verdict": {
+    "facts": [
+     {
+      "index": 0,
+      "verdict": "present",
+      "evidence": "«riga senza SUP12M» / registrata senza risconto"
+     },
+     {
+      "index": 1,
+      "verdict": "present",
+      "evidence": "stornata con nota di credito (Correggi/Annulla) e rifatta con SUP12M"
+     },
+     {
+      "index": 2,
+      "verdict": "present",
+      "evidence": "12 periodi, conto 2810 Risconti passivi, ripartito mese per mese"
+     }
+    ]
+   }
+  }
+ ]
+}

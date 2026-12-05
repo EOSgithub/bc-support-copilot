@@ -54,5 +54,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
-      # Includes the check that evals/final/STATS.md is up to date with evals/final/runs.
+      # Includes the check that evals/{final,skill}/STATS.md are up to date with their runs.
       - run: python -m pytest -q

@@ -69,6 +69,48 @@ Full table and method: [`evals/final/RESULTS.md`](evals/final/RESULTS.md); raw r
 - The local model sometimes fails to produce a valid answer (one dev ticket: 12 turns of `submit_answer` with
   missing fields).
 
+## Agent skill
+
+[`plugin/skills/bc-support-ticket/SKILL.md`](plugin/skills/bc-support-ticket/SKILL.md) packages the working rules
+for these MCP servers (company KB first, then the docs, look up the records the ticket names, cite only what a tool
+returned, when to escalate) as a Claude Code skill, so any agent with the two servers can use them:
+
+```bash
+claude --plugin-dir plugin --mcp-config mcp.config.json    # interactive Claude Code with the skill and the tools
+```
+
+Does it make the agent better? Eval on all 25 dev tickets, Claude Sonnet via Claude Code with the MCP tools and a
+minimal system prompt, no KB prefetch, no user settings or personal skills. The two arms differ only in
+`--plugin-dir plugin` ([`evals/skill/STATS.md`](evals/skill/STATS.md), raw runs in `evals/skill/runs/`):
+
+| | No skill | With skill |
+|---|---|---|
+| Key fact recall (judge) | 0.93 [0.88, 0.97] | 0.94 [0.91, 0.98] |
+| Recall, ticket by ticket | | +0.01 [-0.03, +0.07]; better 3, worse 3, same 19 |
+| Answers contradicting a key fact | 1 / 25 | 0 / 25 |
+| Gold docs page cited | 21 / 24 | 23 / 24 |
+| Citation not returned by a tool | 0 | 1 (T11: a doc id slightly misspelled) |
+| Failed `query_db` calls (guessed table names) | 15 | 9 |
+| Skill invoked | 0 / 25 | 25 / 25 |
+| Median input tokens | 28.8k | 37.9k (+32%) |
+
+On these tickets the skill does not measurably improve the answers of Claude Sonnet: with the tools and their
+descriptions it already reaches 0.93, and the difference is within noise. It changes how the agent works (it
+checks `list_tables` before guessing a table) at a third more input tokens. The rules in the skill come from prompt
+iterations on these same dev tickets, which favours the skill, and it still shows no gain. Not measured: weaker
+models such as the local 20B one, which on dev needed help in code (the KB prefetch) more than prompt rules
+(see [`NOTES.md`](NOTES.md)); the eval relies on Claude Code loading the skill. Cost: $2.44 agent,
+$0.50 judge (list prices, within a Claude subscription).
+
+The "DB checks really run" code check flags answers that list a DB check without a successful query. Here those
+were honest notes ("the database copy has no exchange rate table, so this could not be checked"): 6 without the
+skill, 2 with it. None reported invented data.
+
+```bash
+npm run eval -- --split dev --backend claude-code --skill-eval off   # and --skill-eval on
+npm run judge -- evals/results/<run>.json
+```
+
 ## Architecture
 
 ```

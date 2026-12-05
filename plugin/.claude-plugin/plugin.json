@@ -1,0 +1,6 @@
+{
+  "name": "bc-support-copilot",
+  "version": "0.1.0",
+  "description": "Skill for answering Business Central support tickets with the docs-mcp and db-mcp servers of this repository",
+  "license": "MIT"
+}

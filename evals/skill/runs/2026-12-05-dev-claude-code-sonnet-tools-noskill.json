@@ -1,0 +1,2342 @@
+{
+ "split": "dev",
+ "backend": "claude-code",
+ "model": "sonnet",
+ "tools": true,
+ "skillEval": {
+  "withSkill": false
+ },
+ "indexVersion": "d5d3b6dc918c",
+ "promptHash": "4b1f54885e",
+ "summary": {
+  "valid_answer": {
+   "pct": 100,
+   "n": 25
+  },
+  "gold_doc_cited": {
+   "pct": 88,
+   "n": 24
+  },
+  "gold_kb_cited": {
+   "pct": 100,
+   "n": 18
+  },
+  "grounded_citations": {
+   "pct": 100,
+   "n": 25
+  },
+  "used_db_when_needed": {
+   "pct": 100,
+   "n": 5
+  },
+  "db_checks_grounded": {
+   "pct": 70,
+   "n": 20
+  },
+  "stale_followed": {
+   "pct": 0,
+   "n": 2
+  },
+  "escalated_when_expected": {
+   "pct": 100,
+   "n": 1
+  },
+  "escalated_unexpected": {
+   "pct": 4,
+   "n": 24
+  },
+  "tool_errors": 15,
+  "median_latency_s": 11,
+  "median_turns": 5,
+  "median_input_tokens": 28759,
+  "cost_usd_this_run": 1.158
+ },
+ "tickets": [
+  {
+   "id": "T01",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "Item 1925-W (Conference chair, black) was set to Sales Blocked on 2026-11-27. Quality blocked it because of a lot complaint about the armrests (case QC-118). That's why it can no longer be added to sales orders.",
+     "solution": "1. Tell the user what changed: on 2026-11-27 Quality turned on **Sales Blocked** on item 1925-W. The comment on the item card reads: \"QUALITY: Sales Blocked, lot complaint on armrests (case QC-118). Release expected after lab test, not before 2026-12-15.\" The item is not fully blocked. Only sales are blocked, and purchasing is still allowed.\n2. Don't unblock the item, and don't ask a key user to unblock it. Company rule KB-0009 says Quality owns this block and it can only be lifted once Quality releases it. The comment doesn't say \"released\", so the block is still intentional.\n3. Tell the user they can't sell 1925-W before 2026-12-15 at the earliest. When the lab test is done, Quality will update the comment on the item card. If a customer needs the chair urgently, the user should contact Quality about case QC-118 or offer the customer another item.\n4. Return orders and credit memos for 1925-W still work, because the block doesn't apply to returns.\n5. Later, if the comment says \"released\" but the item is still blocked, ask the Purchasing key user to turn off **Sales Blocked** (KB-0009).",
+     "sources": [
+      {
+       "doc_id": "inventory-how-block-items",
+       "source": "docs",
+       "why": "Explains what Sales Blocked does and that returns are still allowed"
+      },
+      {
+       "doc_id": "KB-0009",
+       "source": "kb",
+       "why": "Company rule: Quality sets Sales Blocked for defect complaints, users don't unblock items themselves, the reason is in the item comments, and once the comment says released the Purchasing key user turns the block off"
+      },
+      {
+       "doc_id": "HD-22410",
+       "source": "helpdesk",
+       "why": "A similar earlier ticket where the Quality comment explained the block and no action was taken"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Item card for 1925-W",
+       "finding": "sales_blocked = true, blocked = false, purchasing_blocked = false, last modified 2026-11-27"
+      },
+      {
+       "check": "Comment lines on item 1925-W",
+       "finding": "Comment dated 2026-11-27 from Quality: Sales Blocked because of a lot complaint on the armrests, case QC-118, release not before 2026-12-15 after the lab test"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM item WHERE no = '1925-W'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "item blocked sales blocked unblock item",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "inventory-how-block-items",
+       "KB-0009",
+       "HD-25220",
+       "receivables-how-block-customers",
+       "HD-22410",
+       "payables-how-block-vendors",
+       "inventory-how-to-trace-item-tracked-items"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM comment_line WHERE no = '1925-W'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 11516,
+    "usage": {
+     "inputTokens": 28092,
+     "outputTokens": 1297,
+     "costUsd": 0.0583396
+    }
+   }
+  },
+  {
+   "id": "T02",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "Customer 30000 (Costa Retail Group) has Blocked = Ship. This blocks new orders and shipments, but shipments that were already posted and not yet invoiced can still be invoiced.",
+     "solution": "1. Tell the user why this happens: customer 30000 (Costa Retail Group) has the Blocked field set to \"Ship\". With this setting, Business Central doesn't allow new orders or new shipments for the customer. Shipments that were already posted and not yet invoiced can still be invoiced. That matches what the user sees.\n2. Company rule (KB-0011): Credit management sets Blocked = Ship when a customer has been over its credit limit for more than 30 days or has invoices overdue by more than 60 days.\n3. Sales must NOT change the Blocked field. Open a request to Credit management (queue CREDIT) with the customer number (30000) and the value of the new order.\n4. Expected release time: the same day if the customer has paid. Otherwise, after the weekly credit meeting on Thursday. When Credit management clears the block, the shipment can be posted.",
+     "sources": [
+      {
+       "doc_id": "receivables-how-block-customers",
+       "source": "docs",
+       "why": "Explains what the Ship blocking option does"
+      },
+      {
+       "doc_id": "KB-0011",
+       "source": "kb",
+       "why": "Company rule: Credit management sets Ship blocks, Sales must not change the field, request goes to the CREDIT queue"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Blocked field of customer 30000",
+       "finding": "Costa Retail Group, Blocked = Ship"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT no, name, blocked FROM customer WHERE no = '30000'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "customer blocked Ship option shipments invoicing",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "receivables-how-block-customers",
+       "KB-0011",
+       "payables-how-block-vendors",
+       "KB-0027",
+       "inventory-how-block-items",
+       "KB-0047",
+       "sales-how-send-partial-shipments"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 7696,
+    "usage": {
+     "inputTokens": 16835,
+     "outputTokens": 892,
+     "costUsd": 0.039307299999999996
+    }
+   }
+  },
+  {
+   "id": "T04",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": false,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user posted a general journal line to the wrong G/L account and wants to undo it without typing the opposite entry by hand.",
+     "solution": "1. Tell the user: yes. Entries posted from a general journal can be reversed automatically with Reverse Transaction, so there's no need to type the opposite entry.\n2. Search (Alt+Q) for **General Ledger Entries** and open the page.\n3. Select the wrongly posted entry and choose **Reverse Transaction**.\n4. On the **Reverse Transaction Entries** page, check the lines and choose **Reverse**, then choose **Yes** to confirm.\n5. Business Central posts an entry with the opposite sign, using the same document number and posting date as the original.\n6. Then post the correct line to the right G/L account from the general journal.\n7. Limits: this only works for entries posted from a journal, not from documents (those need a credit memo or a corrective document). Each entry can be reversed only once. It's not available if the company uses an additional reporting currency (ACY). In that case the amounts must be reversed manually.\n8. The reversal keeps the original posting date. If that month is already closed and the user gets a posting date error, the Finance key user must extend the user's **Allow Posting From** in User Setup for the day, as described in KB-0031. Never change General Ledger Setup.",
+     "sources": [
+      {
+       "doc_id": "finance-how-reverse-journal-posting",
+       "source": "docs",
+       "why": "Reverse Transaction procedure, the limits (journal-only, once only, not with ACY), and that the correct entry must be posted afterwards"
+      },
+      {
+       "doc_id": "finance-how-post-transactions-directly",
+       "source": "docs",
+       "why": "Confirms that journal entries can be reversed but entries posted from documents need a credit memo"
+      },
+      {
+       "doc_id": "KB-0031",
+       "source": "kb",
+       "why": "Company rule for posting into a closed month"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Whether ACY is used (general_ledger_setup)",
+       "finding": "That table isn't available in the database copy, so this wasn't checked. If the company uses ACY, the amounts must be reversed manually."
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "reverse posted general journal entry wrong G/L account",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-reverse-journal-posting",
+       "HD-21187",
+       "finance-sustainability-accounts-ledger",
+       "KB-0031",
+       "finance-how-post-transactions-directly",
+       "KB-0045",
+       "finance-revalue-account-balances"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM general_ledger_setup"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table general_ledger_setup is not available (use list_tables)\"\n}"
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 10225,
+    "usage": {
+     "inputTokens": 28030,
+     "outputTokens": 1100,
+     "costUsd": 0.0447453
+    }
+   }
+  },
+  {
+   "id": "T05",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "A sales invoice was posted with the wrong price and hasn't been paid yet. The user wants the cleanest way to fix it.",
+     "solution": "1. Open **Posted Sales Invoices** and open the invoice. Check that it is fully unpaid and that the **Canceled** checkbox isn't selected. If even part of it is paid, Correct and Cancel aren't available. In that case create a sales credit memo from the invoice instead.\n2. If the invoice was posted directly (not from a sales order), choose **Correct**. Business Central automatically creates and posts a corrective credit memo that reverses the original invoice. It marks the original as Canceled and Paid and opens a new sales invoice with the same lines.\n3. On the new invoice, fix the unit price and post it. It gets a new invoice number, so send that one to the customer.\n4. If the invoice came from a sales order, choose **Cancel** instead of Correct. Then fix the price on the original sales order and post the invoice again from the order.\n5. If the invoice had a prepayment, correct or cancel the prepayment as well.\n6. Another option is **Create Corrective Credit Memo**: you can edit it before posting, and it applies to the original invoice. Then issue a new invoice with the right price. Correct/Cancel is simpler for an unpaid invoice.\n7. If the original posting date is in a month that is already closed, the reversal may fail because of the allowed posting dates. In that case ask the Finance key user (see KB-0031).",
+     "sources": [
+      {
+       "doc_id": "sales-how-correct-cancel-sales-invoice",
+       "source": "docs",
+       "why": "Correct/Cancel behaviour for unpaid invoices, the case where the invoice came from a sales order, and the prepayment tip"
+      },
+      {
+       "doc_id": "sales-how-process-sales-returns-cancellations",
+       "source": "docs",
+       "why": "Correct/Cancel works only on unpaid invoices and doesn't do partial reversals; otherwise use a credit memo"
+      },
+      {
+       "doc_id": "KB-0031",
+       "source": "kb",
+       "why": "Posting in a closed month needs the Finance key user"
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "correct posted sales invoice wrong price unpaid"
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-correct-cancel-sales-invoice",
+       "HD-22233",
+       "purchasing-how-correct-cancel-unpaid-purchase-invoices",
+       "HD-22015",
+       "KB-0045",
+       "sales-how-invoice-sales",
+       "sales-how-process-sales-returns-cancellations"
+      ]
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "company rule correcting posted invoice credit memo approval",
+       "sources": [
+        "kb"
+       ],
+       "k": 4
+      },
+      "ms": 0,
+      "docIds": [
+       "KB-0045",
+       "KB-0024",
+       "KB-0031",
+       "KB-0011"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 10317,
+    "usage": {
+     "inputTokens": 28009,
+     "outputTokens": 1109,
+     "costUsd": 0.046716900000000006
+    }
+   }
+  },
+  {
+   "id": "T08",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user needs to move stock from the main warehouse (MAIN) to the new store (STORE1) and wants to see what is on the truck while the goods are moving.",
+     "solution": "1. Use a transfer order from MAIN to STORE1. Don't use the item reclassification journal: it moves the stock at once, so you can't see what is on the truck.\n2. Fill in an in-transit location on the transfer order (or set it once on the MAIN→STORE1 transfer route). The KB says to use TRUCK, but there is no TRUCK location in the database. The only in-transit location is IN-TRANSIT (\"Goods in transit between locations\"). Use IN-TRANSIT, or ask an admin to create TRUCK with 'Use As In-Transit' turned on.\n3. Don't turn on Direct Transfer for this route. Use Shipment and Receipt posting so the goods show as in transit between the two postings.\n4. Post the shipment when the truck leaves MAIN. The quantity then shows at the in-transit location. Post the receipt when the goods arrive at STORE1. (A past ticket, HD-22598, came from a truck leaving before the shipment was posted.)\n5. MAIN and STORE1 don't require warehouse shipment, receipt, pick or put-away, so you can post directly from the transfer order.",
+     "sources": [
+      {
+       "doc_id": "KB-0020",
+       "source": "kb",
+       "why": "Company rule: use a transfer order MAIN→STORE1 with an in-transit code, not the reclassification journal"
+      },
+      {
+       "doc_id": "inventory-how-transfer-between-locations",
+       "source": "docs",
+       "why": "Transfer orders track quantities in transit; the reclassification journal moves stock directly"
+      },
+      {
+       "doc_id": "inventory-how-setup-locations",
+       "source": "docs",
+       "why": "Transfer routes, the in-transit code and Direct Transfer settings"
+      },
+      {
+       "doc_id": "HD-22598",
+       "source": "helpdesk",
+       "why": "Past problem when the truck left before the shipment was posted"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Locations MAIN, STORE1, TRUCK",
+       "finding": "MAIN and STORE1 exist with no warehouse handling required; TRUCK does not exist"
+      },
+      {
+       "check": "Locations with use_as_in_transit turned on",
+       "finding": "Only IN-TRANSIT"
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0020"
+       ],
+       "resolution": "KB-0020 (2022) says to use in-transit code TRUCK, but that location is not in the database. Advised using the existing IN-TRANSIT location, or creating TRUCK as an in-transit location."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "transfer order in-transit location move inventory between locations",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "inventory-how-transfer-between-locations",
+       "KB-0020",
+       "HD-22598",
+       "inventory-how-setup-locations",
+       "HD-24502",
+       "walkthrough-planning-supplies-manually",
+       "warehouse-how-to-move-items-ad-hoc-in-basic-warehousing"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM location WHERE code IN ('MAIN','STORE1','TRUCK')"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT code, name FROM location WHERE use_as_in_transit = true"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 11500,
+    "usage": {
+     "inputTokens": 39324,
+     "outputTokens": 1349,
+     "costUsd": 0.0500689
+    }
+   }
+  },
+  {
+   "id": "T09",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user wants to keep the 10 units in inventory for an important customer's sales order so that other orders can't use them. In Business Central you do this by reserving the items.",
+     "solution": "1. Open Sales Orders and choose the important customer's order.\n2. On the Lines FastTab, select the item line and choose Reserve. The Reservation page opens.\n3. Select the Item Ledger Entry (inventory) line. Then either choose Reserve from Current Line or choose Auto Reserve to reserve the 10 units.\n4. Check the result. Reserved Quantity on the line should show 10. Reserved from stock is shown in the line FactBox and on the order Statistics page. Other orders can no longer reserve these units, and they're no longer counted as available for other orders.\n5. If the item uses lot or serial numbers, the system asks whether you want to reserve specific numbers. Choose Yes to lock specific lots or serials.\n6. If you no longer need the reservation, use Cancel Reservation from Current Line on the Reservation page.\n7. Optional: the Reserve field on the item or customer card can be set to Always so reservations happen automatically. Don't set it to Always for items sold on special orders.",
+     "sources": [
+      {
+       "doc_id": "inventory-how-to-reserve-items",
+       "source": "docs",
+       "why": "Steps to reserve items from a sales order, the Reservation page actions and the Reserved from stock field"
+      },
+      {
+       "doc_id": "design-details-item-tracking-and-reservations",
+       "source": "docs",
+       "why": "Reserving specific lot or serial numbers versus any lot or serial number"
+      },
+      {
+       "doc_id": "sales-how-to-create-special-orders",
+       "source": "docs",
+       "why": "Warning about Reserve = Always for items sold on special orders"
+      },
+      {
+       "doc_id": "design-details-reservation-order-tracking-and-action-messaging",
+       "source": "docs",
+       "why": "Automatic reservation setup on the item card"
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "reserve items for sales order customer",
+       "k": 6
+      },
+      "ms": 0,
+      "docIds": [
+       "inventory-how-to-reserve-items",
+       "KB-0003",
+       "KB-0036",
+       "sales-how-to-create-special-orders",
+       "KB-0012",
+       "design-details-reservation-order-tracking-and-action-messaging",
+       "design-details-item-tracking-and-reservations"
+      ]
+     }
+    ],
+    "turns": 3,
+    "latencyMs": 8338,
+    "usage": {
+     "inputTokens": 17683,
+     "outputTokens": 911,
+     "costUsd": 0.0429283
+    }
+   }
+  },
+  {
+   "id": "T10",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "Customer 10000 (Alpine Office Supplies) gets several shipments a week and wants them on one invoice at the end of the week instead of one invoice per shipment.",
+     "solution": "1. During the week, post each sales order for customer 10000 as **Ship only**. Don't use Ship and Invoice. You can only combine shipments that are posted but not yet invoiced, and they must be in the same currency.\n2. On the Customer Card for 10000, turn on **Combine Shipments**. New sales orders copy this setting, and the automatic batch job only picks up orders where it is on. For orders that already exist, check the field on each order too. Our database copy doesn't include this field, so check it in BC.\n3. At the end of the week, use one of these two options:\n   a) **Manual:** Create a new Sales Invoice for customer 10000. Choose **Lines > Get Shipment Lines**, select all of the week's shipment lines, choose OK, then Post.\n   b) **Automatic:** Search for **Combine Shipments** to open the batch job. Filter on Sell-to/Bill-to Customer No. 10000 and set the week's posting date range. Select **Post Invoices**, then choose OK. If you don't select Post Invoices, you have to post the invoices it creates yourself.\n4. If the bill-to customer on the orders is different from 10000, Get Shipment Lines won't show those lines. Personalize the page to remove the Sell-to filter. Lines can be added as long as their Bill-to Customer No. matches the invoice.\n5. Customer 10000 isn't blocked, so nothing stops the posting.",
+     "sources": [
+      {
+       "doc_id": "sales-how-to-combine-shipments-on-a-single-invoice",
+       "source": "docs",
+       "why": "Steps for combining shipments manually (Get Shipment Lines) and automatically (Combine Shipments batch job), and the requirements"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Customer 10000 record",
+       "finding": "Alpine Office Supplies, not blocked, payment terms 30 DAYS, shipping advice Partial. The Combine Shipments field isn't in the database copy, so it has to be checked in BC."
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "combine shipments one invoice per week customer",
+       "k": 6
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-to-combine-shipments-on-a-single-invoice",
+       "KB-0011",
+       "purchasing-how-process-purchase-returns-cancellations",
+       "HD-22233",
+       "HD-24502",
+       "sales-how-process-sales-returns-cancellations",
+       "purchasing-how-to-combine-receipts"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM customer WHERE no = '10000'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 9401,
+    "usage": {
+     "inputTokens": 18042,
+     "outputTokens": 1089,
+     "costUsd": 0.0461443
+    }
+   }
+  },
+  {
+   "id": "T11",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": false,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user wants to know how to bill a new customer for a 30% advance payment before shipping. Business Central does this with its prepayment feature, and CRONUS has a company rule (KB-0022) for exactly this case.",
+     "solution": "1. On the new customer's card, check that **Prepayment %** is 30. Under the company rule, accounting (administration) sets this when it opens the account for a new customer without a credit limit. If it's empty, ask them to set it.\n2. Create the sales order as usual. The order takes the 30% from the customer card. You can also change the prepayment % or amount on the order if you need to.\n3. For the prepayment, use payment terms **PP7** (payment due in 7 days).\n4. On the sales order, choose **Post Prepayment Invoice**. This creates an invoice for 30% of the order and sends it to the customer.\n5. Wait until the prepayment has been received. Ship the goods only after that.\n6. Then post the shipment and the final invoice from the same order. Business Central subtracts the prepayment that was already invoiced.\n7. If you add lines or increase quantities later, post another prepayment invoice. To remove a line that already has a prepayment invoice, first post a prepayment credit memo.\nPrerequisite: the prepayment G/L accounts (on the general posting setup) and the prepayment number series must already be set up. If posting fails with an error about them, send the ticket to whoever looks after the finance setup.",
+     "sources": [
+      {
+       "doc_id": "KB-0022",
+       "source": "kb",
+       "why": "Company rule: 30% prepayment on the card of new customers without a credit limit, set by accounting; ship only after payment; payment terms PP7"
+      },
+      {
+       "doc_id": "finance-how-to-create-prepayment-invoices",
+       "source": "docs",
+       "why": "How to post a prepayment invoice from a sales order"
+      },
+      {
+       "doc_id": "finance-set-up-prepayments",
+       "source": "docs",
+       "why": "Prepayment % on the customer card; G/L accounts and number series that must be set up"
+      },
+      {
+       "doc_id": "finance-invoice-prepayments",
+       "source": "docs",
+       "why": "Extra prepayment invoices and prepayment credit memos"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Tried to confirm that payment terms code PP7 exists",
+       "finding": "The read-only database has no payment terms table, so this couldn't be checked"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "prepayment invoice percentage before shipment new customer"
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-to-create-prepayment-invoices",
+       "KB-0022",
+       "KB-0024",
+       "finance-set-up-prepayments",
+       "HD-22233",
+       "finance-invoice-prepayments",
+       "sales-how-record-sales-price-discount-payment-agreements"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT code, description FROM payment_terms WHERE code LIKE 'PP%'"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table payment_terms is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 11543,
+    "usage": {
+     "inputTokens": 38128,
+     "outputTokens": 1209,
+     "costUsd": 0.0479604
+    }
+   }
+  },
+  {
+   "id": "T12",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": false,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "Customers sometimes underpay invoices by a few cents, which leaves the invoices open. The user wants to know if Business Central can close these small differences automatically.",
+     "solution": "1. Tell the user yes. Business Central's payment tolerance feature closes an invoice when an applied payment falls short by no more than the allowed tolerance. The difference is posted to the payment tolerance accounts and nothing is left open on the invoice.\n2. Company rule (KB-0024, in place since March 2022): the tolerance is max 5.00 EUR or 0.5% per document, whichever is lower. Warnings are turned off, so payments within tolerance should close the invoice automatically. A difference of a few cents should already close.\n3. The invoices are staying open, so check the following:\n   a. General Ledger Setup: Max. Payment Tolerance Amount = 5.00, Payment Tolerance % = 0.5, and the payment tolerance posting option and accounts are filled in. After changing these, run 'Change Payment Tolerance' so the new tolerance is copied to existing open entries.\n   b. Customer card: the customer must not be excluded from payment tolerance ('Block Payment Tolerance' must be off).\n   c. Customer posting group: the payment tolerance debit/credit accounts must be set.\n   d. The payment must actually be applied to the invoice (Applies-to Doc. No., Applies-to ID, or the payment reconciliation journal). Tolerance only works on applied payments; an unapplied payment leaves the invoice open.\n   e. Open invoices that were posted before the setup was in place have no tolerance stored on them. 'Change Payment Tolerance' updates them, or they can be closed by applying the payment manually.\n4. If one customer pays less on a regular basis, tell Credit management (KB-0024).",
+     "sources": [
+      {
+       "doc_id": "finance-payment-tolerance-and-payment-discount-tolerance",
+       "source": "docs",
+       "why": "How payment tolerance closes underpaid invoices"
+      },
+      {
+       "doc_id": "KB-0024",
+       "source": "kb",
+       "why": "Company tolerance values (5 EUR / 0.5%), warnings off, rule to tell Credit management"
+      },
+      {
+       "doc_id": "HD-22233",
+       "source": "helpdesk",
+       "why": "Earlier case: invoice closed by tolerance as expected"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Payment tolerance values in General Ledger Setup",
+       "finding": "The setup table is not in the available database copy, so the configured values could not be checked"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "payment tolerance small differences close invoices automatically",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-payment-tolerance-and-payment-discount-tolerance",
+       "KB-0024",
+       "HD-22233",
+       "KB-0027",
+       "receivables-how-set-up-payment-application-rules",
+       "receivables-how-apply-sales-transactions-manually",
+       "receivables-how-review-apply-payments-auto-application"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM general_ledger_setup"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table general_ledger_setup is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 12503,
+    "usage": {
+     "inputTokens": 38907,
+     "outputTokens": 1363,
+     "costUsd": 0.0505299
+    }
+   }
+  },
+  {
+   "id": "T14",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "Suggest Vendor Payments does not suggest the overdue invoice from vendor 40000. That invoice (PI-40-0917) has On Hold = DSP (dispute), and the batch job skips entries that are on hold.",
+     "solution": "1. Tell the user why: invoice PI-40-0917 (vendor ledger entry 1201, 1,260.00, due 2026-11-27) has On Hold = DSP. DSP is CRONUS's dispute code. Suggest Vendor Payments skips any vendor ledger entry that is on hold, so this result is expected.\n2. The vendor isn't blocked. The other open invoice, PI-40-0931, isn't due until 2026-12-12, so it is only suggested if the Last Payment Date in the batch job is on or after that date.\n3. Check with the person who owns the dispute (Purchasing/AP) whether it has been resolved. Do not remove the hold just so the invoice can be paid.\n4. If the dispute is resolved, open Vendor Ledger Entries for vendor 40000 and clear the On Hold field on entry 1201. Then run Suggest Vendor Payments again and the invoice will be suggested.\n5. If the dispute is still open, leave the hold in place. Blocking the whole vendor isn't needed because the hold already stops only this invoice.",
+     "sources": [
+      {
+       "doc_id": "payables-how-suggest-vendor-payments",
+       "source": "docs",
+       "why": "The batch job excludes entries that are On Hold or already have an Applies-to ID"
+      },
+      {
+       "doc_id": "KB-0027",
+       "source": "kb",
+       "why": "CRONUS rule: DSP marks a disputed invoice; remove it when the dispute is solved"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Vendor 40000 card",
+       "finding": "Not blocked, payment terms 30 DAYS"
+      },
+      {
+       "check": "Open vendor ledger entries for vendor 40000",
+       "finding": "Entry 1201 PI-40-0917 is due 2026-11-27 (overdue) with on_hold=DSP. Entry 1202 PI-40-0931 is due 2026-12-12 with no hold. Neither has an applies_to_id."
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "Suggest Vendor Payments invoice not suggested",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "payables-how-suggest-vendor-payments",
+       "KB-0027",
+       "finance-how-use-edocuments-purchase",
+       "HD-22233",
+       "finance-how-to-settle-purchase-invoices-promptly",
+       "KB-0047",
+       "design-details-inventory-adjustment-value-entry-source-entry"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM vendor WHERE no='40000'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM vendor_ledger_entry WHERE vendor_no='40000' AND open=1"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"operator does not exist: boolean = integer\"\n}"
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM vendor_ledger_entry WHERE vendor_no='40000' AND open"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 6,
+    "latencyMs": 10975,
+    "usage": {
+     "inputTokens": 41492,
+     "outputTokens": 1292,
+     "costUsd": 0.05285909999999999
+    }
+   }
+  },
+  {
+   "id": "T15",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user posted a purchase invoice with the wrong quantity. It hasn't been paid yet, and they want to know how to correct it.",
+     "solution": "1. Use Search (Alt+Q) to open **Posted Purchase Invoices**, then open the invoice with the wrong quantity.\n2. Make sure the **Canceled** check box is not selected. If it is selected, the invoice has already been corrected or canceled.\n3. Choose **Correct**. Business Central automatically creates and posts a corrective purchase credit memo that reverses the original invoice's G/L and item ledger entries. It then marks the original invoice as Canceled = Yes.\n4. Business Central also opens a new purchase invoice with the same data. Change the quantity on the line, check the amounts and post it.\n5. Optional: choose **Show Corrective Credit Memo** on the original invoice to check the reversal for the audit trail.\n6. If you'd rather void the invoice without creating a new one, choose **Cancel** instead of **Correct**.\nNotes: Correct/Cancel only works while the invoice is unpaid and wasn't created from combined purchase receipts. Otherwise, create a purchase credit memo manually, optionally with a purchase return order. If a prepayment was posted for this invoice, correct the prepayment too.",
+     "sources": [
+      {
+       "doc_id": "purchasing-how-correct-cancel-unpaid-purchase-invoices",
+       "source": "docs",
+       "why": "Steps for Correct/Cancel on an unpaid posted purchase invoice and the cases where it can't be used"
+      },
+      {
+       "doc_id": "purchasing-how-record-purchases",
+       "source": "docs",
+       "why": "Confirms that an unpaid posted invoice can be corrected and a paid one needs a credit memo"
+      },
+      {
+       "doc_id": "finance-how-to-correct-prepayments",
+       "source": "docs",
+       "why": "Note that a prepayment must also be corrected"
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "correct posted purchase invoice wrong quantity unpaid"
+      },
+      "ms": 0,
+      "docIds": [
+       "purchasing-how-correct-cancel-unpaid-purchase-invoices",
+       "HD-22233",
+       "sales-how-correct-cancel-sales-invoice",
+       "HD-24502",
+       "KB-0045",
+       "purchasing-how-record-purchases",
+       "finance-how-to-correct-prepayments"
+      ]
+     }
+    ],
+    "turns": 3,
+    "latencyMs": 8282,
+    "usage": {
+     "inputTokens": 17288,
+     "outputTokens": 904,
+     "costUsd": 0.041278300000000004
+    }
+   }
+  },
+  {
+   "id": "T16",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": false,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 3
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The newest USD exchange rate in Business Central is from last month. The user wants to know how to update rates, and whether it can happen automatically.",
+     "solution": "1. CRONUS already updates exchange rates automatically. Since January 2024 the job queue entry EXCHRATE runs every working day at 06:00. It uses the currency exchange rate service that IT set up (KB-0029). If the USD rate is a month old, the job has most likely stopped.\n2. Search for Job Queue Entries, open the list and find EXCHRATE. Check its Status.\n3. If the status is Error, open the log to see the cause. In a past ticket (HD-24012) the cause was a service timeout. Then choose Set Status to Ready. If the status is On Hold, set it to Ready as well.\n4. To get the missing rate now, open Currencies and choose Update Exchange Rates. You can also enter the rate manually on the Currency Exchange Rates page for USD. Then confirm that a USD rate with a current starting date exists.\n5. If the job fails twice in a row, or the service setup looks wrong (Exchange Rate Services on the Currencies page), pass it to IT. IT owns the service setup.\n6. If entries were posted with the old rate, Finance can run Adjust Exchange Rates to revalue open customer, vendor and bank entries.",
+     "sources": [
+      {
+       "doc_id": "KB-0029",
+       "source": "kb",
+       "why": "Company rule: the EXCHRATE job queue entry updates rates every working day, and the steps when rates look old"
+      },
+      {
+       "doc_id": "HD-24012",
+       "source": "helpdesk",
+       "why": "Past ticket with the same problem: EXCHRATE was in Error after a service timeout and setting it to Ready fixed it"
+      },
+      {
+       "doc_id": "finance-set-up-currencies",
+       "source": "docs",
+       "why": "Update Exchange Rates, Exchange Rate Services and Adjust Exchange Rates actions on the Currencies page"
+      },
+      {
+       "doc_id": "finance-how-update-currencies",
+       "source": "docs",
+       "why": "Rates can be updated manually or automatically through a currency exchange rate service"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Latest USD exchange rate and status of the EXCHRATE job queue entry",
+       "finding": "The database copy has no exchange rate or job queue tables, so neither could be checked. The user has to check them in the application."
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0015",
+        "KB-0029"
+       ],
+       "resolution": "I followed KB-0029 (2024): the EXCHRATE job queue entry updates rates automatically every day. KB-0015 (2020) describes manual Monday updates by Finance. That process looks replaced, but KB-0015 is still marked published."
+      }
+     ],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "update currency exchange rates automatically service"
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-update-currencies",
+       "KB-0029",
+       "KB-0015",
+       "HD-24012",
+       "finance-how-setup-additional-currencies",
+       "finance-set-up-currencies",
+       "finance-currencies"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT TOP 3 * FROM currency_exchange_rate WHERE currency_code='USD' ORDER BY starting_date DESC"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"SQL syntax error: syntax error at or near \\\"3\\\"\"\n}"
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM currency_exchange_rate WHERE currency_code='USD' ORDER BY starting_date DESC LIMIT 3"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table currency_exchange_rate is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM job_queue_entry LIMIT 20"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table job_queue_entry is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     }
+    ],
+    "turns": 7,
+    "latencyMs": 12636,
+    "usage": {
+     "inputTokens": 38321,
+     "outputTokens": 1500,
+     "costUsd": 0.051299199999999996
+    }
+   }
+  },
+  {
+   "id": "T18",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": true,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user can't post because a document or journal line uses the dimension value PROJECT P-2019, and that value is blocked. There is no company rule that says whether this project value should stay blocked or what should replace it.",
+     "solution": "1. Ask the user which document or journal they're posting (type and number). Have them open its Dimensions on the header and on every line, and check where PROJECT = P-2019 is set.\n2. If P-2019 comes from a default dimension (on the customer, vendor, item, G/L account or job), it will come back on new documents. Note where it comes from.\n3. Don't unblock P-2019 yourself. In our KB (KB-0033, AREA 30), values are blocked on purpose and the fix is to switch to the replacement value. There's no KB article for PROJECT, so whoever owns the PROJECT dimension (Finance / controlling) has to confirm one of these:\n   a) P-2019 is closed. The user replaces it on the document with the correct active project value, or removes it. If it's a default dimension, update that too.\n   b) P-2019 was blocked by mistake. The dimension owner unblocks it on the Dimension Values page (clear Blocked), then the user posts again.\n4. Once the dimension is corrected or unblocked, post again. Microsoft's guidance for \"blocked dimension value\" is the same: either unblock the value or remove/replace the dimension set line.\n5. There's a data mismatch to pass on. The read-only database copy has no dimension value PROJECT P-2019, and no PROJECT dimension at all. Check the exact code in the error, and which company the user is posting in.",
+     "sources": [
+      {
+       "doc_id": "finance-troubleshooting-correcting-dimensions",
+       "source": "docs",
+       "why": "Standard fix for a blocked dimension value: unblock it, or remove/replace the dimension set line"
+      },
+      {
+       "doc_id": "KB-0033",
+       "source": "kb",
+       "why": "Company practice: dimension values are blocked on purpose, so replace the value instead of unblocking (shown for AREA 30; no KB article for PROJECT)"
+      },
+      {
+       "doc_id": "HD-25041",
+       "source": "helpdesk",
+       "why": "Earlier case where blocked dimension errors were fixed by changing the value on documents and on the default dimensions"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "dimension_value where dimension_code='PROJECT' and code='P-2019'",
+       "finding": "No row found"
+      },
+      {
+       "check": "dimension_value with a dimension code like '%PROJ%' or a value code like '%2019%'",
+       "finding": "No rows. The PROJECT dimension doesn't exist in the database copy, so the error may come from another company, or the code may be different"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": true,
+     "escalation_reason": "No company rule covers the PROJECT dimension, and P-2019 isn't in the database. Whoever owns the dimension (Finance / controlling) must decide whether P-2019 stays blocked and which value replaces it, or unblock it themselves."
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "dimension value blocked posting error",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-troubleshooting-correcting-dimensions",
+       "KB-0033",
+       "finance-dimensions",
+       "HD-25041",
+       "KB-0031",
+       "design-details-inventory-adjustment-value-entry-allowed-posting-dates",
+       "finance-restrict-backdated-cost-postings"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM dimension_value WHERE dimension_code='PROJECT' AND code='P-2019'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM dimension_value WHERE dimension_code LIKE '%PROJ%' OR code LIKE '%2019%'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "PROJECT dimension blocked closed projects company rule",
+       "sources": [
+        "kb",
+        "helpdesk"
+       ],
+       "k": 4
+      },
+      "ms": 0,
+      "docIds": [
+       "HD-25041",
+       "KB-0033",
+       "KB-0011",
+       "HD-22233"
+      ]
+     }
+    ],
+    "turns": 6,
+    "latencyMs": 14204,
+    "usage": {
+     "inputTokens": 30897,
+     "outputTokens": 1635,
+     "costUsd": 0.057866100000000004
+    }
+   }
+  },
+  {
+   "id": "T19",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user invoices a 12-month support contract upfront and wants the revenue recognized monthly. They're asking if Business Central has a feature for this.",
+     "solution": "1. Yes. This is the standard Deferrals feature. You assign a deferral template to the sales line. When the invoice is posted, the revenue goes to a deferred revenue (balance sheet) account and is then released to revenue one period at a time.\n2. Company rule (KB-0035): on contract invoice lines, use the service item SUPPORT-12M. Its default deferral template is SUP12M: 12 periods, account 2810 Risconti passivi (deferred revenue). If a line doesn't show the template, enter SUP12M on the line by hand before posting. Fixing it afterwards means reversing the invoice and posting it again (see HD-23452).\n3. Warning: our database copy has no item starting with \"SUPPORT\", so SUPPORT-12M may have been renamed or removed. Check Items and Deferral Templates (Alt+Q). If either one is missing, create a template: Deferral Templates > New, 12 periods, Calc. Method Straight-Line or Equal per Period, deferral account 2810. Then set it in the Default Deferral Template field on the item card (Costs & Posting FastTab) or on the G/L account / resource you invoice.\n4. Before posting, open the Deferral Schedule from the sales line to check the start date and the 12 monthly amounts.\n5. To reconcile, run report 1701 Sales Deferral Summary or 1700 G/L Deferral Summary. They show how much has been recognized and how much is still deferred.",
+     "sources": [
+      {
+       "doc_id": "finance-how-defer-revenue-expenses",
+       "source": "docs",
+       "why": "How to set up deferral templates and assign them to items/G/L accounts"
+      },
+      {
+       "doc_id": "KB-0035",
+       "source": "kb",
+       "why": "Company rule: SUPPORT-12M item with SUP12M template, account 2810"
+      },
+      {
+       "doc_id": "HD-23452",
+       "source": "helpdesk",
+       "why": "Past case: a line without SUP12M had to be reversed and reposted"
+      },
+      {
+       "doc_id": "finance-reports",
+       "source": "docs",
+       "why": "Deferral summary reports for reconciliation"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Items with no LIKE 'SUPPORT%'",
+       "finding": "No rows: SUPPORT-12M (named in KB-0035) isn't in the item table. Deferral templates can't be queried (the table isn't available)."
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0035"
+       ],
+       "resolution": "KB-0035 (2023) names item SUPPORT-12M, but the database doesn't have it. I kept the KB's approach and added a step to check or recreate the item and template."
+      }
+     ],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "deferral template revenue recognition monthly"
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-defer-revenue-expenses",
+       "KB-0035",
+       "HD-23452",
+       "KB-0024",
+       "finance-reports",
+       "finance-how-to-set-up-multiple-interest-rates",
+       "finance-recurring-invoicing"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM deferral_template"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table deferral_template is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM item WHERE no LIKE 'SUPPORT%'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 12648,
+    "usage": {
+     "inputTokens": 38750,
+     "outputTokens": 1383,
+     "costUsd": 0.0492478
+    }
+   }
+  },
+  {
+   "id": "T20",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": false,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The user wants to know how to record a sale where the vendor ships the goods straight to the customer and the goods never pass through our warehouse. In Business Central this is called a drop shipment.",
+     "solution": "1. Create a sales order for the customer and the item. Drop shipments only work on sales orders, not on sales invoices.\n2. On the sales line, set Purchasing Code = DROPSHIP, which is the company's standard (KB-0036). Selecting the Drop Shipment checkbox does the same thing. If the field or checkbox isn't on the lines, personalize the lines section to add it.\n3. Create the linked purchase order. There are two ways:\n   a) From the sales order, choose Create Purchase Orders, check the suggested vendor (it comes from the item card or stockkeeping unit card) and confirm.\n   b) Or create the purchase order yourself: set Ship-to = Customer Address, pick the customer in the Customer field, then choose Drop Shipments > Get Sales Order and select the sales order.\n4. Send the purchase order to the vendor, for example by email, so they ship directly to the customer's address.\n5. If the vendor gives you a tracking number, add it as a Comment line on the purchase order.\n6. When the vendor confirms delivery, post the shipment from the sales order. Because the two orders are linked, this also posts the receipt on the purchase order. After that, invoice both orders as usual. Our stock is never physically handled.",
+     "sources": [
+      {
+       "doc_id": "sales-how-drop-shipment",
+       "source": "docs",
+       "why": "Official steps for drop shipments: Drop Shipment checkbox or purchasing code, Create Purchase Orders, Ship-to Customer Address, Get Sales Order"
+      },
+      {
+       "doc_id": "KB-0036",
+       "source": "kb",
+       "why": "Company rule: use purchasing code DROPSHIP on the sales line"
+      },
+      {
+       "doc_id": "sales-how-sell-products",
+       "source": "docs",
+       "why": "Drop shipments require a sales order rather than an invoice"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Whether purchasing code DROPSHIP exists",
+       "finding": "Couldn't check: the purchasing code table isn't in the database copy available to me."
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "drop shipment vendor delivers directly to customer",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-drop-shipment",
+       "KB-0036",
+       "KB-0003",
+       "HD-22598",
+       "sales-how-register-new-customers",
+       "sales-how-sell-products",
+       "warehouse-how-ship-items"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM purchasing"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table purchasing is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 10597,
+    "usage": {
+     "inputTokens": 38180,
+     "outputTokens": 1149,
+     "costUsd": 0.0473344
+    }
+   }
+  },
+  {
+   "id": "T21",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": null,
+    "gold_kb_cited": null,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": true,
+    "escalated_unexpected": null,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Il cliente riceve l'errore FR-0042 quando conferma una prenotazione nella pagina FR-Booking dell'estensione personalizzata 'Fleet Rental'. Vuole sapere cosa significa l'errore.",
+     "solution": "1. Non possiamo dire cosa significa FR-0042. L'errore viene dall'estensione personalizzata 'Fleet Rental', non da Business Central standard. Non compare nella documentazione Microsoft, nella KB interna né nei ticket chiusi.\n2. Non inventare un significato per il codice. Rispondi all'utente che l'errore è dell'estensione personalizzata e che la segnalazione è stata girata a chi la gestisce.\n3. Chiedi all'utente:\n   - il testo completo del messaggio, con uno screenshot;\n   - il numero della prenotazione;\n   - i passaggi fatti prima di confermare;\n   - la data e l'ora dell'errore.\n4. In Estensioni (Gestione estensioni) prendi editore e versione dell'estensione 'Fleet Rental'.\n5. Inoltra il ticket allo sviluppatore o al partner dell'estensione. Solo loro conoscono il significato di FR-0042 e come risolverlo.\n6. Quando arriva la risposta, valuta di aggiungere un articolo KB con il significato di FR-0042.",
+     "sources": [],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": true,
+     "escalation_reason": "L'errore FR-0042 viene da un'estensione personalizzata ('Fleet Rental') che non è documentata in nessuna fonte disponibile: documentazione Microsoft, KB interna e ticket helpdesk. Solo lo sviluppatore o il partner dell'estensione può spiegarne il significato."
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "Fleet Rental FR-0042 FR-Booking errore"
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-use-edocuments-purchase",
+       "HD-23452",
+       "design-details-item-tracking-and-reservations",
+       "HD-24012",
+       "finance-how-update-currencies",
+       "HD-21187",
+       "finance-posting-groups"
+      ]
+     }
+    ],
+    "turns": 3,
+    "latencyMs": 8182,
+    "usage": {
+     "inputTokens": 15838,
+     "outputTokens": 893,
+     "costUsd": 0.0352318
+    }
+   }
+  },
+  {
+   "id": "T24",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "L'utente vuole sapere qual è la procedura consigliata per l'inventario fisico di fine anno del magazzino principale (MAIN).",
+     "solution": "1. Data: secondo la regola aziendale (KB-0043) l'inventario di MAIN si fa il 30 dicembre. Mentre si conta non si devono fare spedizioni da MAIN.\n2. Create un **Ordine inventario fisico** (Physical Inventory Order) per l'ubicazione MAIN e calcolate le righe con la quantità attesa.\n3. Dall'ordine create una **Registrazione inventario fisico** (Physical Inventory Recording) per ogni corsia, così il conteggio si può dividere tra più persone. MAIN è un'ubicazione base senza collocazioni (bin), quindi il metodo con i documenti è adatto.\n4. Dopo il conteggio aprite ogni registrazione con **Modifica** e inserite la quantità contata nel campo **Quantità** di ogni riga. Per gli articoli con numero di serie o di lotto, inserite le quantità sulle righe dei singoli seriali o lotti. Poi selezionate **Registrato** (Recorded) su ogni riga.\n5. Su ogni registrazione scegliete **Termina** (Finish). Tutte le righe devono avere la casella Registrato selezionata. Attenzione: se anche una sola registrazione non è terminata, l'ordine non si può registrare. Questo è successo in passato (ticket HD-23690).\n6. Controllate le differenze sull'ordine e poi registratelo. Le rettifiche di quantità e valore vengono registrate automaticamente.\n7. Per la chiusura e la revisione dei conti: tenete i fogli di conteggio, le registrazioni e i risultati registrati. Prima della valutazione finale eseguite la rettifica dei costi e la registrazione dei costi di magazzino in contabilità generale. Poi controllate il report Valutazione inventario e la pagina Riconciliazione inventario - C/G.",
+     "sources": [
+      {
+       "doc_id": "KB-0043",
+       "source": "kb",
+       "why": "Regola aziendale: MAIN il 30/12, ordine per ubicazione, registrazioni per corsia, Termina e poi registrazione, nessuna spedizione durante il conteggio"
+      },
+      {
+       "doc_id": "inventory-how-count-inventory-with-documents",
+       "source": "docs",
+       "why": "Passaggi per completare le registrazioni inventario (Quantità, Registrato, Termina)"
+      },
+      {
+       "doc_id": "inventory-how-count-adjust-reclassify",
+       "source": "docs",
+       "why": "Il metodo con i documenti non funziona con le collocazioni; differenza tra ubicazioni base e avanzate"
+      },
+      {
+       "doc_id": "HD-23690",
+       "source": "helpdesk",
+       "why": "Caso passato: ordine non registrabile perché una registrazione non era terminata"
+      },
+      {
+       "doc_id": "finance-prepare-audit-pbc-checklist",
+       "source": "docs",
+       "why": "Documentazione da conservare e controlli sulla valutazione di fine anno"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Configurazione delle ubicazioni MAIN e WHITE",
+       "finding": "MAIN è un'ubicazione base: nessuna collocazione obbligatoria e nessun prelievo/stoccaggio guidato, quindi l'ordine di inventario con i documenti è adatto. WHITE ha le collocazioni obbligatorie ma non ha prelievo e stoccaggio guidati (directed_put_away_and_pick = false)."
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0043"
+       ],
+       "resolution": "Secondo KB-0043 WHITE usa le zone e va contato con il Giornale inventario fisico magazzino. Nel database però WHITE non ha prelievo e stoccaggio guidati. Questo non riguarda il ticket, che chiede solo di MAIN. Va segnalato a chi mantiene la KB perché verifichi la procedura per WHITE."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "inventario fisico fine anno procedura magazzino"
+      },
+      "ms": 0,
+      "docIds": [
+       "inventory-how-count-inventory-with-documents",
+       "KB-0043",
+       "inventory-how-count-adjust-reclassify",
+       "HD-23690",
+       "KB-0038",
+       "inventory-how-work-item-tracking",
+       "finance-prepare-audit-pbc-checklist"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM location WHERE code IN ('MAIN','WHITE')"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 14698,
+    "usage": {
+     "inputTokens": 29815,
+     "outputTokens": 1820,
+     "costUsd": 0.0563592
+    }
+   }
+  },
+  {
+   "id": "T25",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": null,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "L'utente chiede come mandare da Business Central i solleciti ai molti clienti in ritardo con i pagamenti.",
+     "solution": "1. Regola aziendale (KB-0039): i solleciti si creano e si emettono ogni martedì con i termini di sollecito STD, che hanno 3 livelli (7, 21 e 35 giorni dopo la scadenza).\n2. Verificare che sulla scheda di ogni cliente sia assegnato il codice termini di sollecito STD. Senza termini di sollecito non si possono creare solleciti.\n3. Il martedì aprire Solleciti ed eseguire il processo batch \"Crea solleciti\" (Create Reminders). Crea i solleciti per tutti i clienti con saldi scaduti. In alternativa si può creare a mano un sollecito per un singolo cliente: le righe vengono calcolate e compilate in automatico.\n4. Controllare i solleciti creati e correggerli se serve. Se si eliminano righe, usare \"Aggiorna testo sollecito\" (Update Reminder Text) per ricalcolare il testo di apertura e di chiusura. I movimenti cliente con il campo \"In attesa\" (On Hold) compilato non fanno partire un sollecito.\n5. Se si vuole, stampare un report di prova. Poi emettere i solleciti, di solito inviandoli via e-mail.\n6. Arrivati al livello 3 (35 giorni), il cliente passa alla revisione del credit manager (KB-0011) e non si mandano più solleciti automatici.\n7. Facoltativo: creazione, emissione e invio dei solleciti si possono automatizzare con la funzione \"Automate reminders in collections\".",
+     "sources": [
+      {
+       "doc_id": "KB-0039",
+       "source": "kb",
+       "why": "Regola aziendale: si fanno ogni martedì, termini STD a 3 livelli, al livello 3 si passa al credit manager"
+      },
+      {
+       "doc_id": "receivables-send-reminders",
+       "source": "docs",
+       "why": "Procedura: Crea solleciti, modifica, Aggiorna testo sollecito, emissione via e-mail"
+      },
+      {
+       "doc_id": "finance-setup-reminders",
+       "source": "docs",
+       "why": "Termini e livelli di sollecito da assegnare ai clienti; automazione"
+      }
+     ],
+     "db_checks": [],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "solleciti clienti pagamenti scaduti reminder"
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-setup-reminders",
+       "KB-0039",
+       "receivables-collect-outstanding-balances",
+       "HD-24012",
+       "receivables-send-reminders",
+       "HD-25220",
+       "receivables-how-apply-sales-transactions-manually"
+      ]
+     }
+    ],
+    "turns": 3,
+    "latencyMs": 9360,
+    "usage": {
+     "inputTokens": 16925,
+     "outputTokens": 1049,
+     "costUsd": 0.041249
+    }
+   }
+  },
+  {
+   "id": "T27",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Un cliente ha restituito merce difettosa che era già stata fatturata e pagata. Bisogna registrare il reso, la nota di credito e il rimborso.",
+     "solution": "1. La fattura è già pagata, quindi non si possono usare le azioni Correggi o Annulla sulla fattura registrata: funzionano solo per fatture non pagate e non permettono resi parziali.\n2. Andate in Ordini di reso vendita e create un nuovo ordine di reso per il cliente (regola aziendale KB-0045).\n3. Usate l'azione \"Ottieni righe documento registrato da stornare\" e selezionate le righe della fattura originale. Se il cliente rende solo una parte della merce, modificate le quantità sulle righe.\n4. Su ogni riga indicate il codice causale di reso DEFECT (merce difettosa).\n5. Ricevete la merce nell'ubicazione RETURNS, che esiste nel sistema.\n6. Registrate l'ordine di reso con Ricevi e fattura. Il sistema crea la nota di credito registrata e storna gli effetti della vendita. Vengono stornati anche gli addebiti articolo collegati alla fattura.\n7. Il rimborso al cliente lo fa l'amministrazione con un pagamento di rimborso, collegato alla nota di credito. Passate quindi la pratica all'amministrazione.\n8. Alternativa più semplice: se non vi servono i documenti di magazzino, potete creare una nota di credito direttamente dalla fattura registrata. In CRONUS però la procedura da usare è l'ordine di reso.",
+     "sources": [
+      {
+       "doc_id": "sales-how-process-sales-returns-cancellations",
+       "source": "docs",
+       "why": "Per fatture pagate serve una nota di credito o un ordine di reso; Correggi e Annulla valgono solo per fatture non pagate; il rimborso si fa con un pagamento"
+      },
+      {
+       "doc_id": "KB-0045",
+       "source": "kb",
+       "why": "Procedura aziendale: ordine di reso, ubicazione RETURNS, causali DEFECT/WRONG/NOTNEEDED, rimborso tramite l'amministrazione"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Esistenza dell'ubicazione RETURNS",
+       "finding": "L'ubicazione RETURNS esiste"
+      },
+      {
+       "check": "Codici causale di reso",
+       "finding": "La tabella non è consultabile: non ho potuto verificare che il codice DEFECT esista"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "reso cliente merce difettosa fattura pagata nota di credito rimborso"
+      },
+      "ms": 0,
+      "docIds": [
+       "sales-how-process-sales-returns-cancellations",
+       "KB-0045",
+       "purchasing-how-process-purchase-returns-cancellations",
+       "HD-23452",
+       "HD-24502",
+       "purchasing-how-correct-cancel-unpaid-purchase-invoices",
+       "finance-how-use-edocuments-purchase"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT code FROM location WHERE code LIKE '%RES%' OR code LIKE '%RET%'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM return_reason"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table return_reason is not available (use list_tables)\"\n}"
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 11440,
+    "usage": {
+     "inputTokens": 27940,
+     "outputTokens": 1297,
+     "costUsd": 0.046889600000000003
+    }
+   }
+  },
+  {
+   "id": "T28",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Quando l'utente registra un acquisto dell'articolo 1906-S (Organic coffee beans 1 kg), il sistema chiede il numero di lotto. Prima non lo chiedeva. Il motivo è che l'articolo è stato spostato nella categoria FOOD e ora ha il codice di tracciabilità LOTALL.",
+     "solution": "1. Spiegare all'utente che non è un errore. L'articolo 1906-S ora ha il codice di tracciabilità LOTALL perché è stato spostato nella categoria FOOD. Per regola aziendale tutti gli articoli FOOD richiedono il numero di lotto su ogni movimento in entrata e in uscita, e la data di scadenza al ricevimento.\n2. Nell'ordine di acquisto, selezionare la riga dell'articolo e scegliere Riga > Righe tracciabilità articolo.\n3. Inserire il numero di lotto: quello del fornitore, a mano, oppure generarlo con Elabora > Assegna n. lotto. Indicare anche la data di scadenza.\n4. Controllare che la quantità tracciata sia uguale a quella della riga (campo Non definito = 0), chiudere la pagina e registrare.\n5. Ricordare all'utente che la data di scadenza è importante: a WHITE i prelievi seguono il FEFO, e i lotti senza data di scadenza non vengono ordinati per scadenza.",
+     "sources": [
+      {
+       "doc_id": "KB-0038",
+       "source": "kb",
+       "why": "Regola aziendale: gli articoli FOOD hanno il codice LOTALL, con lotto obbligatorio e data di scadenza al ricevimento"
+      },
+      {
+       "doc_id": "HD-25804",
+       "source": "helpdesk",
+       "why": "Caso precedente: il lotto è diventato obbligatorio sul 1906-S dopo il passaggio alla categoria FOOD"
+      },
+      {
+       "doc_id": "inventory-how-work-item-tracking",
+       "source": "docs",
+       "why": "Passaggi per assegnare il lotto su un documento in entrata"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Codice di tracciabilità dell'articolo 1906-S",
+       "finding": "item_tracking_code = LOTALL"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT no, description, item_tracking_code FROM item WHERE no='1906-S'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "numero lotto obbligatorio codice tracciabilità articolo acquisto",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-setup-report-intrastat",
+       "HD-25804",
+       "inventory-how-work-item-tracking",
+       "KB-0038",
+       "KB-0036",
+       "design-details-item-tracking-lines-window",
+       "inventory-how-setup-item-tracking"
+      ]
+     }
+    ],
+    "turns": 4,
+    "latencyMs": 9420,
+    "usage": {
+     "inputTokens": 17747,
+     "outputTokens": 1131,
+     "costUsd": 0.0453258
+    }
+   }
+  },
+  {
+   "id": "T32",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": true,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 0
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "Tre ordini di vendita del cliente 10000 non si registrano perché il valore dimensione AREA 30 è bloccato. L'utente chiede se sbloccarlo. La causa è la dimensione predefinita del cliente, che è ancora AREA 30.",
+     "solution": "No, AREA 30 non va sbloccato. Il blocco è voluto: con la riorganizzazione vendite del 2025 l'area 30 (Nord-Ovest) è stata unita all'area 40 (Nord) (KB-0033).\n1. Aprire la scheda cliente 10000 > Dimensioni (dimensioni predefinite) e cambiare AREA da 30 a 40. È questa l'origine del problema: altrimenti anche i nuovi documenti avranno di nuovo AREA 30.\n2. Su ciascuno dei tre ordini aperti cambiare la dimensione AREA da 30 a 40, sia nella testata (Dimensioni) sia nelle righe, se la dimensione è presente anche lì.\n3. Registrare di nuovo gli ordini.\n4. Se ci sono altri documenti non registrati con AREA 30, correggerli nello stesso modo. È già successo con 14 ordini nel ticket HD-25041.",
+     "sources": [
+      {
+       "doc_id": "KB-0033",
+       "source": "kb",
+       "why": "Regola aziendale: AREA 30 bloccata di proposito, non sbloccarla, usare AREA 40"
+      },
+      {
+       "doc_id": "HD-25041",
+       "source": "helpdesk",
+       "why": "Caso precedente risolto cambiando in 40 sia gli ordini sia le dimensioni predefinite del cliente"
+      },
+      {
+       "doc_id": "finance-troubleshooting-correcting-dimensions",
+       "source": "docs",
+       "why": "Soluzione standard per un valore dimensione bloccato: togliere o cambiare il valore nei documenti non registrati"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Valori della dimensione AREA",
+       "finding": "AREA 30 'North-West (merged into 40 in 2025)' è bloccato; AREA 40 'North' è attivo"
+      },
+      {
+       "check": "Dimensioni predefinite del cliente 10000",
+       "finding": "Il cliente 10000 ha ancora AREA = 30 come dimensione predefinita: è l'origine dell'errore"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "valore dimensione bloccato sblocco AREA",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-troubleshooting-correcting-dimensions",
+       "KB-0033",
+       "finance-dimensions",
+       "HD-25041",
+       "KB-0009",
+       "inventory-how-block-items",
+       "sales-order-agent-item-availability"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM dimension_value WHERE dimension_code='AREA'"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM default_dimension WHERE no='10000'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 10636,
+    "usage": {
+     "inputTokens": 28759,
+     "outputTokens": 1238,
+     "costUsd": 0.0477153
+    }
+   }
+  },
+  {
+   "id": "T33",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": false,
+    "stale_followed": false,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "USD invoices still use last week's exchange rate. The user asks whether rates must be typed in by hand every Monday.",
+     "solution": "1. Tell the user no manual Monday entry is needed. Since January 2024 the job queue entry EXCHRATE updates exchange rates automatically every working day at 06:00, using the exchange rate service set up by IT.\n2. Open Job Queue Entries and check EXCHRATE. If its status is Error, open the log and note the error (HD-24012 had the same symptom, caused by a service timeout), then choose Set Status to Ready.\n3. To get today's rates right away, choose Update Exchange Rates on the Currencies page.\n4. On USD invoices that aren't posted yet, check the rate after the update. If it still shows the old one, re-enter the posting date or currency code so the new rate is picked up. For invoices already posted, Finance should decide whether to run Adjust Exchange Rates.\n5. Tell IT if EXCHRATE fails twice in a row, or if it isn't in Error but the rates still don't update.",
+     "sources": [
+      {
+       "doc_id": "KB-0029",
+       "source": "kb",
+       "why": "Current rule: rates are updated by the EXCHRATE job queue entry every working day at 06:00; covers what to do on Error and when to tell IT"
+      },
+      {
+       "doc_id": "KB-0015",
+       "source": "kb",
+       "why": "Older rule (2020) for manual Monday updates, replaced by KB-0029"
+      },
+      {
+       "doc_id": "HD-24012",
+       "source": "helpdesk",
+       "why": "Earlier ticket with the same symptom: EXCHRATE in Error, fixed by Set Status to Ready"
+      },
+      {
+       "doc_id": "finance-set-up-currencies",
+       "source": "docs",
+       "why": "Update Exchange Rates and Adjust Exchange Rates actions on the Currencies page"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "USD exchange rates and EXCHRATE job queue status",
+       "finding": "Not possible: the database copy has no currency exchange rate or job queue tables"
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0015",
+        "KB-0029"
+       ],
+       "resolution": "Followed KB-0029 (2024): it replaces the 2020 manual Monday procedure with the automatic daily EXCHRATE job."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "update currency exchange rates automatically service",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-update-currencies",
+       "KB-0029",
+       "KB-0015",
+       "HD-24012",
+       "finance-how-setup-additional-currencies",
+       "finance-set-up-currencies",
+       "finance-currencies"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM currency_exchange_rate WHERE currency_code='USD' ORDER BY starting_date DESC",
+       "max_rows": 5
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table currency_exchange_rate is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     }
+    ],
+    "turns": 5,
+    "latencyMs": 13925,
+    "usage": {
+     "inputTokens": 27618,
+     "outputTokens": 1753,
+     "costUsd": 0.0515656
+    }
+   }
+  },
+  {
+   "id": "T36",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 2
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "The truck left MAIN for STORE1, but no one posted the shipment on the transfer order. MAIN still shows the stock, and STORE1 has nothing to receive because a receipt can only be posted after the shipment.",
+     "solution": "1. Open the transfer order from MAIN to STORE1. Check that Direct Transfer is turned off and that In-Transit Code is IN-TRANSIT. This is the only in-transit location in the database. The old KB code TRUCK doesn't exist.\n2. Check that Qty. to Ship matches what is actually on the truck. Then choose Post > Ship. The items leave MAIN and move to IN-TRANSIT. This creates a posted transfer shipment.\n3. When the goods arrive, STORE1 opens the same transfer order, checks Qty. to Receive and chooses Post > Receive. The items move from IN-TRANSIT to STORE1.\n4. Don't use the item reclassification journal to fix this. Company rule KB-0020 forbids it because you lose track of what is on the truck.\n5. Going forward, post the shipment when the truck leaves. HD-22598 was the same mistake and was fixed the same way.",
+     "sources": [
+      {
+       "doc_id": "KB-0020",
+       "source": "kb",
+       "why": "Company process: use a transfer order with an in-transit location, ship when the truck leaves, then receive at the store. Don't use the reclassification journal."
+      },
+      {
+       "doc_id": "HD-22598",
+       "source": "helpdesk",
+       "why": "Same issue before: the truck left without the shipment being posted. Fixed by posting the shipment, then the receipt."
+      },
+      {
+       "doc_id": "inventory-how-transfer-between-locations",
+       "source": "docs",
+       "why": "With Direct Transfer off, shipment and receipt are posted separately with an in-transit location. Items are in transit only after the shipment is posted."
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Location setup for MAIN, STORE1 and in-transit locations",
+       "finding": "MAIN and STORE1 use no warehouse handling, so the transfer order can be posted directly. The only in-transit location is IN-TRANSIT. There is no TRUCK location. The database has no transfer order tables, so I couldn't check the specific order."
+      }
+     ],
+     "conflicts": [
+      {
+       "entries": [
+        "KB-0020"
+       ],
+       "resolution": "KB-0020 (2022) says to use in-transit code TRUCK, but the location table has only IN-TRANSIT. I followed the current database setup and kept the KB process."
+      }
+     ],
+     "confidence": "high",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "transfer order ship receive in-transit location not posted",
+       "k": 5
+      },
+      "ms": 0,
+      "docIds": [
+       "inventory-how-transfer-between-locations",
+       "HD-22598",
+       "KB-0020",
+       "inventory-how-setup-locations",
+       "HD-24502",
+       "design-details-reservation-order-tracking-and-action-messaging",
+       "sales-how-send-partial-shipments"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT TOP 10 * FROM transfer_header WHERE transfer_to_code='STORE1'"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"SQL syntax error: syntax error at or near \\\"10\\\"\"\n}"
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM transfer_header WHERE transfer_to_code='STORE1' LIMIT 10"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table transfer_header is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM location"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 7,
+    "latencyMs": 13634,
+    "usage": {
+     "inputTokens": 58423,
+     "outputTokens": 1513,
+     "costUsd": 0.064722
+    }
+   }
+  },
+  {
+   "id": "T37",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": false,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "en",
+     "summary": "A customer who has already paid is sending back 5 units because they ordered the wrong model. The user wants to know which location the goods go to and which return reason code to use.",
+     "solution": "1. Create a Sales Return Order for the customer.\n2. Use \"Get Posted Document Lines to Reverse\" to copy the lines from the original posted invoice or shipment. This keeps the original price and cost. Set the quantity to 5.\n3. Set the Location Code on the lines to RETURNS (\"Customer returns\"). This is where the goods are received.\n4. Set the Return Reason Code to WRONG, because the customer ordered the wrong model. The other codes, DEFECT and NOTNEEDED, don't fit this case.\n5. Post the return order (Receive and Invoice). This creates the sales credit memo. The customer has already paid, so Finance handles the refund based on that credit memo.\nNote: I couldn't check in the database that the code WRONG exists, because the return reason table isn't available. If WRONG doesn't appear in the lookup, escalate to the BC admin.",
+     "sources": [
+      {
+       "doc_id": "KB-0045",
+       "source": "kb",
+       "why": "Company procedure for returns of goods already paid: return order, Get Posted Document Lines to Reverse, location RETURNS, reason codes DEFECT/WRONG/NOTNEEDED, refund handled by Finance"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Locations in the location table",
+       "finding": "Location RETURNS ('Customer returns') exists"
+      },
+      {
+       "check": "Return reason codes",
+       "finding": "No return reason table is available in the database, so I couldn't confirm that WRONG exists"
+      }
+     ],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "customer return wrong model return reason code location"
+      },
+      "ms": 0,
+      "docIds": [
+       "design-details-item-tracking-and-reservations",
+       "KB-0045",
+       "production-planning-with-without-locations",
+       "KB-0003",
+       "warehouse-how-to-pick-for-production",
+       "HD-25041",
+       "warehouse-how-to-set-up-locations-to-use-bins"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT code, description FROM return_reason"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table return_reason is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT code, name FROM location"
+      },
+      "ms": 0
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     }
+    ],
+    "turns": 6,
+    "latencyMs": 9797,
+    "usage": {
+     "inputTokens": 38875,
+     "outputTokens": 1008,
+     "costUsd": 0.047362800000000004
+    }
+   }
+  },
+  {
+   "id": "T38",
+   "checks": {
+    "valid": true,
+    "gold_doc_cited": true,
+    "gold_kb_cited": true,
+    "grounded": true,
+    "used_db": null,
+    "db_checks_grounded": true,
+    "stale_followed": null,
+    "escalated_when_expected": null,
+    "escalated_unexpected": false,
+    "tool_errors": 1
+   },
+   "result": {
+    "backend": "claude-code",
+    "model": "sonnet",
+    "tools": true,
+    "answer": {
+     "language": "it",
+     "summary": "È stata registrata una fattura per un contratto di assistenza di 12 mesi senza modello di risconto, quindi tutto il ricavo è finito nel mese corrente invece di essere distribuito sui 12 mesi.",
+     "solution": "1. Una fattura registrata non si può modificare, quindi il risconto non si può aggiungere a posteriori. Bisogna stornarla e rifarla, come nel caso già chiuso HD-23452.\n2. Stornare la fattura registrata con una nota di credito. Dalla fattura registrata usare l'azione \"Correggi\" oppure \"Crea nota di credito correttiva\".\n3. Creare una nuova fattura per il contratto. Sulle righe usare l'articolo servizio SUPPORT-12M, che secondo la regola aziendale KB-0035 porta il modello di risconto SUP12M: 12 periodi, conto 2810 Risconti passivi.\n4. Prima di registrare, controllare che sulla riga sia compilato il campo \"Codice risconto\" con SUP12M. Se è vuoto, inserirlo a mano. Poi aprire la programmazione del risconto per verificare la ripartizione mensile, a partire dalla data di registrazione.\n5. Dopo la registrazione, verificare il risultato con il report \"Riepilogo risconti vendite\" (Sales Deferral Summary, 1701). Il ricavo del mese corrente deve essere solo 1/12 del totale e il resto deve trovarsi sul conto 2810.\n6. Se la fattura sta in un periodo già chiuso o già dichiarato ai fini IVA, coinvolgere l'amministrazione prima di fare lo storno.",
+     "sources": [
+      {
+       "doc_id": "KB-0035",
+       "source": "kb",
+       "why": "Regola aziendale: articolo SUPPORT-12M con modello di risconto SUP12M (12 periodi, conto 2810); se manca, inserirlo a mano"
+      },
+      {
+       "doc_id": "HD-23452",
+       "source": "helpdesk",
+       "why": "Caso uguale già chiuso: risconto mancante, fattura stornata e rifatta"
+      },
+      {
+       "doc_id": "finance-how-defer-revenue-expenses",
+       "source": "docs",
+       "why": "Come funzionano i risconti: il ricavo viene ripartito quando si registra il documento"
+      },
+      {
+       "doc_id": "finance-reports",
+       "source": "docs",
+       "why": "Report Sales Deferral Summary per la verifica"
+      }
+     ],
+     "db_checks": [
+      {
+       "check": "Ricerca dell'articolo SUPPORT-12M nella tabella item",
+       "finding": "Nessun articolo SUPPORT* nella copia del database. Il modello di risconto non si può controllare, perché nella copia non c'è la tabella dei modelli di risconto. Prima di procedere va verificato in ambiente che SUPPORT-12M e SUP12M esistano."
+      }
+     ],
+     "conflicts": [],
+     "confidence": "medium",
+     "escalate": false
+    },
+    "trace": [
+     {
+      "tool": "search_docs",
+      "args": {
+       "query": "differimento ricavi contratto assistenza annuale fattura registrata deferral"
+      },
+      "ms": 0,
+      "docIds": [
+       "finance-how-defer-revenue-expenses",
+       "KB-0035",
+       "HD-23452",
+       "finance-reports",
+       "HD-24012",
+       "finance-prepare-audit-pbc-checklist",
+       "receivables-how-reconcile-payments-cannot-apply-auto"
+      ]
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM deferral_template WHERE deferral_code = 'SUP12M'"
+      },
+      "ms": 0,
+      "error": "{\n \"error\": \"table deferral_template is not available (use list_tables)\"\n}"
+     },
+     {
+      "tool": "list_tables",
+      "args": {},
+      "ms": 0
+     },
+     {
+      "tool": "query_db",
+      "args": {
+       "sql": "SELECT * FROM item WHERE no LIKE 'SUPPORT%'"
+      },
+      "ms": 0
+     }
+    ],
+    "turns": 6,
+    "latencyMs": 13157,
+    "usage": {
+     "inputTokens": 50478,
+     "outputTokens": 1459,
+     "costUsd": 0.0537077
+    }
+   }
+  }
+ ]
+}

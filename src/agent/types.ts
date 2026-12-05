@@ -28,6 +28,11 @@ export interface RunOptions {
   /** false = baseline without MCP tools. */
   tools?: boolean;
   model?: string;
+  /**
+   * Skill eval (claude-code only): a generic agent with the MCP tools and a minimal prompt, no KB prefetch, no user
+   * settings or personal skills. withSkill loads plugin/ (the bc-support-ticket skill); the arms differ only in that.
+   */
+  skillEval?: { withSkill: boolean };
 }
 
 /** Extracts doc_ids from a search_docs / get_doc result, for the trace. */

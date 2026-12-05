@@ -215,6 +215,16 @@ rule offered as an alternative (T02), dropped exceptions (Correct *and* Cancel, 
 - WSL2 (default version 2) and Docker Desktop 4.101.0 installed 2026-12-02; `docker compose up -d` OK 2026-12-04,
   pgvector 0.8.7.
 
+## Agent skill eval (2026-12-05, dev split, claude-code Sonnet)
+- Skill in plugin/skills/bc-support-ticket, loaded with `--plugin-dir plugin`. `--setting-sources ""` keeps the
+  user's personal skills and plugins out (checked on the stream-json init event); `--safe-mode` was not usable: it
+  also drops the `--mcp-config` servers and the inline plugin. Claude Code's bundled skills stay, in both arms.
+- Both arms: minimal system prompt (MINIMAL_PROMPT), `--tools Skill`, no KB prefetch. Only `--plugin-dir` differs.
+- Sample: all 25 dev tickets (the first 10 in file order were all English, with no stale KB or escalation).
+- Result: recall 0.93 vs 0.94, paired +0.01 [-0.03, +0.07], 3 better / 3 worse / 19 same: no measurable gain.
+  Skill invoked 25/25; failed query_db 15 -> 9; +32% median input tokens; one misspelled doc id cited (T11).
+- db_checks_grounded = false here meant honest "could not check" notes, not invented results (read all 8).
+
 ## Status at end of 2026-12-05 session
 Done: final test run (evals/final/RESULTS.md, code frozen at edb8fcc), README with results/limits/attribution,
 outside review applied, demo GIF (docs/demo.gif, scripts/demo.sh). Nothing pushed to GitHub yet.

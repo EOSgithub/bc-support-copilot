@@ -19,6 +19,8 @@ class Ticket:
     contradicted: bool
     checks: dict[str, bool | int | None]  # from evals/checks.ts; None = check not applicable to this ticket
     latency_s: float
+    input_tokens: int
+    skill_invoked: bool  # the agent called Claude Code's Skill tool (skill eval)
 
 
 @dataclass(frozen=True)
@@ -28,11 +30,18 @@ class Config:
     backend: str
     model: str
     tools: bool
+    skill: bool | None  # skill eval arms: True/False; None for the regular runs
     tickets: dict[str, Ticket]
+
+    @property
+    def key(self) -> tuple[str, bool, bool | None]:
+        return (self.backend, self.tools, self.skill)
 
     @property
     def label(self) -> str:
         name = "Claude Sonnet" if self.backend == "claude-code" else f"Local {self.model}"
+        if self.skill is not None:
+            return f"{name} + tools, minimal prompt, {'with' if self.skill else 'no'} skill"
         return f"{name} {'+ tools' if self.tools else 'no tools'}"
 
 
@@ -54,10 +63,14 @@ def load(run_path: Path) -> Config:
             contradicted=bool(judged[t["id"]]["contradicted"]),
             checks=t["checks"],
             latency_s=t["result"]["latencyMs"] / 1000,
+            input_tokens=int(t["result"]["usage"]["inputTokens"]),
+            skill_invoked=any(c["tool"] == "Skill" for c in t["result"]["trace"]),
         )
         for t in run["tickets"]
     }
-    return Config(run_path.stem, run["split"], run["backend"], run["model"], bool(run["tools"]), tickets)
+    skill_eval = run.get("skillEval")  # absent in runs written before the skill eval existed
+    skill = None if skill_eval is None else bool(skill_eval["withSkill"])
+    return Config(run_path.stem, run["split"], run["backend"], run["model"], bool(run["tools"]), skill, tickets)
 
 
 def load_dir(directory: Path) -> list[Config]:
